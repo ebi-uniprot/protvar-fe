@@ -22,6 +22,7 @@ export const TEXT_PLAIN = {"Content-Type": "text/plain"}
 export const MULTIPART_FORMDATA = {"Content-Type": "multipart/form-data"}
 
 
+// baseURL resolves the API paths below and the relative annotation links the BE returns (/function/..., /structure/...)
 const instance = axios.create({
   baseURL: API_URL,
   paramsSerializer: (params) =>
@@ -33,7 +34,7 @@ const api = setupCache(instance, {})
 // Input Upload
 export function uploadText(text: string, assembly?: string) {
   return api.post<InputUploadResponse>(
-    `${API_URL}/input/text`, text,
+    `/input/text`, text,
     {
       params: {assembly},
       headers: TEXT_PLAIN
@@ -45,7 +46,7 @@ export function uploadFile(file: File, assembly?: string) {
   const formData = new FormData();
   formData.append('file', file);
   return api.post<any, FormData, AxiosResponse<InputUploadResponse>>(
-    `${API_URL}/input/file`, formData,
+    `/input/file`, formData,
     {
       params: {assembly},
       headers: MULTIPART_FORMDATA
@@ -59,7 +60,7 @@ export function uploadFile(file: File, assembly?: string) {
 // Single variant mapping (used for direct /search, /g/, /p/ queries)
 export function singleVariant(q: string, assembly?: string) {
   return api.get<PagedMappingResponse>(
-    `${API_URL}/mapping`,
+    `/mapping`,
     {
       params: {q, assembly},
       headers: APP_JSON,
@@ -71,7 +72,7 @@ export function singleVariant(q: string, assembly?: string) {
 // OUT: PagedMappingResponse
 export function getMapping(request: MappingRequest) {
   return api.post<PagedMappingResponse>(
-    `${API_URL}/mapping`,
+    `/mapping`,
     request, // send the MappingRequest as the JSON body
     {
       headers: APP_JSON,
@@ -109,7 +110,7 @@ export function getFunctionalData(functionUrl: string, predictionUrl?: string) {
 // Predictions at a position (GET /prediction), optionally only some keys (include)
 export function getPredictionData(accession: string, position: number, include?: string[]) {
   const q = include?.length ? `?include=${include.join(',')}` : '';
-  return api.get<PredictionInfo>(`${API_URL}/prediction/${accession}/${position}${q}`);
+  return api.get<PredictionInfo>(`/prediction/${accession}/${position}${q}`);
 }
 
 export function getPopulationData(url: string) {
@@ -123,7 +124,7 @@ export function getStructureData(url: string) {
 // Download
 export function downloadPost(request: DownloadRequest) {
   return api.post<any, DownloadRequest, AxiosResponse<DownloadResponse>>(
-    `${API_URL}/download`,
+    `/download`,
     request,
     {
       headers: { 'Content-Type': 'application/json' },
@@ -133,7 +134,7 @@ export function downloadPost(request: DownloadRequest) {
 
 export function downloadStatus(ids: string[]) {
   return api.post<Record<string, DownloadStatusEntry>>(
-    `${API_URL}/download/status`, ids,
+    `/download/status`, ids,
     {
       headers: DEFAULT_HEADERS,
     }
@@ -142,24 +143,25 @@ export function downloadStatus(ids: string[]) {
 
 // The message catalogue (codes, severity, labels): changes only with a BE release
 export function getMessageCatalogue() {
-  return api.get<MessageCatalogueEntry[]>(`${API_URL}/messages`, { cache: { ttl: 24 * 60 * 60 * 1000 } });
+  return api.get<MessageCatalogueEntry[]>(`/messages`, { cache: { ttl: 24 * 60 * 60 * 1000 } });
 }
 
 // Ready-made datasets: change only when protvar-production rebuilds them
 export function getDatasets() {
-  return api.get<Dataset[]>(`${API_URL}/datasets`, { cache: { ttl: 60 * 60 * 1000 } });
+  return api.get<Dataset[]>(`/datasets`, { cache: { ttl: 60 * 60 * 1000 } });
 }
 
 export function getServiceStatus() {
   return api.get<StatusResponse>(
-    `${API_URL}/status`,
+    `/status`,
     { headers: APP_JSON, cache: false }
   );
 }
 
 // Direct probe of the MCP server, sibling to the BE under /ProtVar/mcp.
 // Lets the FE distinguish "MCP is up" from "BE can't tell us about MCP".
-const MCP_STATUS_URL = API_URL?.replace(/\/api$/, '/mcp/status');
+// absolute, so baseURL isn't prepended when API_URL is relative
+const MCP_STATUS_URL = API_URL && new URL(API_URL.replace(/\/api$/, '/mcp/status'), window.location.href).href;
 
 export function getMcpStatus() {
   if (!MCP_STATUS_URL) return Promise.reject(new Error('MCP URL not configured'));
@@ -168,7 +170,7 @@ export function getMcpStatus() {
 
 export function vectorSearch(text: string, limit: number = 10, offset: number = 0, model?: string) {
   return api.get<VectorSearchResponse>(
-    `${API_URL}/semantic-search`,
+    `/semantic-search`,
     {
       params: { text, limit, offset, model },
       headers: APP_JSON,
@@ -181,7 +183,7 @@ let _modelsPromise: Promise<ModelInfo[]> | null = null;
 export function getSemanticSearchModels(): Promise<ModelInfo[]> {
   if (!_modelsPromise) {
     _modelsPromise = api
-      .get<ModelInfo[]>(`${API_URL}/semantic-search/models`, { headers: APP_JSON })
+      .get<ModelInfo[]>(`/semantic-search/models`, { headers: APP_JSON })
       .then((r) => r.data)
       .catch(() => {
         _modelsPromise = null;

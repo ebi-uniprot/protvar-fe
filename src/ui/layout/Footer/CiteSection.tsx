@@ -3,6 +3,7 @@ import Subscribe from "../Subscribe";
 import Citation from './Citation';
 import { ExtLink } from "../../components/common/Link";
 import { PROTVAR_PAPER_URL, PROTVAR_TWITTER_URL } from "../../../constants/ExternalUrls";
+import { SOCIAL_ENABLED } from "../../../constants/const";
 
 // At the foot of the main column (not the footer): on short pages it fills the space beside the sidebar,
 // which is as tall as the window; on long pages it follows the content.
@@ -21,7 +22,7 @@ const CiteSection: React.FC = () => (
         <Citation />
       </div>
 
-      <div className="twitter-container">
+      {SOCIAL_ENABLED && <div className="twitter-container">
         <h5>Latest Updates</h5>
         <div className="twitter-content">
           <a className="twitter-timeline"
@@ -55,7 +56,7 @@ const CiteSection: React.FC = () => (
           </a>
           <Subscribe />
         </div>
-      </div>
+      </div>}
     </div>
 );
 

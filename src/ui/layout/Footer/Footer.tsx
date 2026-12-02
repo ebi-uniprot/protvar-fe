@@ -1,6 +1,7 @@
 import FooterStatus from './FooterStatus';
 import React from 'react';
 import { CookieConsent } from "react-cookie-consent";
+import { GA_ID } from '../../../constants/const';
 import EMBLEBILogo from '../../../images/embl-ebi-logo.svg';
 import openTargetsLogo from '../../../images/open-targets-logo.png';
 import uniprotLogo from '../../../images/uniprot-logo.svg';
@@ -82,7 +83,7 @@ const Footer: React.FC = () => {
         </div>
       </div>
 
-      <CookieConsent
+      {GA_ID && <CookieConsent
         location="bottom"
         buttonText="I agree, dismiss this banner"
         cookieName="dismiss-banner"
@@ -107,7 +108,7 @@ const Footer: React.FC = () => {
           </a>.<br />
           We do not use any of these services to track you individually or collect personal data.
         </div>
-      </CookieConsent>
+      </CookieConsent>}
     </footer>
   );
 };

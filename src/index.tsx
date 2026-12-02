@@ -4,6 +4,7 @@ import {BrowserRouter} from "react-router-dom";
 import reportWebVitals from './reportWebVitals';
 
 import App from './ui/App';
+import {loadThirdPartyScripts} from './thirdParty';
 // IBM Plex Sans (the EBI Visual Framework font), self-hosted: no third-party font request
 import '@fontsource/ibm-plex-sans/400.css';
 import '@fontsource/ibm-plex-sans/500.css';
@@ -16,6 +17,7 @@ root.render(
     <App/>
   </BrowserRouter>
 );
+loadThirdPartyScripts();
 
 // If you want to start measuring performance in your app, pass a function
 // to log results (for example: reportWebVitals(console.log))
