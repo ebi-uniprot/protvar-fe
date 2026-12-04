@@ -8,7 +8,7 @@ import VEPGif from "../../images/vep.jpeg";
 import PDBeLogo from "../../images/pdbe-logo.png";
 import CADDLogo from "../../images/cadd-logo.png";
 import EVELogo from "../../images/eve-logo.svg";
-import GoogleDMLogo from "../../images/Google_DeepMind_Logo_new.png";
+import GoogleDMLogo from "../../images/dm-logo.png";
 import FoldXLogo from "../../images/FoldX-logo.png";
 import CrossMapLogo from "../../images/crossmap.png";
 import CosmicLogo from "../../images/cosmic.png";
@@ -16,6 +16,11 @@ import MolstarLogo from "../../images/molstar.png";
 import NCBILogo from "../../images/NCBILogo.png";
 import VarSiteLogo from "../../images/VarSiteLogo.png";
 import DecipherLogo from "../../images/decipher.png";
+import Missense3DLogo from "../../images/missense3d-logo.png";
+import AlphaFillLogo from "../../images/alphafill-logo.svg";
+import GnomadLogo from "../../images/gnomad-logo.svg";
+import UKFGLogo from "../../images/ukfg-logo.svg";
+import PopEVELogo from "../../images/popeve-logo.png";
 import {TITLE} from "../../constants/const";
 import {ExtLink} from "../components/common/Link";
 import {StatsGrid} from "./release/Statistics";
@@ -42,9 +47,77 @@ import {
   PROTVAR_PAPER_URL,
   PROTVAR_VIDEO_URL,
   UNIPROT_HOME_URL,
-  VARSITE_URL, AVI_INFO_URL, PANGOLIN_INFO_URL
+  VARSITE_URL, AVI_INFO_URL, PANGOLIN_INFO_URL,
+  MISSENSE3D_HOME_URL, ALPHAFILL_HOME_URL, GNOMAD_HOME_URL, UKFG_URL,
+  GOOGLE_DEEPMIND_URL, ALPHAMISSENSE_PAPER_URL, POPEVE_HOME_URL, ESM1B_PAPER_URL,
+  REFSEQ_HOME_URL, DBSNP_URL, CLINVAR_RCV_URL
 } from "../../constants/ExternalUrls";
 import { Icon } from '../elements/Icon';
+
+// Data & tools tiles. Caption only where the logo doesn't carry the name (`caption`),
+// or `links` when one logo stands for several resources.
+interface AckLink { label: string; url: string }
+interface AckTool { name: string; url: string; logo?: string; caption?: boolean; prefix?: string; links?: AckLink[] }
+
+const ACK_GROUPS: { title: string; tools: AckTool[] }[] = [
+  { title: "Genome & mapping", tools: [
+    { name: "UniProt", url: UNIPROT_HOME_URL, logo: UniprotLogo },
+    { name: "Ensembl", url: ENSEMBL_HOME_URL, logo: EnsemblLogo },
+    { name: "Ensembl VEP", url: ENSEMBL_VEP_URL, logo: VEPGif },
+    { name: "NCBI", url: NCBI_URL, logo: NCBILogo, links: [
+      { label: "RefSeq", url: REFSEQ_HOME_URL }, { label: "dbSNP", url: DBSNP_URL }, { label: "ClinVar", url: CLINVAR_RCV_URL },
+    ]},
+    { name: "CrossMap", url: CROSSMAP_URL, logo: CrossMapLogo },
+  ]},
+  { title: "Population & clinical", tools: [
+    { name: "gnomAD", url: GNOMAD_HOME_URL, logo: GnomadLogo },
+    { name: "COSMIC", url: COSMIC_HOME_URL, logo: CosmicLogo },
+    { name: "DECIPHER", url: DECIPHER_URL, logo: DecipherLogo },
+  ]},
+  { title: "Variant effect predictions", tools: [
+    { name: "Google DeepMind", url: GOOGLE_DEEPMIND_URL, logo: GoogleDMLogo, prefix: "Alpha", links: [
+      { label: "Missense", url: ALPHAMISSENSE_PAPER_URL },
+      { label: "Genome", url: AVI_INFO_URL },
+      { label: "Fold", url: ALPHAFOLD_HOME_URL },
+    ]},
+    { name: "CADD", url: CADD_HOME_URL, logo: CADDLogo, caption: true },
+    { name: "EVE", url: EVE_URL, logo: EVELogo },
+    { name: "popEVE", url: POPEVE_HOME_URL, logo: PopEVELogo },
+    { name: "ESM1b", url: ESM1B_PAPER_URL },
+    { name: "Pangolin", url: PANGOLIN_INFO_URL },
+  ]},
+  { title: "Structure", tools: [
+    { name: "PDBe", url: PDBE_URL, logo: PDBeLogo, caption: true },
+    { name: "AlphaFill", url: ALPHAFILL_HOME_URL, logo: AlphaFillLogo },
+    { name: "Missense3D", url: MISSENSE3D_HOME_URL, logo: Missense3DLogo },
+    { name: "FoldX", url: FOLDX_URL, logo: FoldXLogo },
+    { name: "VarSite", url: VARSITE_URL, logo: VarSiteLogo, caption: true },
+    { name: "Mol*", url: MOLSTAR_URL, logo: MolstarLogo },
+  ]},
+];
+
+const AckTile = ({ tool }: { tool: AckTool }) => (
+  <div className="about-ack-item">
+    <a href={tool.url} target="_blank" rel="noreferrer" title={tool.name}
+       className="about-ack-logo">
+      {tool.logo
+        ? <img src={tool.logo} loading="lazy" alt={tool.name} />
+        : <span className="about-ack-name">{tool.name}</span>}
+    </a>
+    {tool.logo && (tool.caption || tool.links) && (
+      <div className="about-ack-caption">
+        {/* prefix shared by the links, e.g. Alpha Missense · Genome · Fold */}
+        {tool.prefix && <><b>{tool.prefix}</b>{' '}</>}
+        {(tool.links ?? [{ label: tool.name, url: tool.url }]).map((l, i) => (
+          <React.Fragment key={l.label}>
+            {i > 0 && ' · '}
+            <a href={l.url} target="_blank" rel="noreferrer" title={(tool.prefix ?? '') + l.label}>{l.label}</a>
+          </React.Fragment>
+        ))}
+      </div>
+    )}
+  </div>
+);
 
 function AboutPageContent() {
   useEffect(() => {
@@ -130,6 +203,9 @@ function AboutPageContent() {
           <a href={OPEN_TARGETS_URL} target="_blank" rel="noreferrer" title="Open Targets">
             <img src={OTLogo} loading="lazy" alt="Open Targets" className="about-funder-logo" />
           </a>
+          <a href={UKFG_URL} target="_blank" rel="noreferrer" title="UK Human Functional Genomics Initiative">
+            <img src={UKFGLogo} loading="lazy" alt="UK Human Functional Genomics Initiative" className="about-funder-logo" />
+          </a>
         </div>
       </section>
 
@@ -137,59 +213,14 @@ function AboutPageContent() {
       <section className="about-section">
         <h6 className="about-section-title">Data &amp; tools</h6>
         <p>We gratefully acknowledge the following resources whose data and tools power ProtVar.</p>
-        <div className="about-ack-grid">
-          <a href={UNIPROT_HOME_URL} target="_blank" rel="noreferrer" className="about-ack-item" title="UniProt">
-            <img src={UniprotLogo} loading="lazy" alt="UniProt" />
-          </a>
-          <a href={ENSEMBL_HOME_URL} target="_blank" rel="noreferrer" className="about-ack-item" title="Ensembl">
-            <img src={EnsemblLogo} loading="lazy" alt="Ensembl" />
-          </a>
-          <a href={ENSEMBL_VEP_URL} target="_blank" rel="noreferrer" className="about-ack-item" title="Ensembl VEP">
-            <img src={VEPGif} loading="lazy" alt="Ensembl VEP" />
-          </a>
-          <a href={PDBE_URL} target="_blank" rel="noreferrer" className="about-ack-item" title="PDBe">
-            <img src={PDBeLogo} loading="lazy" alt="PDBe" />
-          </a>
-          <a href={DECIPHER_URL} target="_blank" rel="noreferrer" className="about-ack-item" title="DECIPHER">
-            <img src={DecipherLogo} loading="lazy" alt="DECIPHER" />
-          </a>
-          <a href={ALPHAFOLD_HOME_URL} target="_blank" rel="noreferrer" className="about-ack-item" title="AlphaFold / Google DeepMind">
-            <img src={GoogleDMLogo} loading="lazy" alt="Google DeepMind / AlphaFold" />
-          </a>
-          <a href={CADD_HOME_URL} target="_blank" rel="noreferrer" className="about-ack-item" title="CADD">
-            <img src={CADDLogo} loading="lazy" alt="CADD" />
-          </a>
-          {/* text tile until a logo is chosen */}
-          <a href={AVI_INFO_URL} target="_blank" rel="noreferrer"
-             className="about-ack-item about-ack-item--text" title="AlphaGenome Variant Impact (AVI), Google DeepMind">
-            AlphaGenome
-          </a>
-          <a href={PANGOLIN_INFO_URL} target="_blank" rel="noreferrer"
-             className="about-ack-item about-ack-item--text" title="Pangolin splice prediction (Zeng & Li 2022)">
-            Pangolin
-          </a>
-          <a href={EVE_URL} target="_blank" rel="noreferrer" className="about-ack-item" title="EVE">
-            <img src={EVELogo} loading="lazy" alt="EVE" />
-          </a>
-          <a href={FOLDX_URL} target="_blank" rel="noreferrer" className="about-ack-item" title="FoldX">
-            <img src={FoldXLogo} loading="lazy" alt="FoldX" />
-          </a>
-          <a href={COSMIC_HOME_URL} target="_blank" rel="noreferrer" className="about-ack-item" title="COSMIC">
-            <img src={CosmicLogo} loading="lazy" alt="COSMIC" />
-          </a>
-          <a href={MOLSTAR_URL} target="_blank" rel="noreferrer" className="about-ack-item" title="Mol*">
-            <img src={MolstarLogo} loading="lazy" alt="Mol*" />
-          </a>
-          <a href={NCBI_URL} target="_blank" rel="noreferrer" className="about-ack-item" title="NCBI (RefSeq, dbSNP, ClinVar)">
-            <img src={NCBILogo} loading="lazy" alt="NCBI" />
-          </a>
-          <a href={CROSSMAP_URL} target="_blank" rel="noreferrer" className="about-ack-item" title="CrossMap">
-            <img src={CrossMapLogo} loading="lazy" alt="CrossMap" />
-          </a>
-          <a href={VARSITE_URL} target="_blank" rel="noreferrer" className="about-ack-item varsite-logo" title="VarSite">
-            <img src={VarSiteLogo} loading="lazy" alt="VarSite" />
-          </a>
-        </div>
+        {ACK_GROUPS.map(group => (
+          <div key={group.title} className="about-ack-group">
+            <p className="about-ack-group-title">{group.title}</p>
+            <div className="about-ack-grid">
+              {group.tools.map(tool => <AckTile key={tool.name} tool={tool} />)}
+            </div>
+          </div>
+        ))}
       </section>
 
       {/* Licence & legal */}

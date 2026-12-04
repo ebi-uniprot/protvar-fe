@@ -112,29 +112,45 @@
    ACKNOWLEDGEMENTS GRID
    ============================================ */
 
+.about-ack-group {
+    margin-top: var(--spacing-md);
+}
+
+.about-ack-group-title {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
 .about-ack-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
     gap: var(--spacing-sm);
-    margin-top: var(--spacing-sm);
+    margin-top: var(--spacing-xs, 4px);
 }
 
+/* tile = logo (links to the resource) + optional caption; no border, the group headings give the structure */
 .about-ack-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: var(--spacing-sm);
+}
+
+.about-ack-logo {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: var(--spacing-sm);
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-md);
-    transition: border-color var(--transition-base), box-shadow var(--transition-base);
+    width: 100%;
+    height: 36px;
+    border-radius: var(--radius-sm, 4px);
+    text-decoration: none;
 }
 
-.about-ack-item:hover {
-    border-color: var(--color-border-medium);
-    box-shadow: var(--shadow-sm);
-}
-
-.about-ack-item img {
+.about-ack-logo img {
     max-height: 36px;
     max-width: 100%;
     width: auto;
@@ -144,23 +160,31 @@
     transition: filter var(--transition-base), opacity var(--transition-base);
 }
 
-.about-ack-item:hover img {
+.about-ack-item:hover .about-ack-logo img {
     filter: none;
     opacity: 1;
 }
 
-/* text tile (no logo): same height as the 36px logos, same muted-until-hover look */
-.about-ack-item--text {
-    min-height: calc(36px + 2 * var(--spacing-sm));
+/* no logo: the name stands in for it */
+.about-ack-name {
     font-weight: 600;
     color: var(--color-text-secondary);
-    text-decoration: none;
-    opacity: 0.8;
-    transition: border-color var(--transition-base), box-shadow var(--transition-base), opacity var(--transition-base);
 }
 
-.about-ack-item--text:hover {
-    opacity: 1;
+.about-ack-caption {
+    font-size: var(--font-size-xs, 0.75rem);
+    line-height: 1.3;
+    text-align: center;
+}
+
+.about-ack-caption a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+}
+
+.about-ack-caption a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
 }
 
 /* ============================================

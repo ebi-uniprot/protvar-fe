@@ -8,6 +8,7 @@ import ensemblLogo from '../../../images/ensembl-logo.png';
 import vepGif from '../../../images/vep.jpeg';
 import pdbeLogo from '../../../images/pdbe-logo.png';
 import decipherLogo from '../../../images/decipher.png';
+import ukfgLogo from '../../../images/ukfg-logo.svg';
 import {
   CC_BY_URL,
   DECIPHER_URL,
@@ -19,7 +20,8 @@ import {
   ENSEMBL_VEP_URL,
   OPEN_TARGETS_URL,
   PDBE_URL,
-  UNIPROT_HOME_URL
+  UNIPROT_HOME_URL,
+  UKFG_URL
 } from "../../../constants/ExternalUrls";
 
 const Footer: React.FC = () => {
@@ -35,6 +37,9 @@ const Footer: React.FC = () => {
             </a>
             <a href={OPEN_TARGETS_URL} target="_blank" rel="noreferrer" title="Open Targets">
               <img src={openTargetsLogo} loading="lazy" alt="Open Targets" className="collaborator-img" />
+            </a>
+            <a href={UKFG_URL} target="_blank" rel="noreferrer" title="UK Human Functional Genomics Initiative">
+              <img src={ukfgLogo} loading="lazy" alt="UK Human Functional Genomics Initiative" className="collaborator-img" />
             </a>
             <a href={DECIPHER_URL} target="_blank" rel="noreferrer" title="DECIPHER">
               <img src={decipherLogo} loading="lazy" alt="DECIPHER" className="collaborator-img" />
