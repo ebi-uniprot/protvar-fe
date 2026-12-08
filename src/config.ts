@@ -7,8 +7,8 @@
  * - notice: text of a strip above the header on every page; empty = none
  * - headerColor: header background (CSS colour); empty = the theme's
  * - announcement: show the release announcement above the header (dismissible)
- * - linksOff: hosts whose links are switched off: still shown as links, muted and not clickable (a host covers its
- *   subdomains); empty = all links on
+ * - linksOff: links switched off: still shown as links, muted and not clickable. Each entry is a host (covers its
+ *   subdomains), optionally with a path prefix, e.g. "ensembl.org" or "www.ebi.ac.uk/pdbe"; empty = all links on
  */
 export interface AppConfig {
   name: string
@@ -52,17 +52,27 @@ export async function loadConfig(): Promise<void> {
 /** Tooltip on a switched-off link. */
 export const LINK_OFF_TITLE = 'Links to this site are switched off here'
 
-/** False for a link to a host in linksOff (or one of its subdomains); relative and same-site links are always allowed. */
+/**
+ * False for a link matching a linksOff entry: same host or a subdomain, and, if the entry has a path, a URL path
+ * equal to it or under it ("www.ebi.ac.uk/pdbe" matches /pdbe and /pdbe/..., not /pdbe-kb). Relative and same-site
+ * links are always allowed.
+ */
 export function linkAllowed(url: string): boolean {
   if (appConfig.linksOff.length === 0) return true
-  let host: string
+  let u: URL
   try {
-    host = new URL(url, window.location.href).hostname.toLowerCase()
+    u = new URL(url, window.location.href)
   } catch {
     return true
   }
+  const host = u.hostname.toLowerCase()
+  const path = u.pathname.toLowerCase()
   return !appConfig.linksOff.some(off => {
-    const h = off.trim().toLowerCase()
-    return h !== '' && (host === h || host.endsWith('.' + h))
+    const entry = off.trim().toLowerCase().replace(/\/+$/, '')
+    const slash = entry.indexOf('/')
+    const h = slash < 0 ? entry : entry.slice(0, slash)
+    const p = slash < 0 ? '' : entry.slice(slash)
+    if (h === '' || !(host === h || host.endsWith('.' + h))) return false
+    return p === '' || path === p || path.startsWith(p + '/')
   })
 }
