@@ -8,12 +8,13 @@ import {downloadStatus} from '../../../services/ProtVarService'
 import {getRelativeTime, parseDateString} from '../../../utills/DateUtil'
 import {humanFileSize} from '../../../utills/Util'
 import {APP_URL} from '../../App'
-import {PV_FTP, TITLE} from '../../../constants/const'
+import {PV_FTP} from '../../../constants/const'
 import {ShareLink} from '../../components/common/ShareLink'
 import PageHelp from '../../components/help/PageHelp'
 import Spaces from '../../elements/Spaces'
 import {STORE_DOWNLOADS, STORE_HISTORY} from '../../../constants/storage'
 import { Icon } from '../../elements/Icon';
+import {appConfig} from '../../../config'
 
 type Tab = 'history' | 'downloads'
 
@@ -170,7 +171,7 @@ function DownloadsTab() {
       <div className="activity-ftp-note">
         <p>
           Bulk pre-computed datasets are available from the{' '}
-          <a href={PV_FTP} title="ProtVar FTP site" target="_blank" rel="noreferrer" className="ref-link">
+          <a href={PV_FTP} title="FTP site" target="_blank" rel="noreferrer" className="ref-link">
             FTP site
           </a>.
         </p>
@@ -420,7 +421,7 @@ function ActivityPageContent() {
   const [view, setView] = useState<'flat' | 'grouped'>('flat')
 
   useEffect(() => {
-    document.title = `Activity | ${TITLE}`
+    document.title = `Activity | ${appConfig.title}`
   }, [])
 
   const setTab = (tab: Tab) => {

@@ -48,7 +48,7 @@ export default function ColumnChooser({ layout, onLayoutChange }: {
       <button className="btn btn-secondary" onClick={reset}>Reset columns</button>
       <p className="column-chooser-note">Downloads include all columns unless you choose only those shown.</p>
       <strong className="column-chooser-section">Colours</strong>
-      <label className="toggle-switch" title="Toggle between ProtVar standardised and original source colours">
+      <label className="toggle-switch" title="Toggle between standardised and original source colours">
         <input type="checkbox" checked={appState.stdColor}
                onChange={() => appState.updateState("stdColor", !appState.stdColor)} />
         <span className="toggle-track"><span className="toggle-thumb"></span></span>

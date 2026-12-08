@@ -6,6 +6,7 @@ import SearchBox from "../../components/search/SearchBox";
 import AppearanceControls from './AppearanceControls';
 import DisplayMenu from './DisplayMenu';
 import SiteLinks from './SiteLinks';
+import { appConfig } from '../../../config';
 
 interface NavbarProps {
   onShowBanner?: () => void;
@@ -36,8 +37,9 @@ const Navbar: React.FC<NavbarProps> = ({ onShowBanner }) => {
 
   return (
     <nav className="navbar">
-      <Link to={HOME} title="ProtVar homepage" className="brand-link">
-        <img src={"ProtVar_logo.svg"} alt="ProtVar logo" height="40" className="brand-logo" />
+      <Link to={HOME} title="Home" className="brand-link">
+        <img src={"ProtVar_logo.svg"} alt={`${appConfig.name} logo`} height="40" className="brand-logo" />
+        {appConfig.edition && <span className="brand-edition">{appConfig.edition}</span>}
       </Link>
       <span className="brand-tagline">Contextualising human<br />missense variation</span>
 

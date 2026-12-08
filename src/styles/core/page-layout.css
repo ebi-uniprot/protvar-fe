@@ -157,6 +157,15 @@
     font-size: 12px;
 }
 
+/* Deployment notice (config.json "notice"): a plain strip above everything, always shown */
+.site-notice {
+    padding: 6px var(--spacing-2xl);
+    background: #1f2933;
+    color: #fff;
+    font-size: var(--font-size-sm);
+    text-align: center;
+}
+
 /* ============================================
    BANNER (dismissible info bar above content)
    ============================================ */

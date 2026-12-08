@@ -6,10 +6,10 @@ import {
   GroupedResult, GroupedPopulationResult, ModelInfo,
   VectorSearchResult, PopulationVectorSearchResult,
 } from '../../../types/VectorSearch';
-import { TITLE } from '../../../constants/const';
 import { modelRank } from '../../../constants/semanticSearch';
 import PageHelp from '../../components/help/PageHelp';
 import { Icon } from '../../elements/Icon';
+import {appConfig} from '../../../config'
 
 const PAGE_SIZE = 10;
 const DEFAULT_MODEL = 'qwen3';
@@ -187,7 +187,7 @@ function SemanticSearchPageContent() {
   const totalProteins = functionGrouped.length + populationGrouped.length;
 
   useEffect(() => {
-    document.title = `Semantic Search | ${TITLE}`;
+    document.title = `Semantic Search | ${appConfig.title}`;
     getSemanticSearchModels().then(setModels);
   }, []);
 

@@ -1,12 +1,12 @@
 import DefaultPageLayout from '../../layout/DefaultPageLayout'
-import {TITLE} from '../../../constants/const'
 import SearchPage from "./SearchPage";
 import React, {useEffect} from "react";
+import {appConfig} from '../../../config'
 
 const HomePageContent = () => {
 
   useEffect(() => {
-    document.title = `Home | ${TITLE}`;
+    document.title = `Home | ${appConfig.title}`;
   }, []);
 
   return (

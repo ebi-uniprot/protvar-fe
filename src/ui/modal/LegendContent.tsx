@@ -109,7 +109,7 @@ export function LegendContent() {
     <div className="legend-content">
       {/* Colour toggle at the very top */}
       <div className="legend-toggle-wrap">
-        <label className="toggle-switch" title="Toggle between ProtVar standardised and original source colours">
+        <label className="toggle-switch" title="Toggle between standardised and original source colours">
           <input type="checkbox" checked={stdColor} onChange={() => updateState("stdColor", !stdColor)} />
           <span className="toggle-track"><span className="toggle-thumb"></span></span>
           <span className="toggle-label">ProtVar standardised colours</span>

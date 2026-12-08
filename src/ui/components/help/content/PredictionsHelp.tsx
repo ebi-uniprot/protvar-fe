@@ -69,7 +69,7 @@ export const PredictionsHelp: React.FC = () => {
     <div className="help-content">
       <h1 id="predictions">Predictions</h1>
 
-      <label className="toggle-switch" title="Toggle between ProtVar standardised and original source colours">
+      <label className="toggle-switch" title="Toggle between standardised and original source colours">
         <input type="checkbox" checked={stdColor} onChange={() => updateState('stdColor', !stdColor)} />
         <span className="toggle-track"><span className="toggle-thumb"></span></span>
         <span className="toggle-label">ProtVar colours</span>

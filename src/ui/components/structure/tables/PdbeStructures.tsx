@@ -63,7 +63,7 @@ function PdbeStructures({ isoFormAccession, pdbeData, selectedPdbId, setSelected
   return (
     <>
       <div className="structure-section-header">
-        PDBe Experimental Structure <ExtLink url={PDB_URL_INTERFACE_BY_PROTEIN + isoFormAccession} />
+        PDBe Experimental Structure <ExtLink url={PDB_URL_INTERFACE_BY_PROTEIN + isoFormAccession} title="View in PDBe" />
         <span className="count-badge">{count}</span>
       </div>
       <div className="structure-col-header pdb-col-header">

@@ -1,11 +1,11 @@
 import DefaultPageLayout from "../../layout/DefaultPageLayout";
 import React, {useEffect, useState} from "react";
 import {Link, useLocation} from 'react-router-dom';
-import {TITLE} from "../../../constants/const";
 import {HelpContent} from "../../components/help/HelpContent";
 import {ProtVarLinksCard} from "./ProtVarLinksCard";
 import {HELP} from "../../../constants/BrowserPaths";
 import { Icon } from '../../elements/Icon';
+import {appConfig} from '../../../config'
 
 interface HelpItem {
   name: string;
@@ -94,7 +94,7 @@ function HelpPageContent() {
   const [content, setContent] = useState<React.JSX.Element | null>(null);
 
   useEffect(() => {
-    document.title = `Help | ${TITLE}`;
+    document.title = `Help | ${appConfig.title}`;
     const hash = location.hash.slice(1);
     const [section, subsection] = hash.split(':');
     setId(section);

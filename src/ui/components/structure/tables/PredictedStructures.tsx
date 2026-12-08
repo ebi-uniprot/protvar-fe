@@ -74,7 +74,7 @@ function PredictedStructures({
     <>
       <div className="structure-section-header">
         Predicted Structure based on AlphaFold{' '}
-        <ExtLink url={ALPHAFOLD_URL_INTERFACE_BY_PROTEIN + isoFormAccession} />
+        <ExtLink url={ALPHAFOLD_URL_INTERFACE_BY_PROTEIN + isoFormAccession} title="View in AlphaFold DB" />
       </div>
       <div className="structure-col-header predicted-col-header">
         <span></span>

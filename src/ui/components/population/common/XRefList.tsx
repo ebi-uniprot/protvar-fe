@@ -110,7 +110,7 @@ function XRefList({xrefs, populationFrequencies, clinicalSignificances, protVarL
                         ? <ExtLink url={xref.url} text={xref.id} />
                         : <span className="id-plain">{xref.id}</span>}
                       {protVarLinks && shouldShowProtVarLink(xref.id, source) &&
-                        <PVLink url={buildProtVarUrl(xref.id)} title={`Open ${xref.id} in ProtVar`} />
+                        <PVLink url={buildProtVarUrl(xref.id)} title={`View ${xref.id}`} />
                       }
                     </span>
                   )}

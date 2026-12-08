@@ -9,6 +9,7 @@ import Navbar from "./Header/Navbar";
 import Footer from "./Footer/Footer";
 import {useStorage, STORAGE_CHANGE} from "../../context/StorageContext";
 import { Icon } from '../elements/Icon';
+import { appConfig } from '../../config';
 
 /** Grid column between the app sidebar and the page content; a page portals a side panel into it. */
 export const SIDE_PANEL_ID = 'page-side-panel'
@@ -42,7 +43,7 @@ const bannerText = (
 function DefaultPageLayout({ content }: DefaultPageLayoutProps) {
   // Read the dismissal up front: each page mounts its own layout, so starting from "shown" and hiding it in an
   // effect would replay the slide-closed animation on every navigation.
-  const [showBanner, setShowBanner] = useState(() => bannerText != null && !sessionStorage.getItem(SESSION_BANNER));
+  const [showBanner, setShowBanner] = useState(() => appConfig.announcement && bannerText != null && !sessionStorage.getItem(SESSION_BANNER));
   const { getHistory, getDownloads, getPrefs } = useStorage()
   const [isExpanded, setIsExpanded] = useState(() => getPrefs().sidebarExpanded)
   const [numResults, setNumResults] = useState<number>(() => getHistory().length)
@@ -67,6 +68,9 @@ function DefaultPageLayout({ content }: DefaultPageLayoutProps) {
   return (
     <>
       <div id="content" className="content">
+        {/* Deployment notice (config.json): always shown, not dismissible */}
+        {appConfig.notice && <div className="site-notice" role="note">{appConfig.notice}</div>}
+
         {/* Announcement: full width above the masthead, dismissible for the session */}
         {/* Stays mounted so hiding / showing it can slide (see .banner-slide) */}
         <div className={`banner-slide${showBanner ? ' open' : ''}`}>
@@ -82,7 +86,7 @@ function DefaultPageLayout({ content }: DefaultPageLayoutProps) {
 
         <div id="masthead" className="masthead">
           <div className="masthead-inner">
-            <Navbar onShowBanner={!showBanner ? () => { sessionStorage.removeItem(SESSION_BANNER); setShowBanner(true); } : undefined} />
+            <Navbar onShowBanner={appConfig.announcement && !showBanner ? () => { sessionStorage.removeItem(SESSION_BANNER); setShowBanner(true); } : undefined} />
           </div>
         </div>
 

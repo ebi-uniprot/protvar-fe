@@ -85,7 +85,7 @@ function AlleleFreqCard({ allele, freq, genomicVariant, stdColor }: AlleleFreqCa
           {freq.ac}/{freq.an}
         </span>
       )}
-      <ExtLink url={gnomadUrl} title={`View ${allele} in GnomAD`} />
+      <ExtLink url={gnomadUrl} title={`View ${allele} in gnomAD`} />
     </div>
   );
 }

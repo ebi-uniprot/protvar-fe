@@ -26,9 +26,9 @@ const SiteLinks: React.FC<SiteLinksProps> = ({ linkClass, labelClass }) => (
       // the one link that opens a new tab says so (↗), as the app's other external links do
       const body = <><Icon name={icon} /><span className={labelClass}>{label}{href && <span className="ext-arrow" aria-hidden="true">↗</span>}</span></>;
       return href
-        ? <a key={label} href={href} title={`ProtVar ${label}`} target="_blank" rel="noopener noreferrer"
+        ? <a key={label} href={href} title={label} target="_blank" rel="noopener noreferrer"
              className={linkClass}>{body}</a>
-        : <NavLink key={label} to={to!} title={`ProtVar ${label}`}
+        : <NavLink key={label} to={to!} title={label}
                    className={({ isActive }) => `${linkClass}${isActive ? ' active' : ''}`}>{body}</NavLink>;
     })}
   </>

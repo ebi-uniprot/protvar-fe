@@ -5,6 +5,7 @@ import reportWebVitals from './reportWebVitals';
 
 import App from './ui/App';
 import {loadThirdPartyScripts} from './thirdParty';
+import {loadConfig} from './config';
 // IBM Plex Sans (the EBI Visual Framework font), self-hosted: no third-party font request
 import '@fontsource/ibm-plex-sans/400.css';
 import '@fontsource/ibm-plex-sans/500.css';
@@ -12,11 +13,11 @@ import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/ibm-plex-sans/700.css';
 
 const root = createRoot(document.getElementById("root") as HTMLElement);
-root.render(
+loadConfig().then(() => root.render(
   <BrowserRouter basename={process.env.PUBLIC_URL}>
     <App/>
   </BrowserRouter>
-);
+));
 loadThirdPartyScripts();
 
 // If you want to start measuring performance in your app, pass a function

@@ -13,7 +13,7 @@ const NotFoundPageContent = () => {
       <p className="error-page-text">
         The page you&apos;re looking for doesn&apos;t exist or may have moved.
         Try a variant search from the homepage, or{' '}
-        <Link to={CONTACT} title="Contact us" className="ref-link">get in touch</Link>{' '}
+        <Link to={CONTACT} title="Contact" className="ref-link">get in touch</Link>{' '}
         if you followed a link here.
       </p>
       <div className="error-page-actions">

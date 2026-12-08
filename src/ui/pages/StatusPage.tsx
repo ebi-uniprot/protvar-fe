@@ -1,6 +1,5 @@
 import React, {useEffect} from 'react'
 import DefaultPageLayout from '../layout/DefaultPageLayout'
-import {TITLE} from '../../constants/const'
 import {useStatus} from '../../context/StatusContext'
 import {OverallState, ServiceState} from '../../types/StatusResponse'
 import {getRelativeTime, parseDateString} from '../../utills/DateUtil'
@@ -8,6 +7,7 @@ import {modelRank} from '../../constants/semanticSearch'
 import {useStats} from '../../context/StatsContext'
 import {formatNumber} from './release/Statistics'
 import { Icon } from '../elements/Icon';
+import {appConfig} from '../../config'
 
 const POLL_INTERVAL_MS = 30_000
 const MAX_POLL_DURATION_MS = 15 * 60 * 1000   // give up after 15 min of an idle/forgotten tab
@@ -73,7 +73,7 @@ function StatusPageContent() {
   const {status, error, hasBackendData, startPolling} = useStatus()
 
   useEffect(() => {
-    document.title = `Status | ${TITLE}`
+    document.title = `Status | ${appConfig.title}`
   }, [])
 
   // Active polling while this page is open. Pauses on hidden tabs; gives up

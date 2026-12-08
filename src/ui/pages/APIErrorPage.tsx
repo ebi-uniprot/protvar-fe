@@ -13,7 +13,7 @@ const APIErrorContent = () => {
     <p className="error-page-text">
       We couldn&apos;t complete your request — one of our services may be
       temporarily unavailable. Please try again in a few minutes, or{' '}
-      <Link to={CONTACT} title="Contact us" className="ref-link">get in touch</Link>{' '}
+      <Link to={CONTACT} title="Contact" className="ref-link">get in touch</Link>{' '}
       if it keeps happening.
     </p>
     <div className="error-page-actions">

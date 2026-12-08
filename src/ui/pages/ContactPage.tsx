@@ -1,12 +1,12 @@
 import DefaultPageLayout from "../layout/DefaultPageLayout";
 import { useEffect } from "react";
-import { TITLE } from "../../constants/const";
 import {CONTACT_FORM_URL} from "../../constants/ExternalUrls";
 import { Icon } from '../elements/Icon';
+import {appConfig} from '../../config'
 
 function ContactPageContent() {
   useEffect(() => {
-    document.title = `Contact | ${TITLE}`;
+    document.title = `Contact | ${appConfig.title}`;
   }, []);
 
   return (

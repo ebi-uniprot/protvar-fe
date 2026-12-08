@@ -7,11 +7,11 @@ interface LinkProps {
   text?: string;
 }
 
-// Open something in ProtVar from within ProtVar: the logo ring + variant atom, drawn inline with no tile so it
+// Open something in this app from within it: the logo ring + variant atom, drawn inline with no tile so it
 // takes its colours from the theme (--pv-mark-*), same tab, scrolled to the top (an in-app route, so no ↗).
 // `url` is an app route, e.g. /search?q=rs334. Other sites use the tiled public/images/protvar-mark.svg.
 export const PVLink = ({ url,
-                     title = "View in ProtVar"} : LinkProps) => {
+                     title = "View"} : LinkProps) => {
   // a new result in the same page: start at its top (the router keeps the scroll position)
   return <Link to={url} className="protvar-link" title={title} aria-label={title}
                onClick={() => window.scrollTo({ top: 0 })}>

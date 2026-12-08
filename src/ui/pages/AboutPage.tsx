@@ -21,7 +21,6 @@ import AlphaFillLogo from "../../images/alphafill-logo.svg";
 import GnomadLogo from "../../images/gnomad-logo.svg";
 import UKFGLogo from "../../images/ukfg-logo.svg";
 import PopEVELogo from "../../images/popeve-logo.png";
-import {TITLE} from "../../constants/const";
 import {ExtLink} from "../components/common/Link";
 import {StatsGrid} from "./release/Statistics";
 import {
@@ -53,6 +52,7 @@ import {
   REFSEQ_HOME_URL, DBSNP_URL, CLINVAR_RCV_URL
 } from "../../constants/ExternalUrls";
 import { Icon } from '../elements/Icon';
+import {appConfig} from '../../config'
 
 // Data & tools tiles. Caption only where the logo doesn't carry the name (`caption`),
 // or `links` when one logo stands for several resources.
@@ -121,7 +121,7 @@ const AckTile = ({ tool }: { tool: AckTool }) => (
 
 function AboutPageContent() {
   useEffect(() => {
-    document.title = `About | ${TITLE}`;
+    document.title = `About | ${appConfig.title}`;
   }, []);
 
   return (

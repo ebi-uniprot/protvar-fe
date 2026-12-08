@@ -1,4 +1,3 @@
-export const TITLE='EMBL-EBI ProtVar - Contextualising human missense variation'
 
 // URLs
 export const API_URL = process.env.REACT_APP_API_BASE_URL;
