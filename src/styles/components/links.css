@@ -184,6 +184,22 @@
 }
 
 /* ============================================
+   SWITCHED-OFF LINK (host in config.json linksOff)
+   Still reads as a link, muted; a span (role=link, aria-disabled), so not clickable
+   ============================================ */
+
+.link-off,
+.link-off:hover,
+.ext-link.link-off:hover,
+.text-link.link-off:hover {
+    color: var(--color-primary);
+    background: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+    text-decoration: underline dotted !important;
+}
+
+/* ============================================
    DARK MODE SUPPORT
    ============================================ */
 
@@ -208,4 +224,8 @@
 
 :root[data-theme="dark"] .view-structure-button:hover {
         color: var(--color-primary-light);
+}
+:root[data-theme="dark"] .link-off:hover {
+        background: none;
+        color: var(--color-primary);
 }

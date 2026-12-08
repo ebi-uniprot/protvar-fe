@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState } from 'react';
 import { HELP } from '../constants/BrowserPaths';
 import { marked } from 'marked';
+import {linkAllowed, LINK_OFF_TITLE} from '../config';
 
 interface MarkdownMap {
   [fileName: string]: React.JSX.Element | null;
@@ -33,7 +34,8 @@ renderer.link = (href, title, text) => {
     const titleAttr = title ? ` title="${title}"` : '';
     return `<a href="${href}"${titleAttr}>${text}</a>`;
   }
-  // All other links (internal example links and external URLs) open in a new tab
+  // All other links (internal example links and external URLs) open in a new tab; a host switched off: a muted, non-clickable link
+  if (href && !linkAllowed(href)) return `<span class="link-off" role="link" aria-disabled="true" title="${LINK_OFF_TITLE}">${text}</span>`;
   const titleAttr = title ? ` title="${title}"` : '';
   return `<a href="${href}"${titleAttr} target="_blank" rel="noopener noreferrer">${text}</a>`;
 };

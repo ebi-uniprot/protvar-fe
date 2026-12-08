@@ -4,5 +4,6 @@
   "edition": "",
   "notice": "",
   "headerColor": "",
-  "announcement": true
+  "announcement": true,
+  "linksOff": []
 }

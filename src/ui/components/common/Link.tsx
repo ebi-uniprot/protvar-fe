@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { linkAllowed, LINK_OFF_TITLE } from "../../../config";
 
 interface LinkProps {
   url: string;
@@ -25,8 +26,15 @@ export const PVLink = ({ url,
   </Link>
 }
 
+// A link whose host is switched off in config.json: still looks like a link, muted, but not one (not clickable)
+const offTitle = (title?: string) => title ? `${title} (${LINK_OFF_TITLE.toLowerCase()})` : LINK_OFF_TITLE
+
 // External link with arrow icon
 export const ExtLink = ({ url, title, text} : LinkProps) => {
+  if (!linkAllowed(url)) return <span className="ext-link link-off" role="link" aria-disabled="true" title={offTitle(title)}>
+    {text && `${text} `}
+    <span className="ext-arrow">↗</span>
+  </span>
   return <a href={url} className="ext-link"
       title={title}
       target="_blank" rel="noopener noreferrer">
@@ -37,6 +45,7 @@ export const ExtLink = ({ url, title, text} : LinkProps) => {
 
 // External link with plain text, no icon — for inline or table cell use
 export const TextLink = ({ url, title, text} : LinkProps) => {
+  if (!linkAllowed(url)) return <span className="text-link link-off" role="link" aria-disabled="true" title={offTitle(title)}>{text}</span>
   return <a
       href={url}
       title={title}

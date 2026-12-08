@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import {PUBMED_URL} from "../../../constants/ExternalUrls";
 import { Icon } from '../../elements/Icon';
+import {linkAllowed, LINK_OFF_TITLE} from '../../../config';
 
 interface ExpandableTextProps {
   text: string;
@@ -25,7 +26,7 @@ export const ExpandableText: React.FC<ExpandableTextProps> = ({
         parts.push(input.substring(lastIndex, match.index));
       }
       parts.push('PubMed:');
-      parts.push(
+      parts.push(linkAllowed(PUBMED_URL + match[1]) ?
         <a
           key={`pubmed-${match[1]}-${keyCounter++}`}
           href={PUBMED_URL + match[1]}
@@ -35,6 +36,8 @@ export const ExpandableText: React.FC<ExpandableTextProps> = ({
         >
           {match[1]}
         </a>
+        : <span key={`pubmed-${match[1]}-${keyCounter++}`} className="pubmed-link link-off" role="link"
+                aria-disabled="true" title={LINK_OFF_TITLE}>{match[1]}</span>
       );
       lastIndex = regex.lastIndex;
     }
