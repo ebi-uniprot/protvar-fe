@@ -158,7 +158,7 @@ function HelpPageContent() {
           content
         ) : (
           <div className="help-welcome">
-            <h5>ProtVar Help</h5>
+            <h1 className="page-header">ProtVar Help</h1>
             <p>Select a topic from the left to get started, or jump straight in with a direct link:</p>
             <ProtVarLinksCard />
           </div>

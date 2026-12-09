@@ -26,7 +26,7 @@ function ReleasePageContent() {
 
   return (
     <div className="container">
-      <h5 className="page-header">Release</h5>
+      <h1 className="page-header">Release</h1>
 
       <p className="release-intro">
         ProtVar's UI, API and data are versioned independently and may be released on separate

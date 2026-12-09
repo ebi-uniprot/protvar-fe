@@ -244,9 +244,7 @@
     min-width: 0;
 }
 
-.help-welcome h5 {
-    font-size: var(--font-size-xl);
-    color: var(--color-brand);
+.help-welcome .page-header {
     margin-bottom: 8px;
 }
 

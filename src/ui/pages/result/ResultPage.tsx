@@ -817,7 +817,7 @@ function ResultPageContent({ mode: modeProp, queryType, idType }: ResultPageProp
   return <div>
     {/* ── Title + count on one line ── */}
     <div className="page-header-row" ref={resultsTopRef}>
-      <h5 className="page-header" title={isUploadedResult && input && !isDataset ? `Upload ${input}` : undefined}>{pageTitle}</h5>
+      <h1 className="page-header" title={isUploadedResult && input && !isDataset ? `Upload ${input}` : undefined}>{pageTitle}</h1>
       {data && !isQueryMode && (
         <span className="page-header-count page-header-count--inline">{
           data.totalInputs != null

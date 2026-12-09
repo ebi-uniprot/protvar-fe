@@ -84,7 +84,7 @@ function StatusPageContent() {
   if (!status) {
     return (
       <div className="container">
-        <h5 className="page-header">Status</h5>
+        <h1 className="page-header">Status</h1>
         <p>Loading…</p>
       </div>
     )
@@ -94,7 +94,7 @@ function StatusPageContent() {
 
   return (
     <div className="container">
-      <h5 className="page-header">Status</h5>
+      <h1 className="page-header">Status</h1>
       <p className="status-meta">
         Last checked {getRelativeTime(parseDateString(status.checked))}. Refreshes every 30s while this tab is open;
         pauses in background tabs.

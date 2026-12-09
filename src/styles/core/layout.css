@@ -64,8 +64,13 @@ a:focus-visible {
     flex-wrap: wrap;
 }
 
+/* Page title: one style for every page (h1.page-header; the home page's .form-title h1 matches) */
 .page-header {
     margin: 0;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    color: var(--color-text-primary);
 }
 
 /* Subtle result count under the page header — replaces the

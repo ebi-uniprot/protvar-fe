@@ -126,7 +126,7 @@ function AboutPageContent() {
 
   return (
     <div className="container">
-      <h5 className="page-header">About ProtVar</h5>
+      <h1 className="page-header">About ProtVar</h1>
 
       {/* What is ProtVar */}
       <section className="about-section">

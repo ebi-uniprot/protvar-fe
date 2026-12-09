@@ -13,7 +13,7 @@ const CitationsContent: React.FC = () => {
   return (
     <div className="container citations-page">
       <div className="page-header-row">
-        <h5 className="page-header">Research using ProtVar</h5>
+        <h1 className="page-header">Research using ProtVar</h1>
         {citations && <span className="page-header-count page-header-count--inline">{citations.length} citations</span>}
       </div>
       <p className="citations-intro">

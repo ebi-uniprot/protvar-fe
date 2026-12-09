@@ -433,7 +433,7 @@ function ActivityPageContent() {
   return (
     <div className="container">
       <div className="page-header-row">
-        <h5 className="page-header">Activity</h5>
+        <h1 className="page-header">Activity</h1>
         <PageHelp topics={[{ name: 'activity', title: 'History & downloads' }]} />
       </div>
 

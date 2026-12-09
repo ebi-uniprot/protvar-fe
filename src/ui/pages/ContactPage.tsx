@@ -11,7 +11,7 @@ function ContactPageContent() {
 
   return (
     <div className="container">
-      <h5 className="page-header">Contact us</h5>
+      <h1 className="page-header">Contact us</h1>
 
       <div className="contact-intro">
         <div className="contact-intro-text">

@@ -255,9 +255,9 @@ function SemanticSearchPageContent() {
       <div className="semantic-header">
         {/* the heading, with the counts under it */}
         <div className="semantic-title">
-          <h5 className="page-header">
+          <h1 className="page-header">
             {query ? <>Results for <em>"{query}"</em></> : 'Semantic Search'}
-          </h5>
+          </h1>
           {/* the model first (it stays put while results load), then the counts */}
           <div className="semantic-meta">
             {orderedModels.length > 1 && (
