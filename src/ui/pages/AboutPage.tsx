@@ -23,6 +23,7 @@ import Missense3DLogo from "../../images/missense3d-logo.png";
 import AlphaFillLogo from "../../images/alphafill-logo.svg";
 import GnomadLogo from "../../images/gnomad-logo.svg";
 import UKFGLogo from "../../images/ukfg-logo.svg";
+import UKFGLogoDark from "../../images/ukfg-logo-dark.svg";
 import PopEVELogo from "../../images/popeve-logo.png";
 import {ExtLink} from "../components/common/Link";
 import {StatsGrid} from "./release/Statistics";
@@ -209,7 +210,7 @@ function AboutPageContent() {
             <img src={OTLogo} loading="lazy" alt="Open Targets" className="about-funder-logo" />
           </ExtLink>
           <ExtLink url={UKFG_URL} title="UK Human Functional Genomics Initiative">
-            <img src={UKFGLogo} loading="lazy" alt="UK Human Functional Genomics Initiative" className="about-funder-logo" />
+            <ThemedImg light={UKFGLogo} dark={UKFGLogoDark} alt="UK Human Functional Genomics Initiative" className="about-funder-logo" />
           </ExtLink>
         </div>
       </section>
