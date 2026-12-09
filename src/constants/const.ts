@@ -1,10 +1,10 @@
 
 // URLs
-export const API_URL = process.env.REACT_APP_API_BASE_URL;
+export const API_URL = import.meta.env.REACT_APP_API_BASE_URL;
 
 // Third-party services; a build can switch them off
-export const GA_ID = process.env.REACT_APP_GA_ID || '';              // Google Analytics; empty = off
-export const SOCIAL_ENABLED = process.env.REACT_APP_SOCIAL !== 'false'; // X timeline + follow, mailing-list signup
+export const GA_ID = import.meta.env.REACT_APP_GA_ID || '';              // Google Analytics; empty = off
+export const SOCIAL_ENABLED = import.meta.env.REACT_APP_SOCIAL !== 'false'; // X timeline + follow, mailing-list signup
 export const PV_FTP = 'https://ftp.ebi.ac.uk/pub/databases/ProtVar'
 
 // Results pagination constants

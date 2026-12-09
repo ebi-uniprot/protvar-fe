@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { DOWNLOAD_STATUS_INFO } from '../../../../types/DownloadRecord'
 import { HELP } from '../../../../constants/BrowserPaths'
 import { Icon } from '../../../elements/Icon';
+import { PUBLIC_URL } from '../../../../config';
 
 export const ActivityHelp = () => (
   <div className="help-content">
@@ -15,7 +16,7 @@ export const ActivityHelp = () => (
     </p>
 
     <h2 id="activity:activity-history">History</h2>
-    <img src={`${process.env.PUBLIC_URL}/images/history.png`} alt="Activity History tab" />
+    <img src={`${PUBLIC_URL}/images/history.png`} alt="Activity History tab" />
     <p>
       History records two kinds of entries:
     </p>
@@ -44,7 +45,7 @@ export const ActivityHelp = () => (
     </p>
 
     <h2 id="activity:activity-downloads">Downloads</h2>
-    <img src={`${process.env.PUBLIC_URL}/images/activity_downloads.png`} alt="Activity Downloads tab" />
+    <img src={`${PUBLIC_URL}/images/activity_downloads.png`} alt="Activity Downloads tab" />
     <p>
       Downloads can be requested from any <Link to={`${HELP}#results`}>result page</Link>{' '}
       using the <Icon name="download" /> <strong>Download</strong> button in the

@@ -21,8 +21,8 @@ import { pangolinAttr, pangolinDetail, PANGOLIN_SCORE_ATTR } from "../../compone
 import { amScoreAttr, formatAMScore } from "../../components/function/prediction/AlphaMissensePred";
 import { formatPopEveScore, getPopEveColor, getPopEveClass, POPEVE_SCORE_ATTR } from "../../components/function/prediction/PopEvePred";
 import LoaderRow from "./LoaderRow";
-import { ReactComponent as ChevronDownIcon } from "../../../images/chevron-down.svg";
-import { ReactComponent as ChevronUpIcon } from "../../../images/chevron-up.svg";
+import ChevronDownIcon from "../../../images/chevron-down.svg?react";
+import ChevronUpIcon from "../../../images/chevron-up.svg?react";
 import { EmptyElement } from "../../../constants/ConstElement";
 import { aaChangeTip, CanonicalIcon, ConsequenceBadge, getProteinName, getConsequenceFullName } from "./AlternateIsoFormRow";
 import { Gene, Isoform, VariantInput, GenomicVariant } from "../../../types/MappingResponse";

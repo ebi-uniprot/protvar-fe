@@ -28,7 +28,7 @@ workflow:
     - when: always
 
 .js:
-  image: dockerhub.ebi.ac.uk/uniprot/variation/protvar-deploy/cached/node-22
+  image: dockerhub.ebi.ac.uk/uniprot/variation/protvar-deploy/cached/node-26
   before_script:
     - node --version
     - npm --version
@@ -99,7 +99,7 @@ main-deploy:
 # emails the recipients in Settings > Integrations > Pipeline status emails.
 link_check:
   stage: link_check
-  image: dockerhub.ebi.ac.uk/uniprot/variation/protvar-deploy/cached/node-22
+  image: dockerhub.ebi.ac.uk/uniprot/variation/protvar-deploy/cached/node-26
   only:
     refs: [schedules]
   script:

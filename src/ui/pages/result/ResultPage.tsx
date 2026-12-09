@@ -43,6 +43,7 @@ import SearchFilters, {
   SearchFilterParams
 } from "../../components/search/SearchFilters";
 import { Icon } from '../../elements/Icon';
+import { PUBLIC_URL } from '../../../config';
 
 const INVALID_PAGE = `The requested page number is invalid or out of range. Displaying page ${DEFAULT_PAGE} by default.`
 const INVALID_PAGE_SIZE = `The specified page size is invalid. Using the default page size of ${DEFAULT_PAGE_SIZE} instead.`
@@ -255,7 +256,7 @@ function ResultPageContent({ mode: modeProp, queryType, idType }: ResultPageProp
       sessionStorage.removeItem(SESSION_REDIRECT);
       toast.info(
         <><Icon name="arrow-return-left" /> You arrived via a deprecated URL —{' '}
-          <a href={`${process.env.PUBLIC_URL}/help#protvar-links`} target="_blank" rel="noopener noreferrer">
+          <a href={`${PUBLIC_URL}/help#protvar-links`} target="_blank" rel="noopener noreferrer">
             see updated format
           </a>
         </>,

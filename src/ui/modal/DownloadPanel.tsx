@@ -16,6 +16,7 @@ import {SearchFilterParams} from "../components/search/SearchFilters";
 import {isTotalCapped, isTotalUnknown} from "../../utills/PaginationFormat";
 import {useResultColumns} from "../pages/result/useResultColumns";
 import {RESULT_VIEWS, viewOf, visibleColumns} from "../../constants/resultColumns";
+import { PUBLIC_URL } from '../../config';
 
 interface DownloadForm {
   email: string
@@ -221,7 +222,7 @@ export function DownloadPanel(props: DownloadPanelProps) {
         <div className="dp-group dp-group--full">
           <div className="dp-group-label dp-group-label--row">
             Add annotations
-            <a href={`${process.env.PUBLIC_URL}/help#download-format`} target="_blank" rel="noopener noreferrer">See all columns</a>
+            <a href={`${PUBLIC_URL}/help#download-format`} target="_blank" rel="noopener noreferrer">See all columns</a>
           </div>
           {ANNOTATIONS.map(a => (
             <label key={a.key} className="dp-option">

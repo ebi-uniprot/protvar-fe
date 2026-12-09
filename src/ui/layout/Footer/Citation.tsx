@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Icon } from '../../elements/Icon';
 import { CITATIONS } from '../../../constants/BrowserPaths';
+import { PUBLIC_URL } from '../../../config';
 
 export interface CitationEntry {
   Authors: string;
@@ -68,7 +69,7 @@ export const loadCitations = (): Promise<CitationEntry[]> => {
   if (cachedCitations !== null) return Promise.resolve(cachedCitations);
   if (loadingPromise !== null) return loadingPromise;
 
-  loadingPromise = fetch(`${process.env.PUBLIC_URL}/citations.csv`)
+  loadingPromise = fetch(`${PUBLIC_URL}/citations.csv`)
     .then(response => {
       if (!response.ok) throw new Error('Failed to load citations');
       return response.text();

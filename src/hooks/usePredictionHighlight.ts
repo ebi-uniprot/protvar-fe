@@ -27,7 +27,7 @@ export function usePredictionHighlight() {
   const location = useLocation();
   const navigate = useNavigate();
   const [highlightedPrediction, setHighlightedPrediction] = useState<PredictionType | null>(null);
-  const timeoutRef = useRef<NodeJS.Timeout>();
+  const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
 
   const triggerHighlight = useCallback((pred: PredictionType) => {
     setHighlightedPrediction(pred);

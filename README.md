@@ -4,7 +4,7 @@ The web UI for **ProtVar**, UniProt's variant annotation tool at EBI. It lets
 users submit genomic/protein variants and explore their functional, structural,
 population and predicted-effect annotations.
 
-- React 18 + TypeScript, bootstrapped with Create React App (`react-scripts`)
+- React 18 + TypeScript, built with Vite (`vite.config.ts`; env names and output paths kept from the old Create React App setup)
 - Talks to the [ProtVar back-end](https://github.com/ebi-uniprot/protvar-be) for
   all variant data
 - Live service: <https://www.ebi.ac.uk/ProtVar>

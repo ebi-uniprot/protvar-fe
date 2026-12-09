@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState } from 'react';
 import { HELP } from '../constants/BrowserPaths';
 import { marked } from 'marked';
-import {linkAllowed, LINK_OFF_TITLE} from '../config';
+import {linkAllowed, LINK_OFF_TITLE, PUBLIC_URL } from '../config';
 
 interface MarkdownMap {
   [fileName: string]: React.JSX.Element | null;
@@ -30,7 +30,7 @@ const renderer = new marked.Renderer();
 renderer.link = (href, title, text) => {
   // Internal anchor links: prefix with /help so they navigate to the right section
   if (href && href.startsWith('#')) {
-    href = `${process.env.PUBLIC_URL}${HELP}${href}`;
+    href = `${PUBLIC_URL}${HELP}${href}`;
     const titleAttr = title ? ` title="${title}"` : '';
     return `<a href="${href}"${titleAttr}>${text}</a>`;
   }

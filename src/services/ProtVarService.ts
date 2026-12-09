@@ -1,7 +1,7 @@
 import {PredictionInfo} from "../types/Prediction";
 import qs from 'qs';
 import axios, {AxiosResponse} from 'axios';
-import {setupCache} from 'axios-cache-interceptor/dist/index.bundle';
+import {setupCache} from 'axios-cache-interceptor';
 import {
   API_URL,
   DEFAULT_HEADERS

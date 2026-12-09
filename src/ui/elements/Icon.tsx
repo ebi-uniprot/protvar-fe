@@ -122,7 +122,7 @@ export const Icon: React.FC<IconProps> = ({ name, className, ...rest }) => {
   const key = name.replace(/^bi-/, '');
   const Glyph = ICONS[key];
   if (!Glyph) {
-    if (process.env.NODE_ENV === 'development') console.warn(`Icon: unknown name "${name}"`);
+    if (import.meta.env.DEV) console.warn(`Icon: unknown name "${name}"`);
     return null;
   }
   const labelled = rest['aria-label'] !== undefined || rest.title !== undefined;

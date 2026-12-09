@@ -24,6 +24,7 @@ import {MarkdownProvider} from "../context/MarkdownContext";
 import '../styles/index.css';
 import { ToastContainer } from './toast/ToastContainer';
 import { ColumnId } from "../constants/resultColumns";
+import { PUBLIC_URL } from '../config';
 
 const empty: ReactElement = <></>;
 
@@ -59,7 +60,7 @@ export const initialState = {
 
 export const AppContext = createContext(initialState)
 
-export const APP_URL =   `${window.location.origin}${process.env.PUBLIC_URL}`
+export const APP_URL =   `${window.location.origin}${PUBLIC_URL}`
 
 export default function App() {
 

@@ -1,5 +1,5 @@
 import axios from "axios";
-import {setupCache} from "axios-cache-interceptor/dist/index.bundle";
+import {setupCache} from "axios-cache-interceptor";
 import {ALPHAFOLD_URL} from "../constants/ExternalUrls";
 import {AlphafoldResponse} from "../types/AlphafoldResponse";
 

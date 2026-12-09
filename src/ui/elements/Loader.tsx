@@ -1,6 +1,6 @@
 import { FC, HTMLAttributes } from 'react';
 import cn from 'classnames';
-import { ReactComponent as ProteinIcon } from '../../images/protein.svg';
+import ProteinIcon from '../../images/protein.svg?react';
 
 type Props = {
   progress?: number;
