@@ -3,12 +3,12 @@ import PdbeStructures from './tables/PdbeStructures';
 import PredictedStructures from './tables/PredictedStructures';
 import PdbeMolstar from "./viewer/molstar/PdbeMolstar";
 import InteractingStructures from "./tables/InteractingStructures";
+import Loader from "../../elements/Loader";
 import {getPredictedStructure} from "../../../services/AlphafoldService";
 import {getPredictionData, getStructureData} from "../../../services/ProtVarService";
 import {PdbeStructure} from "../../../types/PdbeStructure";
 import {AlphafoldResponseElement} from "../../../types/AlphafoldResponse";
 import {NoAnnotationData} from "../common/NoAnnotationData";
-import { AnnotationIntro, AnnotationLoading } from "../common/AnnotationIntro";
 import {hasAlphafillStructure} from "../../../services/AlphafillService";
 import {Interaction, Pocket} from "../../../types/Prediction";
 import {useStructureViewer} from "./useStructureViewer";
@@ -23,8 +23,7 @@ import {
 } from "./viewer/viewerColors";
 import {ALPHAFILL_URL} from "../../../constants/ExternalUrls";
 import { Icon } from '../../elements/Icon';
-
-const TITLE = 'Experimental and predicted structures';
+import { Badge } from "../../elements/Badge";
 
 
 
@@ -467,12 +466,18 @@ function StructureData(props: StructureDataProps) {
     return [variant];
   };
 
-  if (isLoading) return <AnnotationLoading title={TITLE} />;
-  if (!selected) return <NoAnnotationData title={TITLE} message={urlStructureWarning ?? "No structural data available for this protein"} />;
+  if (isLoading) return <div className="annotation-loader"><Loader /></div>;
+  if (!selected) return <NoAnnotationData message={urlStructureWarning ?? "No structural data available for this protein"} />;
 
   return (
     <div className="annotation-data-container">
-          <AnnotationIntro title={TITLE} richness={dataRichness} />
+          {/* Rich data: kept for now (the panel's heading is gone; the tab names the panel) */}
+          <div className="annotation-intro">
+            <span className="annotation-desc">Experimental and predicted structures</span>
+            {dataRichness > 0.7 && (
+              <Badge tone="brand" className="data-richness-badge" title={`Data richness: ${(dataRichness * 100).toFixed(0)}%`}><Icon name="check-circle-fill" /> Rich data</Badge>
+            )}
+          </div>
           {urlStructureWarning && (
             <div className="structure-url-notice">
               <Icon name="exclamation-triangle-fill" />

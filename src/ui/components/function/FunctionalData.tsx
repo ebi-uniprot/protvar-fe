@@ -1,5 +1,6 @@
 import { Pangolin } from "../../../types/MappingResponse";
 import { useState, useEffect, useMemo } from 'react';
+import Loader from '../../elements/Loader';
 import {getFunctionalData} from "../../../services/ProtVarService";
 import {FunctionalInfo} from "../../../types/FunctionalInfo";
 import {AmScore, TranslatedSequence} from "../../../types/MappingResponse";
@@ -10,10 +11,9 @@ import {RegionColumn} from './RegionColumn';
 import { filterFeaturesByPosition } from './utils/featureUtils';
 import {useStructureNavigation} from "../../../hooks/useStructureNavigation";
 import {NoAnnotationData} from "../common/NoAnnotationData";
-import { AnnotationIntro, AnnotationLoading } from "../common/AnnotationIntro";
 import {Comment} from "../../../types/Comment";
-
-const TITLE = 'Residue annotations and protein features';
+import { Icon } from '../../elements/Icon';
+import { Badge } from "../../elements/Badge";
 
 export interface FunctionalDataProps {
   annotation: string
@@ -85,14 +85,20 @@ function FunctionalData(props: FunctionalDataProps) {
   }, [apiData?.comments]);
 
   if (!apiData)
-    return <AnnotationLoading title={TITLE} />;
+    return <div className="annotation-loader"><Loader /></div>;
 
   if (!apiData.entryId)
-    return <NoAnnotationData title={TITLE} message="No functional data available for this residue" />;
+    return <NoAnnotationData message="No functional data available for this residue" />;
 
   return (
     <div className="annotation-data-container">
-      <AnnotationIntro title={TITLE} richness={dataRichness} />
+      {/* Rich data: kept for now (the panel's heading is gone; the tab names the panel) */}
+      <div className="annotation-intro">
+        <span className="annotation-desc">Residue annotations and protein features</span>
+        {dataRichness > 0.7 && (
+          <Badge tone="brand" className="data-richness-badge" title={`Data richness: ${(dataRichness * 100).toFixed(0)}%`}><Icon name="check-circle-fill" /> Rich data</Badge>
+        )}
+      </div>
       <div className="annotation-content">
         <div className="functional-annotations-grid">
           <ResidueColumn

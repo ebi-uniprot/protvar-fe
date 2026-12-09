@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from 'react';
+import Loader from '../../elements/Loader';
 import {getPopulationData} from "../../../services/ProtVarService";
 import {PopulationObservation, Variant} from "../../../types/PopulationObservation";
 import {NoAnnotationData} from "../common/NoAnnotationData";
-import { AnnotationIntro, AnnotationLoading } from "../common/AnnotationIntro";
 import {PopulationAlleleFreq} from "./PopulationAlleleFreq";
 import SubmittedVariantDetails from "./SubmittedVariantDetails";
 import CoLocatedVariantDetails from "./coLocated/CoLocatedVariantDetails";
 import AssociatedDiseases from "./common/AssociatedDiseases";
 import XRefList, { isSingleBaseChange } from "./common/XRefList";
 import PopulationFrequencyDetails from "./common/PopulationFrequencyDetails";
-
-const TITLE = 'Co-located variants and disease associations';
+import { Icon } from '../../elements/Icon';
+import { Badge } from "../../elements/Badge";
 
 interface PopulationDataProps {
   annotation: string
@@ -49,11 +49,11 @@ function PopulationData(props: PopulationDataProps) {
     }
   }, [poApiData, variantAA]);
 
-  if (!poApiData) return <AnnotationLoading title={TITLE} />;
+  if (!poApiData) return <div className="annotation-loader"><Loader /></div>;
 
   const proteinVariants = poApiData.variants || [];
   if (proteinVariants.length === 0 && (!poApiData.freqMap || Object.keys(poApiData.freqMap).length === 0)) {
-    return <NoAnnotationData title={TITLE} message="No population observation data available" />;
+    return <NoAnnotationData message="No population observation data available" />;
   }
 
   const submittedVariants = proteinVariants.filter(variant => variant.alternativeSequence === variantAA);
@@ -87,7 +87,13 @@ function PopulationData(props: PopulationDataProps) {
 
   return (
     <div className="annotation-data-container">
-      <AnnotationIntro title={TITLE} richness={dataRichness} />
+      {/* Rich data: kept for now (the panel's heading is gone; the tab names the panel) */}
+      <div className="annotation-intro">
+        <span className="annotation-desc">Co-located variants and disease associations</span>
+        {dataRichness > 0.7 && (
+          <Badge tone="brand" className="data-richness-badge" title={`Data richness: ${(dataRichness * 100).toFixed(0)}%`}><Icon name="check-circle-fill" /> Rich data</Badge>
+        )}
+      </div>
 
           <div className="annotation-grid">
             {/* Left Column: Submitted Variant */}

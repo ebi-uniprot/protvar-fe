@@ -44,7 +44,7 @@ const BENIGN_EXAMPLE = {
 };
 
 // AlphaFold help body, under the AlphaFold H3 in PredictionsHelp (opened from the
-// Structure panel's "Predictions" link, at its structure-based part).
+// Structure tab's "Predictions" link, at its structure-based part).
 export const AlphaFoldHelpContent: React.FC = () => (
   <>
     <p>

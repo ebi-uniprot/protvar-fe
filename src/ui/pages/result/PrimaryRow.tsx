@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { lazy, Suspense, useContext, useEffect, useState } from "react";
 import { Activity, BookOpen, Box, Users } from 'lucide-react';
 import { AppContext } from '../../App';
 import { HelpContent } from '../../components/help/HelpContent';
@@ -360,26 +360,6 @@ export function AnnotationPanels({
   const dismissHint = () => { sessionStorage.setItem(EXPLORE_HINT_KEY, '1'); setHintDismissed(true); };
   useEffect(() => { if (isOpen) localStorage.setItem(EXPLORE_HINT_KEY, '1'); }, [isOpen]);
 
-  // Head line: centre the name under the row's open tab (kept inside the panel)
-  const headRef = useRef<HTMLDivElement>(null);
-  const nameRef = useRef<HTMLSpanElement>(null);
-  useLayoutEffect(() => {
-    const head = headRef.current;
-    if (!head) return;
-    const place = () => {
-      const btn = head.closest('.result-annotation')?.previousElementSibling?.querySelector('.annotation-btn.active');
-      if (!btn) return;
-      const h = head.getBoundingClientRect(), b = btn.getBoundingClientRect();
-      const x = b.left + b.width / 2 - h.left;
-      const half = (nameRef.current?.offsetWidth ?? 0) / 2;
-      head.style.setProperty('--name-x', `${Math.min(x, h.width - half - 12)}px`);
-    };
-    place();
-    const ro = new ResizeObserver(place);
-    ro.observe(head);
-    return () => ro.disconnect();
-  }, [annotationExpanded]);
-
   const enspMap = new Map<string, string[]>();
   isoform.transcripts?.forEach(({ ensp, enst }) => {
     if (!enspMap.has(ensp)) enspMap.set(ensp, []);
@@ -411,28 +391,39 @@ export function AnnotationPanels({
       )}
       {isOpen && (
         <div className={`result-annotation result-annotation--${openType?.toLowerCase()}`}>
-          {/* No tab bar: the row's icons are the tabs (the open one joins this panel). Head line: the actions, and
-              the open one's name under it */}
-          <div className="annotation-head" ref={headRef}>
-            {openType && (
-              <button type="button" className="annotation-help" title={`Help: ${ANNOTATIONS[openType].name}`}
-                      onClick={() => appState.updateState('drawer', <HelpContent name={ANNOTATIONS[openType].help} />)}>
-                <BookOpen size={15} strokeWidth={1.75} aria-hidden="true" /> Help
+          <div className="annotation-tabs">
+            <div role="tablist" aria-label="Annotations" className="annotation-tablist">
+              {tabKeys.map(([type, key]) => {
+                const { name, Icon: AnnIcon } = ANNOTATIONS[type];
+                return (
+                  <button key={type} type="button" role="tab" aria-selected={key === annotationExpanded}
+                          className={`annotation-tab${key === annotationExpanded ? ' active' : ''}`}
+                          onClick={() => key !== annotationExpanded && toggleAnnotation(key)}>
+                    <AnnIcon size={16} strokeWidth={1.75} aria-hidden="true" /> {name}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="annotation-tabs-actions">
+              {openType && (
+                <button type="button" className="annotation-help" title={`Help: ${ANNOTATIONS[openType].name}`}
+                        onClick={() => appState.updateState('drawer', <HelpContent name={ANNOTATIONS[openType].help} />)}>
+                  <BookOpen size={15} strokeWidth={1.75} aria-hidden="true" /> Help
+                </button>
+              )}
+              {/* the tab's other help topics (Function: Predictions, Feature ranking; Structure: Predictions) */}
+              {openType && ANNOTATIONS[openType].moreHelp.map((t: { name: string; section?: string; title: string }) => (
+                <button key={t.title} type="button" className="annotation-help-link"
+                        onClick={() => appState.updateState('drawer', <HelpContent name={t.name} section={t.section} />)}>
+                  {t.title}
+                </button>
+              ))}
+              <ShareAnnotationIcon annotation={annotationExpanded} withText />
+              <button type="button" className="annotation-tabs-close" onClick={() => toggleAnnotation(annotationExpanded)}
+                      aria-label="Close annotations">
+                <Icon name="x" /> Close
               </button>
-            )}
-            {/* the panel's other help topics (Function: Predictions, Feature ranking; Structure: Predictions) */}
-            {openType && ANNOTATIONS[openType].moreHelp.map((t: { name: string; section?: string; title: string }) => (
-              <button key={t.title} type="button" className="annotation-help-link"
-                      onClick={() => appState.updateState('drawer', <HelpContent name={t.name} section={t.section} />)}>
-                {t.title}
-              </button>
-            ))}
-            <ShareAnnotationIcon annotation={annotationExpanded} withText />
-            <button type="button" className="annotation-close" onClick={() => toggleAnnotation(annotationExpanded)}
-                    aria-label="Close annotations">
-              <Icon name="x" /> Close
-            </button>
-            {openType && <span className="annotation-head-name" ref={nameRef}>{ANNOTATIONS[openType].name}</span>}
+            </div>
           </div>
           <Suspense fallback={<LoaderRow />}>
             {populationKey === annotationExpanded && (
