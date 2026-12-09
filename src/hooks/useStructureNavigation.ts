@@ -4,7 +4,7 @@
  */
 
 import { useCallback } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router';
 import {Interaction, Pocket} from "../types/Prediction";
 import { getAnnotationParam, setAnnotationParam } from '../ui/pages/result/annotationUrl';
 

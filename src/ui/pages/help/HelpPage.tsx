@@ -1,6 +1,6 @@
 import DefaultPageLayout from "../../layout/DefaultPageLayout";
 import React, {useEffect, useState} from "react";
-import {Link, useLocation} from 'react-router-dom';
+import {Link, useLocation} from 'react-router';
 import {HelpContent} from "../../components/help/HelpContent";
 import {ProtVarLinksCard} from "./ProtVarLinksCard";
 import {HELP} from "../../../constants/BrowserPaths";

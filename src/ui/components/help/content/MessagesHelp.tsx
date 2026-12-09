@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { HELP } from '../../../../constants/BrowserPaths'
 import { getMessageCatalogue } from '../../../../services/ProtVarService'
 import { MessageCatalogueEntry } from '../../../../types/PagedMappingResponse'

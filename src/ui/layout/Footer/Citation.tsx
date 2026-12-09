@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { Icon } from '../../elements/Icon';
 import { CITATIONS } from '../../../constants/BrowserPaths';

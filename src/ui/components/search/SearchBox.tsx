@@ -1,6 +1,6 @@
 // SearchBox.tsx
 import React, { useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router';
 import { HELP, SEARCH } from '../../../constants/BrowserPaths';
 import { resolveIdentifier, singleIdPath } from '../../../utills/InputTypeResolver';
 import { IdentifierType } from '../../../types/InputType';

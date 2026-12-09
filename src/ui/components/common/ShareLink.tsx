@@ -1,15 +1,16 @@
 import {
-  EmailIcon,
+  EmailLegacyIcon as EmailIcon,
   EmailShareButton,
-  FacebookIcon,
-  FacebookShareButton, LinkedinIcon,
+  FacebookLegacyIcon as FacebookIcon,
+  FacebookShareButton,
+  LinkedinLegacyIcon as LinkedinIcon,
   LinkedinShareButton,
-  TwitterShareButton,
-  XIcon
+  XShareButton,
+  XLegacyIcon as XIcon
 } from "react-share"
 import React, {useContext} from "react";
 import {APP_URL, AppContext} from "../../App";
-import {useLocation, useSearchParams} from "react-router-dom";
+import {useLocation, useSearchParams} from "react-router";
 import { Icon } from '../../elements/Icon';
 import { buildAnnotationParam, parseAnnotationKey, setAnnotationParam } from '../../pages/result/annotationUrl';
 
@@ -63,11 +64,11 @@ const ShareContent = (props: ShareLinkProps) => {
       <EmailShareButton url={props.shareUrl}
                         subject={props.title}>
         <EmailIcon size={28} round/>
-      </EmailShareButton> <TwitterShareButton
+      </EmailShareButton> <XShareButton
         url={props.shareUrl}
-        title={props.title}>
+        text={props.title}>
         <XIcon size={28} round/>
-      </TwitterShareButton> <FacebookShareButton url={props.shareUrl}>
+      </XShareButton> <FacebookShareButton url={props.shareUrl}>
         <FacebookIcon size={28} round/>
       </FacebookShareButton> <LinkedinShareButton url={props.shareUrl}>
         <LinkedinIcon size={28} round/>

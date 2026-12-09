@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router';
 import { Menu, X } from 'lucide-react';
 import { HOME } from '../../../constants/BrowserPaths';
 import SearchBox from "../../components/search/SearchBox";

@@ -1,8 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare module 'pdbe-molstar';
 
-declare namespace JSX {
-  interface IntrinsicElements {
-    'pdbe-molstar': any;
+// the <pdbe-molstar> custom element (React 19 types: JSX lives in the react module)
+declare module 'react' {
+  namespace JSX {
+    interface IntrinsicElements {
+      'pdbe-molstar': any;
+    }
   }
 }
+export {}

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router';
 import { ACTIVITY, HOME } from '../../../constants/BrowserPaths';
 import RecentActivity from '../../pages/result/RecentActivity';
 import { useStorage } from '../../../context/StorageContext';

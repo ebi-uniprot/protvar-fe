@@ -97,8 +97,8 @@ export default function AminoAcidCompare({
   }, [resetNonce]);
 
   const pane = (
-    canvasRef: React.RefObject<HTMLCanvasElement>,
-    containerRef: React.RefObject<HTMLDivElement>,
+    canvasRef: React.RefObject<HTMLCanvasElement | null>,
+    containerRef: React.RefObject<HTMLDivElement | null>,
     label: string,
   ) => (
     <div>

@@ -1,6 +1,6 @@
 import DefaultPageLayout from "../layout/DefaultPageLayout";
 import React, {useEffect} from "react";
-import {useSearchParams} from "react-router-dom";
+import {useSearchParams} from "react-router";
 import ReleaseNotes, {ReleaseBadge, ReleaseNote} from "./release/ReleaseNote";
 import Statistics from "./release/Statistics";
 import { Icon } from '../elements/Icon';

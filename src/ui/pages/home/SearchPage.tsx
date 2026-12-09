@@ -1,6 +1,6 @@
 // SearchPage.tsx
 import React, { useState, useRef, useEffect, ChangeEvent } from 'react';
-import {Link, useNavigate, useSearchParams} from "react-router-dom";
+import {Link, useNavigate, useSearchParams} from "react-router";
 import { ArrowRight, ChevronDown, ChevronUp, Clipboard, Database, FileText, FileUp, FlaskConical, Globe, List, LucideIcon, Search, Sparkles, TextAlignStart, X } from 'lucide-react';
 import PageHelp, {HelpTopic} from "../../components/help/PageHelp";
 import {useStorage} from "../../../context/StorageContext";

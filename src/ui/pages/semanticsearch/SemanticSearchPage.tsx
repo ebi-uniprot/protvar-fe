@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams, useNavigate, Link } from 'react-router-dom';
+import { useSearchParams, useNavigate, Link } from 'react-router';
 import DefaultPageLayout from '../../layout/DefaultPageLayout';
 import { vectorSearch, getSemanticSearchModels } from '../../../services/ProtVarService';
 import {

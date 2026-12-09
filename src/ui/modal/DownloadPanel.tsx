@@ -5,7 +5,7 @@ import {DownloadRecord, recordFromResponse} from "../../types/DownloadRecord";
 import Notify from "../elements/Notify";
 import {downloadPost} from "../../services/ProtVarService";
 import {useStorage} from "../../hooks/useStorage";
-import {useLocation, useSearchParams} from "react-router-dom";
+import {useLocation, useSearchParams} from "react-router";
 import {DownloadRequest} from "../../types/DownloadRequest";
 import {Identifier} from "../../types/InputType";
 import {autoJobName} from "../../utills/autoJobName";

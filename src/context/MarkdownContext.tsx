@@ -27,7 +27,8 @@ const fileExt = '.md';
 const renderer = new marked.Renderer();
 
 // Override link rendering
-renderer.link = (href, title, text) => {
+renderer.link = function ({ href, title, tokens }) {
+  const text = this.parser.parseInline(tokens);
   // Internal anchor links: prefix with /help so they navigate to the right section
   if (href && href.startsWith('#')) {
     href = `${PUBLIC_URL}${HELP}${href}`;
@@ -55,7 +56,7 @@ export const MarkdownProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       const text = await response.text();
       if (!text) return null;
 
-      const html = marked.parse(text, { gfm: true, breaks: true, renderer });
+      const html = marked.parse(text, { gfm: true, breaks: true, renderer, async: false });
 
       const markdownElement = (
         <div className="help-content" dangerouslySetInnerHTML={{ __html: html }} />

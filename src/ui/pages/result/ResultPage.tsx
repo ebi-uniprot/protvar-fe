@@ -1,7 +1,7 @@
 import DefaultPageLayout from "../../layout/DefaultPageLayout";
 import {LegendContent} from "../../modal/LegendContent";
 import ColumnChooser from "./ColumnChooser";
-import {useLocation, useNavigate, useParams, useSearchParams} from "react-router-dom";
+import {useLocation, useNavigate, useParams, useSearchParams} from "react-router";
 import ResultTable from "./ResultTable";
 import { NoteText } from "./RowNotes";
 import { UploadSummaryCard } from "./UploadSummaryCard";

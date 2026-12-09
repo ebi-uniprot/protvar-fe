@@ -1,5 +1,5 @@
 import React, {createContext, ReactElement, useState} from "react";
-import {Route, Routes} from "react-router-dom";
+import {Route, Routes} from "react-router";
 import HomePage from "./pages/home/HomePage";
 import APIErrorPage from "./pages/APIErrorPage";
 import AboutPage from "./pages/AboutPage";

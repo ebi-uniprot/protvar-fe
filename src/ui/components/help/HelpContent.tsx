@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useMarkdown } from '../../../context/MarkdownContext';
 import { HELP } from '../../../constants/BrowserPaths';
 import { ActivityHelp } from './content/ActivityHelp';

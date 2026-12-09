@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import { PredictionType, PREDICTION_HIGHLIGHT_CLASS } from '../../../hooks/usePredictionHighlight';
 import { toast } from '../../toast/toast';
 import { Icon } from '../../elements/Icon';

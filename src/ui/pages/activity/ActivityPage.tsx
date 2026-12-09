@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react'
 import DefaultPageLayout from '../../layout/DefaultPageLayout'
-import {useSearchParams, useNavigate, NavLink} from 'react-router-dom'
+import {useSearchParams, useNavigate, NavLink} from 'react-router'
 import {useStorage, STORAGE_CHANGE} from '../../../context/StorageContext'
 import {ResultRecord, lastActivity} from '../../../types/ResultRecord'
 import {DownloadRecord, DOWNLOAD_STATUS_INFO} from '../../../types/DownloadRecord'

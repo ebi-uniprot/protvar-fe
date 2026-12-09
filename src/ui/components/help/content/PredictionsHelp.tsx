@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { AppContext } from '../../../App';
 import { HELP } from '../../../../constants/BrowserPaths';
 import { PredictionRadar } from '../../function/prediction/PredictionRadar';

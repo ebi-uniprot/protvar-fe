@@ -4,7 +4,7 @@
  */
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router';
 
 export type PredictionType =
   | 'm3d'
@@ -27,7 +27,7 @@ export function usePredictionHighlight() {
   const location = useLocation();
   const navigate = useNavigate();
   const [highlightedPrediction, setHighlightedPrediction] = useState<PredictionType | null>(null);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
+  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const triggerHighlight = useCallback((pred: PredictionType) => {
     setHighlightedPrediction(pred);

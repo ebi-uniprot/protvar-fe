@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { STATUS } from '../../../constants/BrowserPaths';
 import { useStatus } from '../../../context/StatusContext';
 import { overallState } from '../../../types/StatusResponse';

@@ -11,7 +11,8 @@ import { conservScoreAttr } from './ConservPred';
 import { ESM_SCORE_ATTR } from './EsmPred';
 import { aminoAcid3to1Letter } from '../../../../utills/Util';
 
-const RadarChart = RadarChartLib as React.ComponentType<any>;
+// an old webpack UMD bundle: the component is on .default (Create React App unwrapped it; Vite does not)
+const RadarChart = ((RadarChartLib as any).default ?? RadarChartLib) as React.ComponentType<any>;
 
 interface PredictionRadarProps {
   conservScore?: ConservScore;

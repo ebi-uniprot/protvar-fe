@@ -1,7 +1,6 @@
 import Evidences from "../common/Evidences";
 import {Comment} from "../../../types/Comment";
 import {Evidence} from "../../../types/Common";
-import {v1 as uuidv1} from "uuid";
 import {ExpandableText} from "../common/ExpandableText";
 
 interface ProteinFunctionTableProps {
@@ -23,7 +22,7 @@ function ProteinFunction(props: ProteinFunctionTableProps) {
           <td>No protein function information available</td>
         </tr>
       ) : (
-        props.functionComments.map(comment => {
+        props.functionComments.map((comment, i) => {
           let functionText = ''
           let evidences: Evidence[] = []
           if ('text' in comment && Array.isArray(comment.text)) {
@@ -31,7 +30,7 @@ function ProteinFunction(props: ProteinFunctionTableProps) {
             evidences = comment.text[0].evidences ?? [];
           }
           return (
-            <tr key={uuidv1()}>
+            <tr key={i}>
               <td>
                 <ExpandableText text={functionText} />
                 <Evidences evidences={evidences}/>

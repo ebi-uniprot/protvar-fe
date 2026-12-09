@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from "react";
 import {ACTIVITY, HOME} from "../../../constants/BrowserPaths";
-import {NavLink, useLocation, useNavigate, useParams} from "react-router-dom";
+import {NavLink, useLocation, useNavigate, useParams} from "react-router";
 import {lastActivity, ResultRecord} from "../../../types/ResultRecord";
 import {APP_URL} from "../../App";
 import {getRelativeTime} from "../../../utills/DateUtil";

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { DOWNLOAD_STATUS_INFO } from '../../../../types/DownloadRecord'
 import { HELP } from '../../../../constants/BrowserPaths'
 import { Icon } from '../../../elements/Icon';

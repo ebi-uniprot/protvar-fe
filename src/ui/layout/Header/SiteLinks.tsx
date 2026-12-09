@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router';
 import { ABOUT, CONTACT, HELP, RELEASE } from '../../../constants/BrowserPaths';
 import { API_URL } from '../../../constants/const';
 import { Icon } from '../../elements/Icon';

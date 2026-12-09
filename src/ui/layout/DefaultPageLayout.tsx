@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react'
-import {Link} from 'react-router-dom'
+import {Link} from 'react-router'
 import {SESSION_BANNER, STORE_DOWNLOADS, STORE_HISTORY} from '../../constants/storage'
 import {HELP, RELEASE} from '../../constants/BrowserPaths'
 import DefaultPageContent from './DefaultPageContent'

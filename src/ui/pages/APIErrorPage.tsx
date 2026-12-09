@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { CONTACT, HOME } from '../../constants/BrowserPaths';
 import DefaultPageLayout from '../layout/DefaultPageLayout';
 import { useNoindex } from '../../hooks/useNoindex';
