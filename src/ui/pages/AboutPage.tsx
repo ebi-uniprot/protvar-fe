@@ -16,7 +16,7 @@ import FoldXLogo from "../../images/FoldX-logo.png";
 import CrossMapLogo from "../../images/crossmap.png";
 import CosmicLogo from "../../images/cosmic.png";
 import MolstarLogo from "../../images/molstar.png";
-import NCBILogo from "../../images/NCBILogo.png";
+import NCBILogo from "../../images/ncbi-logo.svg";
 import VarSiteLogo from "../../images/VarSiteLogo.png";
 import DecipherLogo from "../../images/decipher.png";
 import Missense3DLogo from "../../images/missense3d-logo.png";
