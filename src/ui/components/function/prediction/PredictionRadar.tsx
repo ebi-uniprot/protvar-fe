@@ -1,18 +1,21 @@
 import React, { useState } from 'react';
-import { AmScore, ConservScore, EsmScore, M3dPred, PopEveScore } from '../../../../types/MappingResponse';
+import { AmScore, EsmScore, M3dPred, Pangolin, PopEveScore } from '../../../../types/MappingResponse';
 import { Foldx } from '../../../../types/Prediction';
 import { POPEVE_MIN, POPEVE_MAX, POPEVE_SCORE_ATTR, getPopEveClass } from './PopEvePred';
 import { AM_SCORE_ATTR } from './AlphaMissensePred';
 import { caddScoreAttr } from './CaddScorePred';
-import { conservScoreAttr } from './ConservPred';
+import { aviScoreAttr, genomeWideRank } from './AviScorePred';
+import { pangolinAttr, pangolinDetail, PANGOLIN_SCORE_ATTR } from './PangolinPred';
+import { STD_COLOR_GRADIENT } from './PredictionConstants';
 import { ESM_SCORE_ATTR } from './EsmPred';
 import { aminoAcid3to1Letter } from '../../../../utills/Util';
 import { RadarChart } from '../../../elements/RadarChart';
 
 interface PredictionRadarProps {
-  conservScore?: ConservScore;
   amScore?: AmScore;
   caddScore?: string;
+  aviScore?: string;
+  pangolin?: Pangolin;
   esmScore?: EsmScore;
   popEveScore?: PopEveScore;
   foldxs?: Array<Foldx>;
@@ -22,18 +25,19 @@ interface PredictionRadarProps {
 }
 
 const CAPTIONS: Record<string, string> = {
-  conserv: 'Conservation',
   am:      'AlphaMissense',
   cadd:    'CADD',
   esm:     'ESM-1b',
   popeve:  'PopEVE',
   foldx:   'FoldX',
   m3d:     'Missense3D',
+  avi:     'AVI',
+  pangolin: 'Pangolin',
 };
 
 // --- normalisation (0 = centre, 1 = edge) ---
 // Each tool is stretched in two linear pieces so that its pathogenic cut-off sits on the middle ring (0.5):
-// inside the ring = below the tool's cut-off, outside = at or above it. Conservation has no cut-off: raw 0..1.
+// inside the ring = below the tool's cut-off, outside = at or above it.
 
 const CUT = 0.5;
 
@@ -72,6 +76,19 @@ function normFoldx(foldxs?: Array<Foldx>, variantAA?: string): number | undefine
   return m ? twoPiece(m.foldxDdg, 0, 2, 8) : undefined;
 }
 
+// AVI is a genome-wide rank, not a call: 20 (top 1%, CADD's breakpoint too) is put on the ring
+function normAvi(avi?: string): number | undefined {
+  const v = avi != null ? parseFloat(avi) : NaN;
+  return isNaN(v) ? undefined : twoPiece(v, 0, 20, 40);
+}
+
+// Pangolin: outside the ring when the BE flags a significant splice change, inside when not; distance = score
+function normPangolin(p?: Pangolin): number | undefined {
+  if (!p) return undefined;
+  const significant = pangolinAttr(p) !== PANGOLIN_SCORE_ATTR[0];
+  return significant ? CUT + p.score * (1 - CUT) : p.score * CUT;
+}
+
 // binary: damaging outside the ring, non-damaging inside it
 function normM3d(m3dPred?: M3dPred): number | undefined {
   if (!m3dPred) return undefined;
@@ -81,18 +98,19 @@ function normM3d(m3dPred?: M3dPred): number | undefined {
 // --- component ---
 
 export const PredictionRadar: React.FC<PredictionRadarProps> = ({
-  conservScore, amScore, caddScore, esmScore, popEveScore, foldxs, variantAA, m3dPred, size = 200,
+  amScore, caddScore, aviScore, pangolin, esmScore, popEveScore, foldxs, variantAA, m3dPred, size = 200,
 }) => {
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
 
   const scores: Record<string, number | undefined> = {
-    conserv: conservScore?.score,
     am:      normAm(amScore),
     cadd:    normCadd(caddScore),
     esm:     normEsm(esmScore),
     popeve:  normPopEve(popEveScore),
     foldx:   normFoldx(foldxs, variantAA),
     m3d:     normM3d(m3dPred),
+    avi:     normAvi(aviScore),
+    pangolin: normPangolin(pangolin),
   };
 
   const availableCount = Object.values(scores).filter(v => v !== undefined).length;
@@ -103,10 +121,6 @@ export const PredictionRadar: React.FC<PredictionRadarProps> = ({
   const fx = foldxMatch(foldxs, variantAA);
 
   const tooltipValues: Record<string, string> = {};
-  if (conservScore) {
-    const label = conservScoreAttr(conservScore.score)?.text ?? '';
-    tooltipValues['conserv'] = `${conservScore.score.toFixed(2)} · ${label}`;
-  }
   if (amScore) {
     const label = AM_SCORE_ATTR[amScore.amClass]?.text ?? amScore.amClass.toLowerCase();
     tooltipValues['am'] = `${amScore.amPathogenicity.toFixed(2)} · ${label}`;
@@ -128,6 +142,16 @@ export const PredictionRadar: React.FC<PredictionRadarProps> = ({
     tooltipValues['foldx'] = `${fx.foldxDdg.toFixed(2)} kcal/mol · ${label}`;
   }
   if (m3dPred) tooltipValues['m3d'] = m3dPred.prediction.toLowerCase();
+  const avi = aviScore != null ? parseFloat(aviScore) : NaN;
+  if (!isNaN(avi)) tooltipValues['avi'] = `${avi.toFixed(1)} · ${aviScoreAttr(avi).text} (${genomeWideRank(avi)})`;
+  if (pangolin) tooltipValues['pangolin'] = `${pangolin.score.toFixed(2)} · ${pangolinAttr(pangolin).text}`
+    + (pangolinDetail(pangolin) ? ` (${pangolinDetail(pangolin)})` : '');
+
+  // fill colour: the average position of the available scores (0 = centre, 0.5 = ring, 1 = edge) on the
+  // benign → pathogenic scale, so mostly-inside reads blue, mostly-outside red and a mixed picture grey
+  const present = Object.values(scores).filter((v): v is number => v !== undefined);
+  const mean = present.reduce((a, b) => a + b, 0) / present.length;
+  const fill = STD_COLOR_GRADIENT.rgbAt(mean).toHexString();
 
   const axes = Object.keys(CAPTIONS).map(key => ({
     key, label: CAPTIONS[key], value: scores[key],
@@ -136,13 +160,18 @@ export const PredictionRadar: React.FC<PredictionRadarProps> = ({
 
   return (
     <div className="prediction-radar">
-      <RadarChart axes={axes} color="var(--color-brand)" size={size} active={hoveredKey} onActive={setHoveredKey}
+      <RadarChart axes={axes} color={fill} size={size} active={hoveredKey} onActive={setHoveredKey}
                   threshold={{ at: CUT, label: 'pathogenic cut-off' }} />
       <div className="radar-tooltip" aria-live="polite">
         {hoveredKey
           ? <><strong>{CAPTIONS[hoveredKey]}</strong>: {tooltipValues[hoveredKey] ?? 'N/A'}</>
-          : (availableCount < totalAxes ? 'Dashed axis: score not available' : ' ')
+          : <>Red dashed ring: each tool’s pathogenic cut-off{availableCount < totalAxes && <><br />Dashed axis: score not available</>}</>
         }
+      </div>
+      <div className="radar-color-scale" title="Fill colour: where the scores sit on average, relative to the cut-off ring">
+        <span className="radar-scale-label">inside the ring</span>
+        <div className="radar-scale-bar" />
+        <span className="radar-scale-label">outside</span>
       </div>
     </div>
   );

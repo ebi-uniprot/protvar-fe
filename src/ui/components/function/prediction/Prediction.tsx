@@ -81,9 +81,10 @@ export const Prediction = (props: PredictionProps) => {
       />}
 
       {view === 'radar' && <PredictionRadar
-        conservScore={props.functionalData.conservScore}
         amScore={props.amScore}
         caddScore={props.caddScore}
+        aviScore={props.aviScore}
+        pangolin={props.pangolin}
         esmScore={props.functionalData.esmScore}
         popEveScore={props.functionalData.popEveScore}
         foldxs={props.functionalData.foldxs}

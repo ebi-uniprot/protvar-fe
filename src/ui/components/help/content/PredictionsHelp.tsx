@@ -23,6 +23,7 @@ import { Badge } from "../../../elements/Badge";
 
 const PATHOGENIC_EXAMPLE = {
   conservScore:  { score: 0.93 },
+  aviScore:      '31.2',
   amScore:       { amPathogenicity: 0.91, amClass: 'PATHOGENIC' },
   caddScore:     '34.2',
   esmScore:      { score: -16.5 },
@@ -33,6 +34,7 @@ const PATHOGENIC_EXAMPLE = {
 
 const BENIGN_EXAMPLE = {
   conservScore:  { score: 0.18 },
+  aviScore:      '4.1',
   amScore:       { amPathogenicity: 0.05, amClass: 'BENIGN' },
   caddScore:     '5.8',
   esmScore:      { score: -1.9 },
@@ -174,8 +176,13 @@ export const PredictionsHelp: React.FC = () => {
           rather than the score being drawn at the centre (which would look benign).
         </li>
         <li>
-          <strong>Conservation</strong> has no cut-off and is shown on its raw 0–1 scale; Missense3D is a
-          yes/no call (outside the ring = damaging).
+          <strong>Fill colour</strong> shows where the scores sit on average: blue when most are inside the
+          ring (below their cut-offs), red when most are outside, grey for a mixed picture.
+        </li>
+        <li>
+          <strong>AVI</strong> (a genome-wide rank) has 20, the top 1%, on the ring; <strong>Pangolin</strong> is
+          outside the ring when a significant splice change is predicted; <strong>Missense3D</strong> is a yes/no
+          call (outside = damaging). Conservation is not on the radar: it is evidence, not a prediction.
         </li>
       </ul>
 

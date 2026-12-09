@@ -12,7 +12,7 @@ type Props = {
   color: string;        // shape fill and outline
   size?: number;
   rings?: number;       // concentric scale circles
-  threshold?: { at: number; label: string };   // a highlighted, labelled ring (e.g. the pathogenic cut-off)
+  threshold?: { at: number; label: string };   // a highlighted ring (e.g. the pathogenic cut-off); label = hover text
   active?: string | null;
   onActive?: (key: string | null) => void;   // hover / keyboard focus on a point
 };
@@ -46,8 +46,7 @@ export function RadarChart({ axes, color, size = 200, rings = 4, threshold, acti
           return <line key={a.key} className={`radar-axis${a.value == null ? ' radar-axis--na' : ''}`} x1={0} y1={0} x2={x} y2={y} />;
         })}
         {threshold && <>
-          <circle className="radar-threshold" r={threshold.at * R} />
-          <text className="radar-threshold-label" x={0} y={threshold.at * R + 9} textAnchor="middle">{threshold.label}</text>
+          <circle className="radar-threshold" r={threshold.at * R}><title>{threshold.label}</title></circle>
         </>}
         {pts.length > 0 && axes.some(a => a.value != null) &&
           <path className="radar-shape" d={shape} style={{ fill: color, stroke: color }} />}
