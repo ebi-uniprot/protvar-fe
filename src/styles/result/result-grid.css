@@ -42,6 +42,23 @@
     align-items: center;
 }
 
+/* The table's side edges: drawn on every full-width row, so they run down the table; the open row and its
+   panel get darker edges, marking them as one block */
+.result-header,
+.result-row,
+.result-annotation,
+.result-loader-row,
+.result-row-msg,
+.result-row-note {
+    --edge: var(--color-border-light);
+    box-shadow: inset 1px 0 0 var(--edge), inset -1px 0 0 var(--edge);
+}
+
+.result-row.row-selected,
+.result-annotation {
+    --edge: color-mix(in srgb, var(--color-text-muted) 60%, var(--color-border-dark));
+}
+
 /* Full-width non-subgrid rows (annotation panels, messages, loader) */
 .result-annotation,
 .result-loader-row,
@@ -154,11 +171,10 @@
     text-align: center;
 }
 
-/* Action buttons (col 12) — left+right borders mirror group-header dividers */
+/* Action buttons (last column): a divider on its left; the table edge is its right */
 .details-cell {
     justify-content: center;
     border-left: 1px solid var(--color-border-light);
-    border-right: 1px solid var(--color-border-light);
 }
 
 /* isoform-cell must stay visible so the chevron isn't clipped by the column boundary */
@@ -1105,15 +1121,10 @@
 :root[data-theme="dark"] .result-row.row-selected,
 :root[data-theme="dark"] .result-row.row-selected:hover {
     background: var(--color-selected-bg);
-    box-shadow: inset 3px 0 0 var(--color-brand);   /* edge bar, carried down the open panel */
 }
 
-/* an open row runs straight into its panel: no line between them to break the edge bar */
+/* an open row runs straight into its panel: no line between them */
 .result-row.row-selected:has(+ .result-annotation) {
     border-bottom-color: transparent;
-}
-
-.result-annotation {
-    box-shadow: inset 3px 0 0 var(--color-brand);
 }
 
