@@ -42,23 +42,6 @@
     align-items: center;
 }
 
-/* The table's side edges: drawn on every full-width row, so they run down the table; the open row and its
-   panel get darker edges, marking them as one block */
-.result-header,
-.result-row,
-.result-annotation,
-.result-loader-row,
-.result-row-msg,
-.result-row-note {
-    --edge: var(--color-border-light);
-    box-shadow: inset 1px 0 0 var(--edge), inset -1px 0 0 var(--edge);
-}
-
-.result-row.row-selected,
-.result-annotation {
-    --edge: color-mix(in srgb, var(--color-text-muted) 60%, var(--color-border-dark));
-}
-
 /* Full-width non-subgrid rows (annotation panels, messages, loader) */
 .result-annotation,
 .result-loader-row,
@@ -171,10 +154,11 @@
     text-align: center;
 }
 
-/* Action buttons (last column): a divider on its left; the table edge is its right */
+/* Action buttons (col 12) — left+right borders mirror group-header dividers */
 .details-cell {
     justify-content: center;
     border-left: 1px solid var(--color-border-light);
+    border-right: 1px solid var(--color-border-light);
 }
 
 /* isoform-cell must stay visible so the chevron isn't clipped by the column boundary */
@@ -595,49 +579,6 @@
     background: var(--color-brand-lightest);
 }
 
-/* the open one: its name under the icon, and a caret at the row's foot pointing into the panel */
-.annotation-btn-wrap {
-    position: relative;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.annotation-btn-wrap.active {
-    padding-bottom: 22px;       /* room for the name and the caret */
-}
-
-/* out of flow, so a longer name ("Population") doesn't widen the column and shift the table */
-.annotation-btn-name {
-    position: absolute;
-    top: 34px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: var(--color-text-primary);
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.2;
-    white-space: nowrap;
-}
-
-/* the last icon sits at the table's edge: its name runs leftwards so it isn't cut off */
-.annotation-btn-wrap:last-child .annotation-btn-name {
-    left: auto;
-    right: 0;
-    transform: none;
-}
-
-.annotation-btn-wrap.active::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    margin-left: -6px;
-    border: 6px solid transparent;
-    border-bottom: 0;
-    border-top-color: var(--color-brand);
-}
-
 /* First row: "Explore variant: Function · Population · Structure ×" (dismissed for the page only) */
 .explore-hint {
     grid-column: 1 / -1;
@@ -712,12 +653,37 @@
     color: var(--color-text-primary);
 }
 
-/* the open panel's actions, at the right of its title line (see AnnotationIntro) */
-.annotation-intro-actions {
-    margin-left: auto;
+/* Top of the open panel: its actions (left), and its name (right) under a caret pointing up at the row's
+   open icon. --caret-x / --name-x are measured from the icon (PrimaryRow). */
+.annotation-head {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 6px;
+    min-height: 36px;
+    padding: 6px 12px 0;
+}
+
+.annotation-head::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: var(--caret-x, -100px);
+    margin-left: -7px;
+    border: 7px solid transparent;
+    border-top: 0;
+    border-bottom-color: var(--color-brand);
+}
+
+.annotation-head-name {
+    position: absolute;
+    top: 10px;
+    left: var(--name-x, -100px);
+    transform: translateX(-50%);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
 }
 
 .annotation-help-link {
@@ -1118,10 +1084,5 @@
 :root[data-theme="dark"] .result-row.row-selected,
 :root[data-theme="dark"] .result-row.row-selected:hover {
     background: var(--color-selected-bg);
-}
-
-/* an open row runs straight into its panel: no line between them */
-.result-row.row-selected:has(+ .result-annotation) {
-    border-bottom-color: transparent;
 }
 
