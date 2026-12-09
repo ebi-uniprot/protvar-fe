@@ -14,6 +14,7 @@ export default defineConfig(({ mode }) => {
     assetsInclude: ['**/*.sdf'],
     build: {
       outDir: env.BUILD_PATH || 'build',
+      emptyOutDir: true,   // also when BUILD_PATH is outside the project (Vite only empties it by default inside)
       assetsDir: 'static',
       sourcemap: env.GENERATE_SOURCEMAP === 'true',
       chunkSizeWarningLimit: 6000,   // pdbe-molstar alone is ~5 MB
