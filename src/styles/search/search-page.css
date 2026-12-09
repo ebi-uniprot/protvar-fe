@@ -219,6 +219,12 @@
     overflow: auto;
 }
 
+/* the example lines are a hint, not input: placeholder colour */
+.worksheet-input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+}
+
 /* Annotate: the format examples, one line under the box */
 .format-examples {
     display: flex;
@@ -368,8 +374,10 @@
     background: var(--color-brand-solid-dark);
 }
 
-.form-submit:disabled {
-    opacity: 0.45;
+.form-submit:disabled {   /* as the shared .btn-primary:disabled: a grey fill, not faded blue */
+    background: var(--color-bg-tertiary);
+    color: var(--color-text-tertiary);
+    box-shadow: inset 0 0 0 1px var(--color-border-light);
     cursor: default;
 }
 
