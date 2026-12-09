@@ -2,6 +2,7 @@ import React, { useContext } from 'react';
 import { Link } from 'react-router';
 import { AppContext } from '../../../App';
 import { HELP } from '../../../../constants/BrowserPaths';
+import { PredictionRadar } from '../../function/prediction/PredictionRadar';
 import { PredictionStrips } from '../../function/prediction/PredictionStrips';
 import { CONSERV_SCORE_ATTR } from '../../function/prediction/ConservPred';
 import { AM_SCORE_ATTR } from '../../function/prediction/AlphaMissensePred';
@@ -17,6 +18,8 @@ import { POCKET_CONFIDENCE_BANDS, INTERACTION_CONFIDENCE_BANDS } from '../../fun
 import { LegendCategories } from '../../common/LegendCategories';
 import { AFConfidenceLegend } from '../../structure/alphafoldConfidence';
 import {PUBMED_URL} from "../../../../constants/ExternalUrls";
+import { Icon } from '../../../elements/Icon';
+import { Badge } from "../../../elements/Badge";
 
 const PATHOGENIC_EXAMPLE = {
   conservScore:  { score: 0.93 },
@@ -79,6 +82,7 @@ export const PredictionsHelp: React.FC = () => {
       <h2>Contents</h2>
       <ol>
         <li><Link to={`${HELP}#predictions:chart`}>Score chart</Link></li>
+        <li><Link to={`${HELP}#predictions:radar`}>Score Radar</Link> (experimental)</li>
         <li><Link to={`${HELP}#predictions:conservation`}>Conservation</Link></li>
         <li><Link to={`${HELP}#predictions:pathogenicity`}>Pathogenicity Predictions</Link>
           <ul>
@@ -138,6 +142,40 @@ export const PredictionsHelp: React.FC = () => {
         </li>
         <li>
           Dots use the same colours as the table, and follow the standardised / source colour toggle.
+        </li>
+      </ul>
+
+      <h2 id="predictions:radar">
+        ProtVar Score Radar{' '}
+        <Badge tone="violet" className="pv-badge--super">
+          <Icon name="flask" /> experimental
+        </Badge>
+      </h2>
+      <p>
+        A radar chart summarises the available prediction scores for a variant in a single view.
+        Each axis is one tool, stretched so that the tool's pathogenic cut-off sits on the dashed ring:
+        a point outside the ring is above that tool's cut-off, a point inside is below it.
+      </p>
+
+      <div className="help-radar-row">
+        <div className="help-radar-item">
+          <PredictionRadar {...PATHOGENIC_EXAMPLE} size={160} />
+          <p className="help-radar-label">Likely pathogenic</p>
+        </div>
+        <div className="help-radar-item">
+          <PredictionRadar {...BENIGN_EXAMPLE} size={160} />
+          <p className="help-radar-label">Likely benign</p>
+        </div>
+      </div>
+
+      <ul>
+        <li>
+          <strong>Missing scores</strong> are left out of the shape: the axis is dashed and its label greyed,
+          rather than the score being drawn at the centre (which would look benign).
+        </li>
+        <li>
+          <strong>Conservation</strong> has no cut-off and is shown on its raw 0–1 scale; Missense3D is a
+          yes/no call (outside the ring = damaging).
         </li>
       </ul>
 

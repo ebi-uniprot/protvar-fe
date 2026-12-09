@@ -91,3 +91,23 @@
     font-weight: var(--font-weight-semibold);
     color: var(--color-text-secondary);
 }
+
+/* ── Radar row (PredictionsHelp pathogenic / benign comparison) ──────────── */
+
+.help-radar-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin: 1rem 0;
+}
+
+.help-radar-item {
+    text-align: center;
+}
+
+.help-radar-label {
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}

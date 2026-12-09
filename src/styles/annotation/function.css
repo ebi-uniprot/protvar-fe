@@ -299,6 +299,95 @@
     margin-top: 24px;
 }
 
+/* ============================================
+   PREDICTION RADAR CHART
+   ============================================ */
+
+.prediction-radar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem 0 0.75rem;
+    border-bottom: 1px solid var(--color-border-light);
+    margin-bottom: 0.5rem;
+}
+
+.radar-chart {
+    overflow: visible;
+}
+
+.radar-ring {
+    fill: var(--color-bg-secondary);
+    stroke: var(--color-border-medium);
+    stroke-width: 0.5;
+}
+
+.radar-axis {
+    stroke: var(--color-text-muted);
+    stroke-width: 0.5;
+}
+
+.radar-axis--na {
+    stroke-dasharray: 2 2;
+}
+
+/* pathogenic cut-off: every axis is stretched so its tool's cut-off sits on this ring */
+.radar-threshold {
+    fill: none;
+    stroke: var(--color-danger-accent);
+    stroke-width: 1;
+    stroke-dasharray: 3 2;
+}
+
+.radar-threshold-label {
+    font-size: 8px;
+    fill: var(--color-danger-fg);
+}
+
+.radar-shape {
+    fill-opacity: 0.3;
+    stroke-width: 1;
+    transition: fill-opacity var(--transition-fast);
+}
+
+.radar-shape:hover {
+    fill-opacity: 0.6;
+}
+
+.radar-caption {
+    font-size: 11px;
+    font-weight: var(--font-weight-semibold);
+    fill: var(--color-text-secondary);
+}
+
+.radar-caption--na {
+    font-weight: var(--font-weight-normal);
+    fill: var(--color-border-medium);
+}
+
+.radar-point {
+    fill: var(--color-bg-elevated);
+    stroke: var(--color-text-muted);
+    stroke-width: 1;
+    cursor: default;
+    transition: r var(--transition-fast);
+}
+
+.radar-point:focus-visible {
+    outline: none;
+    stroke: var(--color-brand);
+    stroke-width: 2;
+}
+
+.radar-tooltip {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    min-height: 1.4em;
+    text-align: center;
+    padding: 0.1rem 0;
+}
+
+
 /* Color toggle - before predictions */
 .colour-toggle {
     margin: 0 0 12px 0;
