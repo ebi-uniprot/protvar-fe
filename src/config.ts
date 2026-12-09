@@ -10,7 +10,7 @@
  * - linksOff: links switched off: still shown as links, muted and not clickable. Each entry is a host (covers its
  *   subdomains), optionally with a path prefix, e.g. "ensembl.org" or "www.ebi.ac.uk/pdbe"; empty = all links on
  */
-// the site's base path without the trailing slash, e.g. "/ProtVar" (Vite's base; was CRA's PUBLIC_URL)
+// the site's base path without the trailing slash: "/ProtVar" (Vite's base, vite.config.ts)
 export const PUBLIC_URL = import.meta.env.BASE_URL.replace(/\/$/, '')
 
 export interface AppConfig {

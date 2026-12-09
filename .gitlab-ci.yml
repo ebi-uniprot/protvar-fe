@@ -48,12 +48,12 @@ build_static_assets:
   extends: .js
   stage: build_static_assets
   script:
-    - echo "REACT_APP_GIT_BRANCH=${CI_COMMIT_BRANCH}" >> .env.local
-    - echo "REACT_APP_API_BASE_URL=${BE_API}" >> .env.local
+    - echo "VITE_GIT_BRANCH=${CI_COMMIT_BRANCH}" >> .env.local
+    - echo "VITE_API_BASE_URL=${BE_API}" >> .env.local
     - yarn build
   artifacts:
     paths:
-      - build/
+      - dist/
 
 build_docker_image:
   only:

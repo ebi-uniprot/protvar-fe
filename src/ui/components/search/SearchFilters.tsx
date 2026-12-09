@@ -78,8 +78,8 @@ export interface NoteCodeOption {
   lines: number;
 }
 
-// AVI sort/filter need the 2026_02 genomic_score BE; hidden until REACT_APP_AVI_ENABLED=true (set at the cut-over)
-const AVI_ENABLED = import.meta.env.REACT_APP_AVI_ENABLED === "true"
+// AVI sort/filter need the 2026_02 genomic_score BE; hidden until VITE_AVI_ENABLED=true (set at the cut-over)
+const AVI_ENABLED = import.meta.env.VITE_AVI_ENABLED === "true"
 const SORT_FIELDS = AVI_ENABLED
   ? ["cadd", "avi", "am", "popeve", "esm1b"]
   : ["cadd", "am", "popeve", "esm1b"]

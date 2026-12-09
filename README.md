@@ -4,7 +4,7 @@ The web UI for **ProtVar**, UniProt's variant annotation tool at EBI. It lets
 users submit genomic/protein variants and explore their functional, structural,
 population and predicted-effect annotations.
 
-- React 18 + TypeScript, built with Vite (`vite.config.ts`; env names and output paths kept from the old Create React App setup)
+- React 19 + TypeScript, built with Vite (`vite.config.ts`)
 - Talks to the [ProtVar back-end](https://github.com/ebi-uniprot/protvar-be) for
   all variant data
 - Live service: <https://www.ebi.ac.uk/ProtVar>
@@ -15,7 +15,7 @@ population and predicted-effect annotations.
 
 Every variant query, upload, annotation lookup, download and semantic search
 goes through the ProtVar BE REST API. Its base URL is set per environment by
-`REACT_APP_API_BASE_URL`:
+`VITE_API_BASE_URL`:
 
 | File | Points at |
 |---|---|
@@ -67,12 +67,12 @@ yarn start          # serves http://localhost:3000
 ```
 
 By default `yarn start` reads `.env.local`, so the dev server talks to the
-internal BE. Point it elsewhere by editing `REACT_APP_API_BASE_URL`.
+internal BE. Point it elsewhere by editing `VITE_API_BASE_URL`.
 
 ## Build
 
 ```sh
-yarn build          # production bundle in build/
+yarn build          # production bundle in dist/ (with .br copies for nginx brotli_static)
 ```
 
 `.env.production` disables source maps for the production build.
