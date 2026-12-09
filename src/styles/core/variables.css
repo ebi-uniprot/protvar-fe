@@ -91,7 +91,7 @@
     --color-teal-fg: #0d6060;
 
     /* Selected row / item tint */
-    --color-selected-bg: #dbe5f6;
+    --color-selected-bg: color-mix(in srgb, var(--color-brand) 6%, var(--color-bg-primary));
 
     /* Text on solid colour fills (brand buttons, header, tooltips, toasts): white in both themes */
     --color-text-on-solid: #ffffff;
@@ -305,7 +305,7 @@
         --color-success-fg: #a7e3bd;
         --color-success-accent: #4ccc74;
 
-        --color-selected-bg: rgba(110, 168, 254, 0.18);
+        --color-selected-bg: rgba(110, 168, 254, 0.12);
         --color-violet-bg: #2e2448;
         --color-violet-fg: #cbb6f5;
         --color-teal-bg: #163d3f;

@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useContext, useState } from "react";
+import React, { lazy, Suspense, useContext, useEffect, useState } from "react";
 import { Activity, BookOpen, Box, Users } from 'lucide-react';
 import { AppContext } from '../../App';
 import { HelpContent } from '../../components/help/HelpContent';
@@ -28,6 +28,8 @@ import { aaChangeTip, CanonicalIcon, ConsequenceBadge, getProteinName, getConseq
 import { Gene, Isoform, VariantInput, GenomicVariant } from "../../../types/MappingResponse";
 import { ColumnGroup, ColumnId, inGroup, ResultColumn, visibleColumns } from "../../../constants/resultColumns";
 import { ScorePill } from "../../elements/Score";
+
+const EXPLORE_HINT_KEY = 'pv:explore-hint-dismissed';
 
 const StructureData   = lazy(() => import(/* webpackChunkName: "StructureData"   */ "../../components/structure/./StructureData"));
 const PopulationData  = lazy(() => import(/* webpackChunkName: "PopulationData"  */ "../../components/population/./PopulationData"));
@@ -350,10 +352,11 @@ export function AnnotationPanels({
   const isOpen = tabKeys.some(([, key]) => key === annotationExpanded);
   const openType = tabKeys.find(([, key]) => key === annotationExpanded)?.[0];
 
-  // First-row hint: on every results page; dismissing hides it on this page only
-  const [hintDismissed, setHintDismissed] = useState(false);
+  // First-row hint: a pop-up until it is dismissed or any panel is opened; remembered in this browser
+  const [hintDismissed, setHintDismissed] = useState(() => localStorage.getItem(EXPLORE_HINT_KEY) === '1');
   const appState = useContext(AppContext);
-  const dismissHint = () => setHintDismissed(true);
+  const dismissHint = () => { localStorage.setItem(EXPLORE_HINT_KEY, '1'); setHintDismissed(true); };
+  useEffect(() => { if (isOpen) localStorage.setItem(EXPLORE_HINT_KEY, '1'); }, [isOpen]);
 
   const enspMap = new Map<string, string[]>();
   isoform.transcripts?.forEach(({ ensp, enst }) => {
@@ -368,6 +371,7 @@ export function AnnotationPanels({
           or close), then the open annotation */}
       {showHint && !isOpen && !hintDismissed && isoform.canonical && (
         <div className="explore-hint" role="note">
+          <div className="explore-hint-card">
           <span>Explore variant:</span>
           {tabKeys.map(([type, key]) => {
             const { name, Icon: AnnIcon } = ANNOTATIONS[type];
@@ -380,6 +384,7 @@ export function AnnotationPanels({
           <button type="button" className="explore-hint-close" onClick={dismissHint} aria-label="Dismiss" title="Dismiss">
             <Icon name="x" />
           </button>
+          </div>
         </div>
       )}
       {isOpen && (
