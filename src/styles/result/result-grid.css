@@ -388,7 +388,7 @@
    ============================================ */
 
 .result-annotation {
-    border-bottom: 2px solid var(--color-border-dark);   /* a clear end to the panel, then a gap before the next row */
+    border-bottom: 1px solid var(--color-border-light);   /* the panel ends like a row, then a gap before the next one */
     margin-bottom: var(--spacing-md);
     min-width: 0;        /* prevent wide annotation content from forcing the grid wider */
     overflow-x: auto;   /* annotation panels (tables, viewer) scroll independently */
