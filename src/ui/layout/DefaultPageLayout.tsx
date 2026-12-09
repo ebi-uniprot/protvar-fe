@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react'
 import {Link} from 'react-router'
 import {SESSION_BANNER, STORE_DOWNLOADS, STORE_HISTORY} from '../../constants/storage'
-import {HELP, RELEASE} from '../../constants/BrowserPaths'
+import {CONTACT, RELEASE} from '../../constants/BrowserPaths'
 import DefaultPageContent from './DefaultPageContent'
 import {SideDrawer} from "./Drawer/SideDrawer";
 import Sidebar from "./Sidebar/Sidebar";
@@ -20,23 +20,14 @@ interface DefaultPageLayoutProps {
 
 const bannerText = (
   <>
-    <span className="banner-lead">
-      <Icon name="rocket-takeoff-fill" className="banner-new-icon" /> ProtVar 3.0 — UniProt 2026_02 data,
-      AlphaGenome Variant Impact (AVI) and Pangolin splice scores, UniProt variant IDs (VAR_) as input, and you can
-      now filter and sort your own uploaded variants. See
-      the{' '}<Link to={`${RELEASE}?tab=notes`}>release notes</Link> for details.
-    </span>{' '}
-    Questions or feedback? Email{' '}
-    <a href="mailto:protvar@ebi.ac.uk">protvar@ebi.ac.uk</a>.
-    <div>
-      <Icon name="stars" className="banner-new-icon" />{' '}
-      Explore what's new:{' '}
-      <Link to={`${HELP}#browse`}>Filter your uploads</Link>{' · '}
-      <Link to={`${HELP}#predictions`}>AVI &amp; Pangolin scores</Link>{' · '}
-      <Link to={`${HELP}#results`}>Choose result columns</Link>{' · '}
-      <Link to={`${HELP}#semantic-search`}>Semantic search models</Link>{' · '}
-      <Link to={RELEASE}>Statistics</Link>
-    </div>
+    <Icon name="rocket-takeoff-fill" className="banner-new-icon" />
+    <span className="banner-lead">ProtVar 3.0</span>{' '}
+    UniProt 2026_02 data, AVI and Pangolin splice scores, UniProt variant IDs (VAR_) as input, and filters for your
+    own uploads.
+    <span className="banner-links">
+      <Link to={`${RELEASE}?tab=notes`}>Release notes</Link>
+      <Link to={CONTACT}>Feedback</Link>
+    </span>
   </>
 );
 

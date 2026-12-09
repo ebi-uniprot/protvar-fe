@@ -199,41 +199,51 @@
 
 .banner {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: var(--spacing-sm);
-    padding: var(--spacing-md) var(--spacing-3xl) var(--spacing-md) var(--spacing-2xl);
-    background: linear-gradient(135deg, #fff6e3 0%, #fffdf7 100%);
-    border-left: 4px solid #e0921e;
+    padding: 7px var(--spacing-3xl) 7px var(--spacing-2xl);
+    background: color-mix(in srgb, var(--color-warning-accent) 9%, var(--color-bg-primary));
+    border-left: 3px solid var(--color-warning-accent);
     border-bottom: 1px solid var(--color-border-light);
     font-size: var(--font-size-sm);
     position: relative;
 }
 
-/* Lead announcement line — slightly stronger than the links row below it */
+.banner-content {
+    flex: 1;
+    text-align: left;
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-normal);
+}
+
 .banner-content .banner-lead {
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-semibold);
     color: var(--color-text-primary);
 }
 
-/* "Explore what's new" links — their own subtler tier under the announcement */
-.banner-content > div {
-    margin-top: 6px;
-    font-size: var(--font-size-xs);
+.banner-links {
+    margin-left: var(--spacing-md);
+    white-space: nowrap;
+}
+
+.banner-links a + a::before {
+    content: '·';
+    display: inline-block;
+    margin: 0 0.5em;
+    color: var(--color-text-muted);
 }
 
 .banner a {
     color: var(--color-brand);
+    font-weight: var(--font-weight-medium);
     text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 2px;
 }
 
 .banner a:hover {
     color: var(--color-brand-dark);
-}
-
-/* Dark: the cream gradient is illegible — use the navy surface, keep the amber
-   accent border, and lift the links to a readable light blue. */
-:root[data-theme="dark"] .banner {
-    background: var(--color-bg-secondary);
+    text-decoration-color: currentColor;
 }
 
 :root[data-theme="dark"] .banner a {
@@ -241,14 +251,7 @@
 }
 
 :root[data-theme="dark"] .banner a:hover {
-    color: #fff;
-}
-
-.banner-content {
-    flex: 1;
-    text-align: left;
     color: var(--color-text-primary);
-    line-height: var(--line-height-normal);
 }
 
 .dismiss-button {
@@ -274,8 +277,8 @@
 }
 
 .banner-new-icon {
-    color: #e0921e;
-    font-size: 1.1em;
-    margin-right: 2px;
+    color: var(--color-warning-accent);
+    font-size: 1.05em;
+    margin-right: 6px;
 }
 
