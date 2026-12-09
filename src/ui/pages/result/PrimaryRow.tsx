@@ -360,7 +360,7 @@ export function AnnotationPanels({
   const dismissHint = () => { sessionStorage.setItem(EXPLORE_HINT_KEY, '1'); setHintDismissed(true); };
   useEffect(() => { if (isOpen) localStorage.setItem(EXPLORE_HINT_KEY, '1'); }, [isOpen]);
 
-  // Head line: put the caret under the row's open icon and centre the name on it (kept inside the panel)
+  // Head line: centre the name under the row's open tab (kept inside the panel)
   const headRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
@@ -372,7 +372,6 @@ export function AnnotationPanels({
       const h = head.getBoundingClientRect(), b = btn.getBoundingClientRect();
       const x = b.left + b.width / 2 - h.left;
       const half = (nameRef.current?.offsetWidth ?? 0) / 2;
-      head.style.setProperty('--caret-x', `${x}px`);
       head.style.setProperty('--name-x', `${Math.min(x, h.width - half - 12)}px`);
     };
     place();
@@ -412,8 +411,8 @@ export function AnnotationPanels({
       )}
       {isOpen && (
         <div className={`result-annotation result-annotation--${openType?.toLowerCase()}`}>
-          {/* No tab bar: the row's icons switch annotation. Head line: the actions, and the open one's name under a
-              caret pointing up at its icon */}
+          {/* No tab bar: the row's icons are the tabs (the open one joins this panel). Head line: the actions, and
+              the open one's name under it */}
           <div className="annotation-head" ref={headRef}>
             {openType && (
               <button type="button" className="annotation-help" title={`Help: ${ANNOTATIONS[openType].name}`}

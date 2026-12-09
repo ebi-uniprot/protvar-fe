@@ -574,9 +574,24 @@
     background: var(--color-brand-lightest);
 }
 
+/* The open one is a tab: outlined on three sides in the panel's colour, with a brand top edge, reaching down
+   over the row's bottom line (cell padding 4px + the 1px line) so it opens into the panel below */
 .annotation-btn.active {
-    border-color: var(--color-brand);
-    background: var(--color-brand-lightest);
+    position: relative;
+    z-index: 1;
+    align-self: flex-end;
+    height: 37px;
+    margin-bottom: -5px;
+    border-color: var(--color-border-medium);
+    border-bottom-color: transparent;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    background: var(--color-bg-primary);
+    box-shadow: inset 0 2px 0 var(--color-brand);
+}
+
+/* the open row's foot is the panel's top edge, in the tab's outline colour */
+.result-row.row-selected:has(+ .result-annotation) {
+    border-bottom-color: var(--color-border-medium);
 }
 
 /* First row: "Explore variant: Function · Population · Structure ×" (dismissed for the page only) */
@@ -653,8 +668,8 @@
     color: var(--color-text-primary);
 }
 
-/* Top of the open panel: its actions (left), and its name (right) under a caret pointing up at the row's
-   open icon. --caret-x / --name-x are measured from the icon (PrimaryRow). */
+/* Top of the open panel: its actions (left), and its name (right) centred under the row's open tab.
+   --name-x is measured from the icon (PrimaryRow). */
 .annotation-head {
     position: relative;
     display: flex;
@@ -664,20 +679,9 @@
     padding: 6px 12px 0;
 }
 
-.annotation-head::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: var(--caret-x, -100px);
-    margin-left: -7px;
-    border: 7px solid transparent;
-    border-top: 0;
-    border-bottom-color: var(--color-brand);
-}
-
 .annotation-head-name {
     position: absolute;
-    top: 10px;
+    top: 8px;
     left: var(--name-x, -100px);
     transform: translateX(-50%);
     color: var(--color-text-primary);
