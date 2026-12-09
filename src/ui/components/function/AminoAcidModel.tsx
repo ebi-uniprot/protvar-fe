@@ -60,7 +60,7 @@ interface AminoAcidModelProps {
 }
 const AminoAcidModel = (props: AminoAcidModelProps) => {
   const { refAA, variantAA } = props;
-  const [spin, setSpin] = useState(true);
+  const [spin, setSpin] = useState(false);   // still until the user asks: a spinning model draws the eye
   const [resetNonce, setResetNonce] = useState(0);
   // 3D whenever both residues are standard; Ter/stop has no structure, so
   // that case falls back to the 2D images.
@@ -74,9 +74,9 @@ const AminoAcidModel = (props: AminoAcidModelProps) => {
             <button
               type="button"
               className="aa-3d-toggle"
-              aria-pressed={!spin}
-              title={spin ? 'Stop spin' : 'Resume spin'}
-              aria-label={spin ? 'Stop spin' : 'Resume spin'}
+              aria-pressed={spin}
+              title={spin ? 'Stop spin' : 'Spin'}
+              aria-label={spin ? 'Stop spin' : 'Spin'}
               onClick={() => setSpin((v) => !v)}
             >
               <Icon name={spin ? 'pause-fill' : 'play-fill'} />
