@@ -1,5 +1,6 @@
 import React from "react";
 import { Icon } from '../../../elements/Icon';
+import { Segmented } from '../../../elements/Segmented';
 
 export interface ViewerOption {
   id: string;
@@ -34,28 +35,17 @@ interface ViewerControlsProps {
 
 /**
  * Controls under the structure viewer: segmented groups for what is shown
- * (the active option is filled), and one-off actions (zoom, reset) on the right.
+ * (the active option is shown pressed), and one-off actions (zoom, reset) on the right.
  */
 export const ViewerControls: React.FC<ViewerControlsProps> = ({ segments, toggles = [], onZoom, onReset }) => (
   <div className="pv-viewer-controls">
     <div className="pv-viewer-segments">
       {segments.filter(s => s.options.length > 1).map((s) => (
-        <div key={s.label} className="pv-viewer-segment" role="group" aria-label={s.label}>
+        <div key={s.label} className="pv-viewer-segment">
           <span className="pv-viewer-segment-label">{s.label}</span>
-          <div className="pv-segmented">
-            {s.options.map((o) => (
-              <button
-                key={o.id}
-                type="button"
-                className={o.id === s.active ? "active" : ""}
-                aria-pressed={o.id === s.active}
-                title={o.title}
-                onClick={o.onSelect}
-              >
-                {o.label}
-              </button>
-            ))}
-          </div>
+          <Segmented label={s.label} value={s.active}
+                     options={s.options.map(o => ({ id: o.id, label: o.label, title: o.title }))}
+                     onChange={id => s.options.find(o => o.id === id)!.onSelect()} />
         </div>
       ))}
     </div>

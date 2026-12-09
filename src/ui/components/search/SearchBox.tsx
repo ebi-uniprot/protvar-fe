@@ -5,6 +5,7 @@ import { HELP, SEARCH } from '../../../constants/BrowserPaths';
 import { resolveIdentifier, singleIdPath } from '../../../utills/InputTypeResolver';
 import { IdentifierType } from '../../../types/InputType';
 import { Icon } from '../../elements/Icon';
+import { Chip } from "../../elements/Chip";
 
 interface SearchBoxProps {
   placeholder?: string;
@@ -117,7 +118,7 @@ const SearchBox: React.FC<SearchBoxProps> = ({
           <div className="search-box-panel-try">
             <span className="search-box-panel-label">Try</span>
             {EXAMPLES.map(ex => (
-              <button key={ex} type="button" className="search-box-panel-chip" onClick={() => go(ex)}>{ex}</button>
+              <Chip key={ex} className="search-box-panel-chip" onClick={() => go(ex)}>{ex}</Chip>
             ))}
           </div>
           <p className="search-box-panel-hint">

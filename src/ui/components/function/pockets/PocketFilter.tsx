@@ -7,6 +7,7 @@ import React, { useState, useMemo } from 'react';
 import { Pocket } from '../../../../types/Prediction';
 import { getPocketConfidence, CONFIDENCE_LEVELS, ConfidenceLevel } from '../utils/confidenceUtils';
 import { Icon } from '../../../elements/Icon';
+import { Chip } from "../../../elements/Chip";
 
 interface PocketFilterProps {
   pockets: Pocket[];
@@ -42,14 +43,13 @@ export function PocketFilter({ pockets, onFilter }: PocketFilterProps) {
     <div className="pocket-filter-pills-row">
       <span className="pocket-filter-label">Filter:</span>
       {presentLevels.map(level => (
-        <button
-          key={level.label}
-          className={`pocket-filter-pill${activeLabel === level.label ? ' active' : ''}`}
+        <Chip
+          key={level.label} className="pocket-filter-pill" selected={activeLabel === level.label}
           onClick={() => handlePill(level.label)}
           title={activeLabel === level.label ? 'Clear filter' : `Show ${level.label} only`}
         >
           <Icon name={level.icon} className={level.className} /> {level.label}
-        </button>
+        </Chip>
       ))}
       {activeLabel && (
         <button className="pocket-filter-clear" onClick={() => handlePill(activeLabel)}>

@@ -899,3 +899,5 @@
         background: var(--color-bg-secondary);
         border-color: var(--color-border-light);
 }
+
+.prediction-view-switch { margin-bottom: 0.5rem; }

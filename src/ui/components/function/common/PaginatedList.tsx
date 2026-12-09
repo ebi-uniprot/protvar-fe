@@ -3,6 +3,7 @@
  */
 
 import React from 'react';
+import { Chip } from "../../../elements/Chip";
 
 interface PaginatedListProps<T> {
   items: T[];
@@ -27,14 +28,14 @@ export function PaginatedList<T>({
 
       <div style={{ textAlign: 'right' }}>
         {items.length > visibleCount && (
-          <button className="show-btn" onClick={onShowMore}>
+          <Chip onClick={onShowMore}>
             Show More
-          </button>
+          </Chip>
         )}
         {visibleCount > pageSize && (
-          <button className="show-btn" onClick={onShowLess}>
+          <Chip onClick={onShowLess}>
             Show Less
-          </button>
+          </Chip>
         )}
       </div>
     </div>

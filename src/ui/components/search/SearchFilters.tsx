@@ -11,6 +11,7 @@ import FilterChips from "./FilterChips";
 import RangeSlider from "./RangeSlider";
 import { Icon } from '../../elements/Icon';
 import { Button } from "../../elements/Button";
+import { Chip } from "../../elements/Chip";
 
 export interface SearchFilterParams {
   // Variant Type
@@ -316,16 +317,15 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
                 <label title="Known = in dbSNP, ClinVar, COSMIC or gnomAD. Pick sources to narrow it (any of them).">Known in</label>
                 <div className="button-group compact">
                   {KNOWN_SOURCES.map(src => (
-                    <button
-                      key={src.value}
-                      className={`filter-button ${filters.knownIn?.includes(src.value) ? "selected" : ""}`}
+                    <Chip
+                      key={src.value} className="filter-button" selected={filters.knownIn?.includes(src.value)}
                       onClick={() => handleCheckboxChange("knownIn", src.value)}
                     >
                       {filters.knownIn?.includes(src.value)
                         ? <Icon name="check-lg" className="tick" />
                         : <Icon name="plus-lg" className="plus" />}
                       {' '}{src.label}
-                    </button>
+                    </Chip>
                   ))}
                 </div>
               </div>
@@ -337,16 +337,15 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
             {sectionTitle('curated', 'UniProt curated')}
             <div className="button-group compact" title="Curated human missense variants in UniProtKB/Swiss-Prot (humsavar), by classification">
               {CURATED_CATEGORIES.map(cat => (
-                <button
-                  key={cat.value}
-                  className={`filter-button ${filters.curated?.includes(cat.value) ? "selected" : ""}`}
+                <Chip
+                  key={cat.value} className="filter-button" selected={filters.curated?.includes(cat.value)}
                   onClick={() => handleCuratedChange(cat.value)}
                 >
                   {filters.curated?.includes(cat.value)
                     ? <Icon name="check-lg" className="tick" />
                     : <Icon name="plus-lg" className="plus" />}
                   {' '}{cat.label}
-                </button>
+                </Chip>
               ))}
             </div>
           </div>
@@ -465,16 +464,15 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
                 <label>Allele Frequency</label>
                 <div className="button-group compact">
                   {ALLELE_FREQ_CATEGORIES.map(cat => (
-                    <button
-                      key={cat.value}
-                      className={`filter-button ${isFreqSelected(cat.value) ? "selected" : ""}`}
+                    <Chip
+                      key={cat.value} className="filter-button" selected={isFreqSelected(cat.value)}
                       onClick={() => handleCheckboxChange("freq", cat.value)}
                     >
                       {isFreqSelected(cat.value)
                         ? <Icon name="check-lg" className="tick" />
                         : <Icon name="plus-lg" className="plus" />}
                       {' '}{cat.label}
-                    </button>
+                    </Chip>
                   ))}
                 </div>
               </div>
@@ -528,16 +526,15 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
                 <label>Stability</label>
                 <div className="button-group compact">
                   {STABILITY_CATEGORIES.map(cat => (
-                    <button
-                      key={cat.value}
-                      className={`filter-button ${isStabilitySelected(cat.value) ? "selected" : ""}`}
+                    <Chip
+                      key={cat.value} className="filter-button" selected={isStabilitySelected(cat.value)}
                       onClick={() => handleCheckboxChange("stability", cat.value)}
                     >
                       {isStabilitySelected(cat.value)
                         ? <Icon name="check-lg" className="tick" />
                         : <Icon name="plus-lg" className="plus" />}
                       {' '}{cat.label}
-                    </button>
+                    </Chip>
                   ))}
                 </div>
               </div>
@@ -553,16 +550,15 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
                 <label>CADD Score</label>
                 <div className="button-group">
                   {CADD_CATEGORIES.map(cat => (
-                    <button
-                      key={cat.value}
-                      className={`filter-button ${isCaddSelected(cat.value) ? "selected" : ""}`}
+                    <Chip
+                      key={cat.value} className="filter-button" selected={isCaddSelected(cat.value)}
                       onClick={() => handleCheckboxChange("cadd", cat.value)}
                     >
                       {isCaddSelected(cat.value)
                         ? <Icon name="check-lg" className="tick" />
                         : <Icon name="plus-lg" className="plus" />}
                       {' '}{cat.label}
-                    </button>
+                    </Chip>
                   ))}
                 </div>
               </div>
@@ -574,15 +570,14 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
                     {AVI_CATEGORIES.map(cat => {
                       const selected = filters.aviMin === cat.min;
                       return (
-                        <button
-                          key={cat.min}
-                          className={`filter-button ${selected ? "selected" : ""}`}
+                        <Chip
+                          key={cat.min} className="filter-button" selected={selected}
                           onClick={() => onFiltersChange({ ...filters, aviMin: selected ? undefined : cat.min })}
                           title={`AVI ≥ ${cat.min}`}
                         >
                           {selected ? <Icon name="check-lg" className="tick" /> : <Icon name="plus-lg" className="plus" />}
                           {' '}{cat.label}
-                        </button>
+                        </Chip>
                       );
                     })}
                   </div>
@@ -594,16 +589,15 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
                 <label>AlphaMissense</label>
                 <div className="button-group compact">
                   {ALPHAMISSENSE_CATEGORIES.map(cat => (
-                    <button
-                      key={cat.value}
-                      className={`filter-button ${isAmSelected(cat.value) ? "selected" : ""}`}
+                    <Chip
+                      key={cat.value} className="filter-button" selected={isAmSelected(cat.value)}
                       onClick={() => handleCheckboxChange("am", cat.value)}
                     >
                       {isAmSelected(cat.value)
                         ? <Icon name="check-lg" className="tick" />
                         : <Icon name="plus-lg" className="plus" />}
                       {' '}{cat.label}
-                    </button>
+                    </Chip>
                   ))}
                 </div>
               </div>
@@ -613,16 +607,15 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
                 <label>popEVE</label>
                 <div className="button-group compact">
                   {POPEVE_CATEGORIES.map(cat => (
-                    <button
-                      key={cat.value}
-                      className={`filter-button ${isPopEveSelected(cat.value) ? "selected" : ""}`}
+                    <Chip
+                      key={cat.value} className="filter-button" selected={isPopEveSelected(cat.value)}
                       onClick={() => handleCheckboxChange("popeve", cat.value)}
                     >
                       {isPopEveSelected(cat.value)
                         ? <Icon name="check-lg" className="tick" />
                         : <Icon name="plus-lg" className="plus" />}
                       {' '}{cat.label}
-                    </button>
+                    </Chip>
                   ))}
                 </div>
               </div>
@@ -649,16 +642,15 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
                   <label>Sort By</label>
                   <div className="button-group compact">
                     {SORT_FIELDS.map(field => (
-                      <button
-                        key={field}
-                        className={`filter-button ${filters.sort === field ? "selected" : ""}`}
+                      <Chip
+                        key={field} className="filter-button" selected={filters.sort === field}
                         onClick={() => handleSortChange("sort", filters.sort === field ? "" : field)}
                       >
                         {field === "cadd" ? "CADD" :
                           field === "avi" ? "AVI" :
                           field === "am" ? "AlphaMissense" :
                             field === "popeve" ? "popEVE" : "ESM1b"}
-                      </button>
+                      </Chip>
                     ))}
                   </div>
                 </div>
@@ -668,13 +660,12 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
                     <label>Order</label>
                     <div className="button-group compact">
                       {["asc", "desc"].map(dir => (
-                        <button
-                          key={dir}
-                          className={`filter-button ${filters.order === dir ? "selected" : ""}`}
+                        <Chip
+                          key={dir} className="filter-button" selected={filters.order === dir}
                           onClick={() => handleSortChange("order", dir)}
                         >
                           {dir === "asc" ? "Ascending" : "Descending"}
-                        </button>
+                        </Chip>
                       ))}
                     </div>
                   </div>

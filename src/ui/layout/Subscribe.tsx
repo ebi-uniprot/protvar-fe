@@ -4,6 +4,7 @@ import Notify from "../elements/Notify";
 import {emailValidate} from "../../utills/Validator";
 import {useStorage} from "../../context/StorageContext";
 import { Icon } from '../elements/Icon';
+import { Chip } from "../elements/Chip";
 
 function Subscribe() {
   const [email, setEmail] = useState("");
@@ -45,12 +46,11 @@ function Subscribe() {
             <Icon name="check-circle-fill" className="subscribe-confirmed-icon" />
             Thanks for subscribing!
           </span>
-          <button
-            className="subscribe-again-btn"
+          <Chip className="subscribe-again-btn"
             onClick={() => setSubscribed(false)}
           >
             <Icon name="arrow-counterclockwise" /> Subscribe again
-          </button>
+          </Chip>
         </div>
       ) : (
         <form onSubmit={handleSubmit}>

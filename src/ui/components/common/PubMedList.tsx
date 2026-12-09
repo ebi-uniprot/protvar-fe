@@ -4,6 +4,7 @@ import { IdUrl } from "./Evidences";
 import {ExtLink} from "./Link";
 import {PUBMED_EUTILS_URL} from "../../../constants/ExternalUrls";
 import { Icon } from '../../elements/Icon';
+import { Chip } from "../../elements/Chip";
 
 // Shared instance for PubMed API
 const pubmedApi = axios.create({
@@ -149,12 +150,11 @@ const PubMedList: React.FC<PubMedListProps> = ({
         })}
 
         {hasMore && (
-          <button
-            className="show-btn"
+          <Chip
             onClick={() => setExpanded(!expanded)}
           >
             {expanded ? 'Less' : `+${ids.length - initialShowCount}`}
-          </button>
+          </Chip>
         )}
       </div>
 

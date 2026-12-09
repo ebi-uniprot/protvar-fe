@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Chip } from "../../elements/Chip";
 
 interface ExpandableListProps<T> {
   items: T[];
@@ -28,14 +29,14 @@ export function ExpandableList<T>({
       {(hasMore || canCollapse) && (
         <div className="show-more-controls">
           {hasMore && (
-            <button className="show-btn" onClick={() => setVisible(v => v + defaultCount)}>
+            <Chip onClick={() => setVisible(v => v + defaultCount)}>
               Show {Math.min(defaultCount, remaining)} more
-            </button>
+            </Chip>
           )}
           {canCollapse && (
-            <button className="show-btn" onClick={() => setVisible(defaultCount)}>
+            <Chip onClick={() => setVisible(defaultCount)}>
               Show less
-            </button>
+            </Chip>
           )}
         </div>
       )}

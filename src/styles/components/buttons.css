@@ -100,34 +100,105 @@
 }
 
 /* ============================================
-   SHOW MORE/LESS BUTTON
+   SEGMENTED (Segmented.tsx): mutually exclusive options in one outlined row
    ============================================ */
 
-.show-btn {
-    background: none;
+.segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
     border: 1px solid var(--color-border-medium);
-    border-radius: var(--radius-full);
-    padding: 1px 10px;
-    cursor: pointer;
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-medium);
-    transition: all var(--transition-base);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-elevated);
+    overflow: hidden;
+}
+
+.segmented > button {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
+    gap: var(--spacing-xs);
+    padding: 3px 10px;
+    border: none;
+    border-left: 1px solid var(--color-border-medium);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background var(--transition-fast), color var(--transition-fast);
 }
 
-.show-btn:hover {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-    background: var(--color-primary-lightest);
+.segmented > button:first-child { border-left: none; }
+
+.segmented > button:hover:not([aria-pressed="true"]) {
+    background: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
 }
 
-.show-btn:focus-visible {
+.segmented > button[aria-pressed="true"] {
+    background: var(--color-brand-lightest);
+    color: var(--color-brand);
+    font-weight: var(--font-weight-semibold);
+}
+
+.segmented > button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}
+
+/* ============================================
+   CHIP (Chip.tsx): small pill button; filter options, Show more, suggestions
+   ============================================ */
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 2px 10px;
+    border: 1px solid var(--color-border-medium);
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.chip:hover:not(:disabled) {
+    border-color: var(--color-brand-light);
+    color: var(--color-brand);
+}
+
+.chip[aria-pressed="true"] {
+    background: var(--color-brand-lightest);
+    border-color: var(--color-brand-lighter);
+    color: var(--color-brand);
+    font-weight: var(--font-weight-semibold);
+}
+
+.chip:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
 }
+
+.chip:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (prefers-contrast: more) {
+    .chip, .segmented { border-width: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chip, .segmented > button { transition: none; }
+}
+
+/* ============================================
+   SHOW MORE / LESS row
+   ============================================ */
 
 .show-more-controls {
     display: flex;
@@ -203,27 +274,11 @@
         font-size: var(--font-size-xs);
         padding: 5px 10px;
     }
-
-    .show-btn {
-        font-size: var(--font-size-sm);
-        padding: 5px 10px;
-    }
 }
 
 /* ============================================
    DARK MODE SUPPORT
    ============================================ */
-
-:root[data-theme="dark"] .show-btn {
-        border-color: var(--color-border-medium);
-        color: var(--color-text-tertiary);
-}
-
-:root[data-theme="dark"] .show-btn:hover {
-        border-color: var(--color-primary);
-        color: var(--color-primary);
-        background: rgba(110, 168, 254, 0.08);
-}
 
 :root[data-theme="dark"] .pubmed-btn {
         border-color: var(--color-border-light);

@@ -143,33 +143,6 @@
     margin-right: 2px;
 }
 
-.pocket-filter-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    padding: 2px 8px;
-    border: 1px solid var(--color-border-medium);
-    border-radius: 10px;
-    background: none;
-    font-size: var(--font-size-xs);
-    cursor: pointer;
-    color: var(--color-text-secondary);
-    transition: border-color var(--transition-base), background var(--transition-base), color var(--transition-base);
-}
-
-.pocket-filter-pill:hover {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-    background: var(--color-primary-lightest);
-}
-
-.pocket-filter-pill.active {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-    background: var(--color-primary-lightest);
-    font-weight: var(--font-weight-medium);
-}
-
 .pocket-filter-clear {
     background: none;
     border: none;
@@ -284,18 +257,6 @@
 
 :root[data-theme="dark"] .interaction-row {
         border-color: var(--color-border-light);
-}
-
-:root[data-theme="dark"] .pocket-filter-pill {
-        border-color: var(--color-border-medium);
-        color: var(--color-text-tertiary);
-}
-
-:root[data-theme="dark"] .pocket-filter-pill:hover,
-:root[data-theme="dark"] .pocket-filter-pill.active {
-        background: rgba(110, 168, 254, 0.1);
-        border-color: var(--color-primary);
-        color: var(--color-primary);
 }
 
 :root[data-theme="dark"] .pocket-conf.vhigh { color: #4ccc74;

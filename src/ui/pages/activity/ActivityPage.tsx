@@ -17,6 +17,7 @@ import { Icon } from '../../elements/Icon';
 import {appConfig} from '../../../config'
 import { Badge } from "../../elements/Badge";
 import { Button } from "../../elements/Button";
+import { Segmented } from "../../elements/Segmented";
 
 type Tab = 'history' | 'downloads'
 
@@ -452,20 +453,9 @@ function ActivityPageContent() {
           <Icon name="download" /> Downloads
         </button>
         {activeTab === 'history' && (
-          <div className="view-toggle" title="Switch view">
-            <button
-              className={view === 'flat' ? 'active' : ''}
-              onClick={() => setView('flat')}
-            >
-              <Icon name="list-ul" /> List
-            </button>
-            <button
-              className={view === 'grouped' ? 'active' : ''}
-              onClick={() => setView('grouped')}
-            >
-              <Icon name="diagram-3" /> Grouped
-            </button>
-          </div>
+          <Segmented label="History view" className="activity-view-switch" value={view} onChange={setView}
+                     options={[{ id: 'flat', label: <><Icon name="list-ul" /> List</> },
+                               { id: 'grouped', label: <><Icon name="diagram-3" /> Grouped</> }]} />
         )}
       </div>
 

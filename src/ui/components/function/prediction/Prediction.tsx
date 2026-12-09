@@ -5,6 +5,7 @@ import {AlphaMissensePred} from "./AlphaMissensePred";
 import {EsmPred} from "./EsmPred";
 import {FoldxPred} from "./FoldxPred";
 import React, {useContext, useState} from "react";
+import { Segmented } from "../../../elements/Segmented";
 import {AppContext} from "../../../App";
 import {CaddScorePred} from "./CaddScorePred";
 import {AviScorePred} from "./AviScorePred";
@@ -59,16 +60,9 @@ export const Prediction = (props: PredictionProps) => {
   return (
     <>
       {hasScores && (
-        <div style={{ display: 'flex', justifyContent: 'flex-start', marginBottom: '0.5rem' }}>
-          <div className="view-toggle" style={{ marginLeft: 0 }}>
-            <button className={view === 'table' ? 'active' : ''} onClick={() => setView('table')}>
-              <Icon name="table" /> Table
-            </button>
-            <button className={view === 'chart' ? 'active' : ''} onClick={() => setView('chart')}>
-              <Icon name="radar" /> Chart<sup><Icon name="flask" title="Experimental feature" /></sup>
-            </button>
-          </div>
-        </div>
+        <Segmented label="Predictions view" className="prediction-view-switch" value={view} onChange={setView}
+                   options={[{ id: 'table', label: <><Icon name="table" /> Table</> },
+                             { id: 'chart', label: <><Icon name="radar" /> Chart<sup><Icon name="flask" title="Experimental feature" /></sup></> }]} />
       )}
 
       {view === 'chart' && <PredictionRadar

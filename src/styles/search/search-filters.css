@@ -151,40 +151,6 @@
    FILTER BUTTONS (chip/tag style)
    ============================================ */
 
-.filter-button {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: var(--font-size-sm);
-    padding: 0.275rem 0.6rem;
-    background: var(--color-bg-tertiary);
-    border: 1px solid var(--color-border-medium);
-    border-radius: var(--radius-full);
-    cursor: pointer;
-    color: var(--color-text-secondary);
-    transition: all var(--transition-base);
-    font-weight: var(--font-weight-medium);
-    white-space: nowrap;
-}
-
-.filter-button:hover {
-    background: var(--color-border-light);
-    border-color: var(--color-border-dark);
-    color: var(--color-text-primary);
-}
-
-.filter-button.selected {
-    background: rgba(10, 83, 148, 0.12);
-    color: var(--color-brand);
-    border-color: rgba(10, 83, 148, 0.35);
-    font-weight: var(--font-weight-semibold);
-}
-
-.filter-button.selected:hover {
-    background: rgba(10, 83, 148, 0.18);
-    border-color: rgba(10, 83, 148, 0.5);
-}
-
 /* Icon marks */
 .tick {
     color: #14b8a6;
@@ -198,7 +164,7 @@
     font-weight: bold;
 }
 
-.filter-button.selected .tick {
+.filter-button[aria-pressed="true"] .tick {
     color: var(--color-brand);
 }
 
@@ -394,7 +360,6 @@
 
 /* :focus-visible — outline shows for keyboard nav, not on mouse click.
    Inset (negative offset) so the container's overflow:hidden never clips it. */
-.filter-button:focus-visible,
 .filter-header:focus-visible,
 .radio-label input[type="radio"]:focus-visible,
 .checkbox-label input[type="checkbox"]:focus-visible {
@@ -460,18 +425,7 @@
    ACCESSIBILITY
    ============================================ */
 
-@media (prefers-contrast: more) {
-    .filter-button {
-        border-width: 2px;
-    }
-
-    .filter-button.selected {
-        border-width: 2px;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .filter-button,
     .filter-header,
     .filter-header .filter-chevron {
         transition: none;
@@ -764,30 +718,19 @@
     gap: 0.3rem;
 }
 
+/* the rail is narrow: quieter, tighter chips */
 .search-filters--rail .filter-button {
     padding: 0.2rem 0.55rem;
     font-size: calc(11.5px * var(--font-scale));
     font-weight: var(--font-weight-normal);
-    background: transparent;
-    border: 1px solid var(--color-border-light);
-    color: var(--color-text-secondary);
 }
 
-.search-filters--rail .filter-button:hover {
-    background: transparent;
-    border-color: var(--color-border-dark);
-    color: var(--color-text-primary);
+.search-filters--rail .filter-button:not([aria-pressed="true"]) {
+    border-color: var(--color-border-light);
 }
 
 .search-filters--rail .filter-button .plus {
     display: none;
-}
-
-.search-filters--rail .filter-button.selected {
-    background: var(--color-brand-lightest);
-    border-color: transparent;
-    color: var(--color-brand);
-    font-weight: var(--font-weight-medium);
 }
 
 /* collapsible sections: the title is a toggle; a closed section shows only its title */
