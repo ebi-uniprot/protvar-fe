@@ -157,6 +157,13 @@
     transition: filter var(--transition-base), opacity var(--transition-base);
 }
 
+/* a square mark (NCBI) would be a speck at the wordmarks' 36px */
+.about-ack-logo--tall,
+.about-ack-logo--tall img {
+    height: 52px;
+    max-height: 52px;
+}
+
 .about-ack-item:hover .about-ack-logo img {
     filter: none;
     opacity: 1;

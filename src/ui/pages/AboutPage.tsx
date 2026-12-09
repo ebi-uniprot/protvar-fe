@@ -62,14 +62,14 @@ import { Card } from "../elements/Card";
 // Data & tools tiles. Caption only where the logo doesn't carry the name (`caption`),
 // or `links` when one logo stands for several resources.
 interface AckLink { label: string; url: string }
-interface AckTool { name: string; url: string; logo?: string; logoDark?: string; caption?: boolean; prefix?: string; links?: AckLink[] }
+interface AckTool { name: string; url: string; logo?: string; logoDark?: string; tall?: boolean; caption?: boolean; prefix?: string; links?: AckLink[] }
 
 const ACK_GROUPS: { title: string; tools: AckTool[] }[] = [
   { title: "Genome & mapping", tools: [
     { name: "UniProt", url: UNIPROT_HOME_URL, logo: UniprotLogo },
     { name: "Ensembl", url: ENSEMBL_HOME_URL, logo: EnsemblLogo, logoDark: EnsemblLogoDark },
     { name: "Ensembl VEP", url: ENSEMBL_VEP_URL, logo: VEPLogo, logoDark: VEPLogoDark },
-    { name: "NCBI", url: NCBI_URL, logo: NCBILogo, links: [
+    { name: "NCBI", url: NCBI_URL, logo: NCBILogo, tall: true, links: [
       { label: "RefSeq", url: REFSEQ_HOME_URL }, { label: "dbSNP", url: DBSNP_URL }, { label: "ClinVar", url: CLINVAR_RCV_URL },
     ]},
     { name: "CrossMap", url: CROSSMAP_URL, logo: CrossMapLogo },
@@ -103,7 +103,7 @@ const ACK_GROUPS: { title: string; tools: AckTool[] }[] = [
 
 const AckTile = ({ tool }: { tool: AckTool }) => (
   <div className="about-ack-item">
-    <ExtLink url={tool.url} title={tool.name} className="about-ack-logo">
+    <ExtLink url={tool.url} title={tool.name} className={`about-ack-logo${tool.tall ? ' about-ack-logo--tall' : ''}`}>
       {tool.logo
         ? tool.logoDark
           ? <ThemedImg light={tool.logo} dark={tool.logoDark} alt={tool.name} />
