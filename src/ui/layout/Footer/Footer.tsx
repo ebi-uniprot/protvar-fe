@@ -6,6 +6,7 @@ import { CookieConsent } from "react-cookie-consent";
 import { GA_ID } from '../../../constants/const';
 import EMBLEBILogo from '../../../images/embl-ebi-logo.svg';
 import openTargetsLogo from '../../../images/open-targets-logo.png';
+import openTargetsLogoDark from '../../../images/open-targets-logo-dark.png';
 import uniprotLogo from '../../../images/uniprot-logo.svg';
 import ensemblLogo from '../../../images/ensembl-wordmark.svg';
 import ensemblLogoDark from '../../../images/ensembl-wordmark-dark.svg';
@@ -46,7 +47,7 @@ const Footer: React.FC = () => {
               <img src={uniprotLogo} loading="lazy" alt="UniProt" className="collaborator-img" />
             </ExtLink>
             <ExtLink url={OPEN_TARGETS_URL} title="Open Targets">
-              <img src={openTargetsLogo} loading="lazy" alt="Open Targets" className="collaborator-img" />
+              <ThemedImg light={openTargetsLogo} dark={openTargetsLogoDark} alt="Open Targets" className="collaborator-img" />
             </ExtLink>
             <ExtLink url={UKFG_URL} title="UK Human Functional Genomics Initiative">
               <ThemedImg light={ukfgLogo} dark={ukfgLogoDark} alt="UK Human Functional Genomics Initiative" className="collaborator-img" />

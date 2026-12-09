@@ -2,6 +2,7 @@ import DefaultPageLayout from "../layout/DefaultPageLayout";
 import React, {useEffect} from "react";
 import EMBLLogo from "../../images/EMBL_logo.svg.png";
 import OTLogo from "../../images/open-targets-logo.png";
+import OTLogoDark from "../../images/open-targets-logo-dark.png";
 import UniprotLogo from "../../images/uniprot-logo.svg";
 import EnsemblLogo from "../../images/ensembl-wordmark.svg";
 import EnsemblLogoDark from "../../images/ensembl-wordmark-dark.svg";
@@ -209,7 +210,7 @@ function AboutPageContent() {
             <img src={EMBLLogo} loading="lazy" alt="EMBL" className="about-funder-logo" />
           </ExtLink>
           <ExtLink url={OPEN_TARGETS_URL} title="Open Targets">
-            <img src={OTLogo} loading="lazy" alt="Open Targets" className="about-funder-logo" />
+            <ThemedImg light={OTLogo} dark={OTLogoDark} alt="Open Targets" className="about-funder-logo" />
           </ExtLink>
           <ExtLink url={UKFG_URL} title="UK Human Functional Genomics Initiative">
             <ThemedImg light={UKFGLogo} dark={UKFGLogoDark} alt="UK Human Functional Genomics Initiative" className="about-funder-logo" />
