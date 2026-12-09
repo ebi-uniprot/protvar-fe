@@ -134,7 +134,7 @@ const Citation: React.FC = () => {
 
   return (
     <div className="citation-carousel">
-      <h5>Research Using ProtVar</h5>
+      <p className="partners-heading">Research using ProtVar</p>
       <div className="carousel-content">
         {/* every citation in the same grid cell, only the current one visible: the box is as tall as the longest,
             so the controls and the page below don't jump as they rotate */}

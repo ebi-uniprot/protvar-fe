@@ -1,4 +1,5 @@
 import FooterStatus from './FooterStatus';
+import CiteSection from './CiteSection';
 import { ExtLink } from '../../components/common/Link';
 import React from 'react';
 import { CookieConsent } from "react-cookie-consent";
@@ -29,6 +30,8 @@ import {
 const Footer: React.FC = () => {
   return (
     <footer id="footer-target">
+      <CiteSection />
+
       {/* Partners section */}
       <div className="pv-footer">
         <div className="partners-section">

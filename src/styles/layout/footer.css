@@ -4,26 +4,17 @@
 
 .footer-content-section {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 2rem;
-    padding: 2rem 1.5rem;
-    background-color: var(--color-bg-secondary);   /* the one tint for secondary bands */
-    border-top: 1px solid var(--color-border-medium);
-}
-
-.citation-container h5,
-.twitter-container h5 {
-    color: var(--color-brand);
-    font-size: var(--font-size-2xl);
-    font-weight: var(--font-weight-semibold);
-    margin-bottom: 0.75rem;
-    letter-spacing: 0.01em;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem 3rem;
+    padding: 1.5rem 1.5rem 0.5rem;
+    background-color: var(--color-bg-secondary);   /* one band with the partners below */
+    border-top: 1px solid var(--color-border-light);
 }
 
 .citation-text {
     font-size: var(--font-size-sm);
     line-height: var(--line-height-relaxed);
-    margin-bottom: 1rem;
+    margin: 0;
     color: var(--color-text-primary);
 }
 
@@ -64,6 +55,11 @@
 /* ============================================
    PARTNERS + SOCIAL
    ============================================ */
+
+/* the partners continue the cite band: no line between them */
+.footer-content-section + .pv-footer {
+    border-top: 0;
+}
 
 .pv-footer {
     display: flex;
@@ -213,21 +209,8 @@
    CITATION CAROUSEL
    ============================================ */
 
-.citation-carousel {
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--color-border-light);
-}
-
-.citation-carousel h5 {
-    color: var(--color-brand);
-    font-size: var(--font-size-2xl);
-    font-weight: var(--font-weight-semibold);
-    margin-bottom: 0.75rem;
-}
-
 .carousel-content {
-    min-height: 120px;
+    min-height: 96px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -248,9 +231,9 @@
 }
 
 .carousel-citation-text {
-    font-size: var(--font-size-base);
+    font-size: var(--font-size-sm);
     line-height: var(--line-height-relaxed);
-    margin-bottom: 0.75rem;
+    margin: 0 0 0.75rem;   /* level with the Cite text beside it */
     color: var(--color-text-primary);
     transition: color var(--transition-base);
 }

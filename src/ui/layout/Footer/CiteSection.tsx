@@ -5,25 +5,22 @@ import { ExtLink } from "../../components/common/Link";
 import { PROTVAR_PAPER_URL, PROTVAR_TWITTER_URL } from "../../../constants/ExternalUrls";
 import { SOCIAL_ENABLED } from "../../../constants/const";
 
-// At the foot of the main column (not the footer): on short pages it fills the space beside the sidebar,
-// which is as tall as the window; on long pages it follows the content.
-// Cite ProtVar, research using it, latest updates.
+// Top of the footer, above the partners and in the same band: cite ProtVar, research using it, latest updates.
 const CiteSection: React.FC = () => (
     <div className="footer-content-section">
       <div className="citation-container">
-        <h5>Cite ProtVar</h5>
+        <p className="partners-heading">Cite ProtVar</p>
         <p className="citation-text">
           James D Stephenson, Prabhat Totoo, David F Burke, Jürgen Jänes, Pedro Beltrao, Maria J Martin,
           ProtVar: mapping and contextualizing human missense variation, <i>Nucleic Acids Research</i>, 2024;&nbsp;
           <ExtLink url={PROTVAR_PAPER_URL} text={PROTVAR_PAPER_URL} />
         </p>
-
-        {/* Citation Carousel */}
-        <Citation />
       </div>
 
+      <Citation />
+
       {SOCIAL_ENABLED && <div className="twitter-container">
-        <h5>Latest Updates</h5>
+        <p className="partners-heading">Latest updates</p>
         <div className="twitter-content">
           <a className="twitter-timeline"
              data-width="350"

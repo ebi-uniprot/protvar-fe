@@ -58,13 +58,8 @@
 .page-content {
     position: relative;
     min-width: 0;       /* prevent grid blowout */
-    display: flex;      /* the Cite / Research block sits at the foot of the column */
+    display: flex;
     flex-direction: column;
-}
-
-/* pushed to the bottom: level with the sidebar's foot on short pages, after the content on long ones */
-.page-content > .footer-content-section {
-    margin-top: auto;
 }
 
 .main-content {
