@@ -14,6 +14,7 @@ import vepLogoDark from '../../../images/ensembl-vep-dark.svg';
 import ThemedImg from '../../elements/ThemedImg';
 import pdbeLogo from '../../../images/pdbe-logo.png';
 import decipherLogo from '../../../images/decipher.png';
+import decipherLogoDark from '../../../images/decipher-dark.png';
 import ukfgLogo from '../../../images/ukfg-logo.svg';
 import ukfgLogoDark from '../../../images/ukfg-logo-dark.svg';
 import {
@@ -51,7 +52,7 @@ const Footer: React.FC = () => {
               <ThemedImg light={ukfgLogo} dark={ukfgLogoDark} alt="UK Human Functional Genomics Initiative" className="collaborator-img" />
             </ExtLink>
             <ExtLink url={DECIPHER_URL} title="DECIPHER">
-              <img src={decipherLogo} loading="lazy" alt="DECIPHER" className="collaborator-img" />
+              <ThemedImg light={decipherLogo} dark={decipherLogoDark} alt="DECIPHER" className="collaborator-img" />
             </ExtLink>
             <ExtLink url={ENSEMBL_HOME_URL} title="Ensembl">
               <ThemedImg light={ensemblLogo} dark={ensemblLogoDark} alt="Ensembl" className="collaborator-img collaborator-wordmark" />

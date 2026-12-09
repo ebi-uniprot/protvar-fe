@@ -20,6 +20,7 @@ import NCBILogo from "../../images/ncbi-logo.svg";
 import NCBILogoDark from "../../images/ncbi-logo-dark.svg";
 import VarSiteLogo from "../../images/VarSiteLogo.png";
 import DecipherLogo from "../../images/decipher.png";
+import DecipherLogoDark from "../../images/decipher-dark.png";
 import Missense3DLogo from "../../images/missense3d-logo.png";
 import AlphaFillLogo from "../../images/alphafill-logo.svg";
 import GnomadLogo from "../../images/gnomad-logo.svg";
@@ -78,7 +79,7 @@ const ACK_GROUPS: { title: string; tools: AckTool[] }[] = [
   { title: "Population & clinical", tools: [
     { name: "gnomAD", url: GNOMAD_HOME_URL, logo: GnomadLogo },
     { name: "COSMIC", url: COSMIC_HOME_URL, logo: CosmicLogo },
-    { name: "DECIPHER", url: DECIPHER_URL, logo: DecipherLogo },
+    { name: "DECIPHER", url: DECIPHER_URL, logo: DecipherLogo, logoDark: DecipherLogoDark },
   ]},
   { title: "Variant effect predictions", tools: [
     { name: "Google DeepMind", url: GOOGLE_DEEPMIND_URL, logo: GoogleDMLogo, prefix: "Alpha", links: [
