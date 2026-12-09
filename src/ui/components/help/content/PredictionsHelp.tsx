@@ -83,7 +83,7 @@ export const PredictionsHelp: React.FC = () => {
 
       <h2>Contents</h2>
       <ol>
-        <li><Link to={`${HELP}#predictions:chart`}>Score chart</Link></li>
+        <li><Link to={`${HELP}#predictions:chart`}>Score Chart</Link></li>
         <li><Link to={`${HELP}#predictions:radar`}>Score Radar</Link> (experimental)</li>
         <li><Link to={`${HELP}#predictions:conservation`}>Conservation</Link></li>
         <li><Link to={`${HELP}#predictions:pathogenicity`}>Pathogenicity Predictions</Link>
@@ -109,7 +109,7 @@ export const PredictionsHelp: React.FC = () => {
 
       <hr />
 
-      <h2 id="predictions:chart">ProtVar score chart</h2>
+      <h2 id="predictions:chart">ProtVar Score Chart</h2>
       <p>
         The <strong>Chart</strong> view of the Predictions panel puts every available score for a variant
         on one page, so you can see at a glance whether the tools agree.
