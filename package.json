@@ -14,7 +14,7 @@
     "dompurify": "3.5.1",
     "lucide-react": "1.89.0",
     "marked": "18.4.1",
-    "pdbe-molstar": "3.13.0",
+    "pdbe-molstar": "3.12.0",
     "qs": "6.17.1",
     "react": "19.3.1",
     "react-cookie-consent": "10.0.2",
