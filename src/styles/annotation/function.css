@@ -72,7 +72,7 @@
 }
 
 .feature-group--high   { border-left-color: var(--color-primary); }
-.feature-group--middle { border-left-color: var(--color-warning, #f59e0b); }
+.feature-group--middle { border-left-color: var(--color-warning); }
 .feature-group--low    { border-left-color: var(--color-border-medium); }
 
 /* Group header: type label + optional count */
@@ -800,7 +800,7 @@
 :root[data-theme="dark"] .residue-annotations,
 :root[data-theme="dark"] .region-annotations {
         background: var(--color-bg-primary);
-        color: #e0e0e0;
+        color: var(--color-text-primary);
 }
 
 :root[data-theme="dark"] .feature-group-header {
@@ -836,23 +836,23 @@
 :root[data-theme="dark"] .prediction-row,
 :root[data-theme="dark"] .img-table {
         background: var(--color-bg-secondary);
-        border-color: #3a3a3a;
-        color: #e0e0e0;
+        border-color: var(--color-border-light);
+        color: var(--color-text-primary);
 }
 
 :root[data-theme="dark"] .prediction-row:hover {
-        border-color: #4a4a4a;
+        border-color: var(--color-border-medium);
 }
 
 :root[data-theme="dark"] .prediction-subsection-header {
-        color: #e0e0e0;
-        border-bottom-color: #3a3a3a;
+        color: var(--color-text-primary);
+        border-bottom-color: var(--color-border-light);
 }
 
 :root[data-theme="dark"] .no-predictions {
         background: var(--color-bg-secondary);
-        border-color: #3a3a3a;
-        color: #999;
+        border-color: var(--color-border-light);
+        color: var(--color-text-tertiary);
 }
 
 /* Protein Info Dark Mode */
@@ -867,35 +867,35 @@
 :root[data-theme="dark"] .gene-info,
 :root[data-theme="dark"] .transcript-info {
         background: var(--color-bg-secondary);
-        border-color: #3a3a3a;
+        border-color: var(--color-border-light);
 }
 
 :root[data-theme="dark"] .info-label {
-        color: #b0b0b0;
+        color: var(--color-text-secondary);
 }
 
 :root[data-theme="dark"] .info-value {
-        color: #e0e0e0;
+        color: var(--color-text-primary);
 }
 
 :root[data-theme="dark"] .protein-info-detail {
-        border-bottom-color: #3a3a3a;
+        border-bottom-color: var(--color-border-light);
 }
 
 :root[data-theme="dark"] .reaction-name {
-        color: #e0e0e0;
+        color: var(--color-text-primary);
 }
 
 :root[data-theme="dark"] .transcript-item {
         background: var(--color-bg-secondary);
-        border-color: #3a3a3a;
+        border-color: var(--color-border-light);
 }
 
 :root[data-theme="dark"] .transcript-id {
-        color: #999;
+        color: var(--color-text-tertiary);
 }
 
 :root[data-theme="dark"] .no-data {
         background: var(--color-bg-secondary);
-        border-color: #3a3a3a;
+        border-color: var(--color-border-light);
 }

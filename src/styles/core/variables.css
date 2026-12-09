@@ -69,6 +69,39 @@
     --color-danger: #dc3545;
     --color-info: #17a2b8;
 
+    /* Status (notices, messages, form errors, toasts): -bg fill, -fg text on it, -accent borders/icons/solid fills */
+    --color-warning-bg: #fff8e1;
+    --color-warning-fg: #6b4c00;
+    --color-warning-accent: #b45309;
+    --color-danger-bg: #fef2f2;
+    --color-danger-fg: #a02020;
+    --color-danger-accent: #dc3545;
+    --color-info-bg: #eaf2fb;
+    --color-info-fg: #1a4f9c;
+    --color-info-accent: #2f6db3;
+    --color-success-bg: #e6f4ea;
+    --color-success-fg: #166534;
+    --color-success-accent: #1a7a45;
+
+    /* Selected row / item tint */
+    --color-selected-bg: #dbe5f6;
+
+    /* Text on solid colour fills (brand buttons, header, tooltips, toasts): white in both themes */
+    --color-text-on-solid: #ffffff;
+
+    /* Header search field: light in both themes (it sits on the brand-blue header) */
+    --color-search-bg: #ffffff;
+    --color-search-text: #1f2933;
+    --color-search-icon: #52606d;
+    --color-search-placeholder: #7b8794;
+    --color-search-submit: #ff9901;
+    --color-search-submit-hover: #ffad33;
+
+    /* Footer text: the footer is dark navy in both themes */
+    --color-footer-text: #cccccc;
+    --color-footer-text-muted: #aaaaaa;
+    --color-footer-sep: #555555;
+
     /* Text Colors */
     --color-text-primary: #1f2933;
     --color-text-secondary: #52606d;
@@ -250,6 +283,22 @@
         --color-gray-700: #aebfce;
         --color-gray-800: #cdd9e4;
         --color-gray-900: #e6eef5;
+
+        /* Status - Dark Mode: dim fills, light text */
+        --color-warning-bg: #3a2f1c;
+        --color-warning-fg: #ecd9a0;
+        --color-warning-accent: #f0a646;
+        --color-danger-bg: #3d2226;
+        --color-danger-fg: #f0a8af;
+        --color-danger-accent: #f07a6e;
+        --color-info-bg: #1d3550;
+        --color-info-fg: #bcd6f5;
+        --color-info-accent: #7fb2ec;
+        --color-success-bg: #1c3a2a;
+        --color-success-fg: #a7e3bd;
+        --color-success-accent: #4ccc74;
+
+        --color-selected-bg: rgba(110, 168, 254, 0.18);
 
         /* Text Colors - Dark Mode (cool off-white) */
         --color-text-primary: #e6eef5;

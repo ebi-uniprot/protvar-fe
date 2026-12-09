@@ -558,7 +558,7 @@
 :root[data-theme="dark"] .structure-card.active,
 :root[data-theme="dark"] .predicted-structure-card.active,
 :root[data-theme="dark"] .interaction-grid.active {
-        background: #2a4a5a;
+        background: var(--color-primary-lightest);
         border-color: var(--color-primary);
 }
 
@@ -578,7 +578,7 @@
 :root[data-theme="dark"] .pdb-structure-card.active,
 :root[data-theme="dark"] .predicted-interaction-card.active,
 :root[data-theme="dark"] .predicted-structure-card.active {
-        background: #2a4a5a;
+        background: var(--color-primary-lightest);
         border-color: var(--color-primary);
 }
 

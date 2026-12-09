@@ -53,7 +53,7 @@
     right: -8px;
     padding: 2px 5px;
     border-radius: var(--radius-xs);
-    background: #fff;
+    background: var(--color-text-on-solid);
     color: var(--color-header-bg);
     font-size: var(--font-size-2xs);
     font-weight: 700;
@@ -120,7 +120,7 @@
 .display-menu-btn:hover,
 .display-menu-btn[aria-expanded="true"] {
     background: rgba(255, 255, 255, 0.15);
-    color: #fff;
+    color: var(--color-text-on-solid);
 }
 
 .display-menu-panel {
@@ -197,7 +197,7 @@
     border: 0;
     border-radius: var(--radius-md);
     background: transparent;
-    color: #fff;
+    color: var(--color-text-on-solid);
     cursor: pointer;
 }
 
@@ -355,7 +355,7 @@
 .version-pill:hover {
     background: rgba(255, 255, 255, 0.22);
     border-color: rgba(255, 255, 255, 0.4);
-    color: #fff;
+    color: var(--color-text-on-solid);
     text-decoration: none;
 }
 
@@ -471,7 +471,7 @@
 
 .navbar-appearance-btn:hover {
     background: rgba(255, 255, 255, 0.22);
-    color: #fff;
+    color: var(--color-text-on-solid);
 }
 
 .theme-toggle i {
@@ -502,6 +502,6 @@
 
 .navbar-font-btn.active {
     background: rgba(255, 255, 255, 0.28);
-    color: #fff;
+    color: var(--color-text-on-solid);
 }
 

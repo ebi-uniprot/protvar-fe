@@ -162,7 +162,7 @@
 }
 
 .pubmed-article-error {
-    color: var(--color-error, #dc3545);
+    color: var(--color-error);
     font-style: italic;
     display: flex;
     align-items: center;
@@ -327,9 +327,6 @@
         color: var(--color-text-secondary);
 }
 
-:root[data-theme="dark"] .pubmed-article-error {
-        color: #f8717c;
-}
 
 :root[data-theme="dark"] .xref-pop-freq,
 :root[data-theme="dark"] .xref-pop-freq-inline {

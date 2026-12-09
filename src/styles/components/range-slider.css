@@ -16,15 +16,15 @@
 .range-slider__label {
     font-weight: 600;
     font-size: 0.8rem;
-    color: #374151;
+    color: var(--color-text-secondary);
 }
 
 .range-slider__reset {
     font-size: 0.7rem;
     padding: 0.2rem 0.5rem;
-    color: #64748b;
+    color: var(--color-text-tertiary);
     background-color: transparent;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--color-border-light);
     border-radius: var(--radius-xl);
     cursor: pointer;
     transition: all 0.2s ease;
@@ -32,13 +32,13 @@
 }
 
 .range-slider__reset:hover {
-    background-color: #f1f5f9;
-    color: #374151;
-    border-color: #cbd5e1;
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-secondary);
+    border-color: var(--color-border-dark);
 }
 
 .range-slider__reset:focus {
-    outline: 2px solid #4a90b8;
+    outline: 2px solid var(--color-brand-light);
     outline-offset: 2px;
 }
 
@@ -54,7 +54,7 @@
     left: 0;
     right: 0;
     height: 5px;
-    background-color: #e2e8f0;
+    background-color: var(--color-border-light);
     border-radius: var(--radius-xs);
     transform: translateY(-50%);
     pointer-events: none;
@@ -134,7 +134,7 @@
     align-items: center;
     gap: 0.4rem;
     font-size: 0.8rem;
-    color: #374151;
+    color: var(--color-text-secondary);
     font-weight: 500;
 }
 
@@ -144,7 +144,7 @@
 }
 
 .range-slider__separator {
-    color: #64748b;
+    color: var(--color-text-tertiary);
 }
 
 @media (max-width: 768px) {

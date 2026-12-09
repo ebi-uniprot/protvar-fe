@@ -121,7 +121,7 @@
 
 .ebi-footer {
     background: var(--color-footer-bg);   /* deep navy from the brand blue (was a neutral #333) */
-    color: #ccc;
+    color: var(--color-footer-text);
     font-size: var(--font-size-xs);
 }
 
@@ -147,13 +147,13 @@
     margin: 0;
     flex: 1;
     min-width: 200px;
-    color: #aaa;
+    color: var(--color-footer-text-muted);
 }
 
 .ebi-footer-copyright {
     width: 100%;
     margin: 0;
-    color: #aaa;
+    color: var(--color-footer-text-muted);
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -161,7 +161,7 @@
 }
 
 .ebi-footer-copyright a {
-    color: #ccc;
+    color: var(--color-footer-text);
     text-decoration: none;
 }
 
@@ -171,7 +171,7 @@
 }
 
 .ebi-footer-sep {
-    color: #555;
+    color: var(--color-footer-sep);
     user-select: none;
 }
 
@@ -182,12 +182,12 @@
 }
 
 .ebi-footer-nav a {
-    color: #ccc;
+    color: var(--color-footer-text);
     text-decoration: none;
 }
 
 .ebi-footer-nav a:hover {
-    color: #fff;
+    color: var(--color-text-on-solid);
     text-decoration: underline;
 }
 
@@ -465,7 +465,7 @@
 }
 
 .subscribe-confirmed-icon {
-    color: #22c55e;
+    color: var(--color-success-accent);
     font-size: 1.1em;
     flex-shrink: 0;
 }

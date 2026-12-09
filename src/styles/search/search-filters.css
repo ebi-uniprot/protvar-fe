@@ -377,7 +377,7 @@
 .filter-chip-reload--pending {
     background: var(--color-brand-solid);
     border-color: var(--color-brand);
-    color: #fff;
+    color: var(--color-text-on-solid);
 }
 
 .filter-chip-reload--pending:hover {

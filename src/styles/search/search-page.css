@@ -152,8 +152,8 @@
     gap: 4px;
     padding: 2px 8px;
     border-radius: var(--radius-full);
-    background: #fff4e0;
-    color: #8a5a00;
+    background: var(--color-warning-bg);
+    color: var(--color-warning-fg);
     font-size: var(--font-size-2xs);
     font-weight: var(--font-weight-medium);
 }
@@ -367,7 +367,7 @@
     border: 0;
     border-radius: 10px;
     background: var(--color-brand-solid);
-    color: #fff;
+    color: var(--color-text-on-solid);
     font: inherit;
     font-weight: var(--font-weight-semibold);
     cursor: pointer;
@@ -472,7 +472,7 @@
 
 .question-icon {
     flex-shrink: 0;
-    color: #c07a00;
+    color: var(--color-warning-accent);
 }
 
 .question-text {
@@ -484,9 +484,6 @@
     font-size: var(--font-size-xs);
 }
 
-:root[data-theme="dark"] .question-icon {
-    color: #ffb340;
-}
 
 .form-more {
     align-self: flex-start;
@@ -656,7 +653,6 @@
 
 :root[data-theme="dark"] .form-tag {
     background: rgba(255, 153, 1, 0.15);
-    color: #ffc266;
 }
 
 /* ============================================
@@ -664,11 +660,11 @@
    ============================================ */
 
 .error-message {
-    background: #fef2f2;
-    border: 1px solid #fecaca;
+    background: var(--color-danger-bg);
+    border: 1px solid color-mix(in srgb, var(--color-danger-accent) 30%, transparent);
     border-radius: var(--radius-lg);
     padding: 0.75rem 1rem;
-    color: #dc2626;
+    color: var(--color-danger-fg);
     font-size: var(--font-size-md);
 }
 

@@ -25,6 +25,6 @@
 }
 
 .legend-category-range {
-    color: #666;
+    color: var(--color-text-secondary);
     font-size: 0.85em;
 }

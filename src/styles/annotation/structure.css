@@ -24,16 +24,16 @@
     gap: 8px;
     margin-bottom: var(--spacing-md);
     padding: 8px 12px;
-    background: #fff8e1;
-    border-left: 3px solid #ffc107;
+    background: var(--color-warning-bg);
+    border-left: 3px solid var(--color-warning-accent);
     border-radius: var(--radius-sm);
     font-size: var(--font-size-sm);
-    color: #6b4c00;
+    color: var(--color-warning-fg);
     line-height: 1.4;
 }
 
 .structure-url-notice i {
-    color: #f59e0b;
+    color: var(--color-warning-accent);
     flex-shrink: 0;
     margin-top: 1px;
 }
@@ -42,7 +42,7 @@
     background: none;
     border: none;
     cursor: pointer;
-    color: #6b4c00;
+    color: var(--color-warning-fg);
     font-size: var(--font-size-md);
     padding: 0;
     margin-left: auto;
@@ -171,7 +171,7 @@ pdbe-molstar .msp-layout-expanded {
 
 .pv-segmented button.active {
     background: var(--color-primary);
-    color: #ffffff;
+    color: var(--color-text-on-solid);
 }
 
 .pv-viewer-actions {
@@ -203,7 +203,7 @@ pdbe-molstar .msp-layout-expanded {
 }
 
 .pv-viewer-action.active {
-    color: #ffffff;
+    color: var(--color-text-on-solid);
     background: var(--color-primary);
     border-color: var(--color-primary);
 }
@@ -569,7 +569,7 @@ pdbe-molstar .msp-plugin .msp-layout-standard {
 }
 
 :root[data-theme="dark"] .pae-overlay-title {
-        color: #b0b0b0;
+        color: var(--color-text-secondary);
 }
 
 :root[data-theme="dark"] .structure-table thead {
@@ -577,12 +577,12 @@ pdbe-molstar .msp-plugin .msp-layout-standard {
 }
 
 :root[data-theme="dark"] .structure-table th {
-        color: #b0b0b0;
-        border-color: #3a3a3a;
+        color: var(--color-text-secondary);
+        border-color: var(--color-border-light);
 }
 
 :root[data-theme="dark"] .structure-table tbody tr {
-        border-color: #3a3a3a;
+        border-color: var(--color-border-light);
 }
 
 :root[data-theme="dark"] .structure-table tbody tr:hover {
@@ -590,35 +590,35 @@ pdbe-molstar .msp-plugin .msp-layout-standard {
 }
 
 :root[data-theme="dark"] .structure-table tbody tr.active {
-        background: #2a4a5a;
-        border-left-color: #6ea8fe;
+        background: var(--color-primary-lightest);
+        border-left-color: var(--color-primary);
 }
 
 :root[data-theme="dark"] .structure-table td {
-        color: #e0e0e0;
+        color: var(--color-text-primary);
 }
 
 :root[data-theme="dark"] .table-actions {
         background: var(--color-bg-secondary);
-        border-color: #3a3a3a;
+        border-color: var(--color-border-light);
 }
 
 :root[data-theme="dark"] .table-action-btn {
         background: var(--color-bg-primary);
-        border-color: #4a4a4a;
-        color: #b0b0b0;
+        border-color: var(--color-border-medium);
+        color: var(--color-text-secondary);
 }
 
 :root[data-theme="dark"] .table-action-btn:hover {
-        background: #6ea8fe;
-        border-color: #6ea8fe;
+        background: var(--color-primary);
+        border-color: var(--color-primary);
         color: white;
 }
 
 :root[data-theme="dark"] .pae-image-container {
-        border-color: #4a4a4a;
+        border-color: var(--color-border-medium);
 }
 
 :root[data-theme="dark"] .pae-axis-label {
-        color: #999;
+        color: var(--color-text-tertiary);
 }

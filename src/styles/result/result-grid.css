@@ -215,7 +215,7 @@
     height: 14px;
     margin-left: 5px;
     border-radius: var(--radius-xs);
-    background: var(--color-gray-200, #e5e7eb);
+    background: var(--color-gray-200);
     color: var(--color-text-primary);
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-bold);
@@ -843,7 +843,7 @@
         flex-direction: column;
         align-items: stretch;    /* override desktop grid's align-items: center */
         padding: 8px 12px;
-        border-bottom: 2px solid var(--color-brand-lightest, #e8f0f7);
+        border-bottom: 2px solid var(--color-brand-lightest);
         gap: 4px;
         min-height: unset;
     }
@@ -942,7 +942,7 @@
     /* ── Dot separator (·) before codon and AA change ── */
     .card-sep:not(:empty)::before {
         content: '·';
-        color: var(--color-text-muted, #bbb);
+        color: var(--color-text-muted);
         font-size: 1em;
         margin-right: 3px;
     }
@@ -987,7 +987,7 @@
     [data-card-label]::before {
         content: '· ' attr(data-card-label) ' ';
         font-size: var(--font-size-xs);
-        color: var(--color-text-muted, #999);
+        color: var(--color-text-muted);
         font-weight: var(--font-weight-medium);
     }
 
@@ -1126,13 +1126,11 @@
 
 /* Row whose annotation panel is open: a darker tint */
 .result-row.row-selected,
-.result-row.row-selected:hover {
-    background: #dbe5f6;
-}
-
+.result-row.row-selected:hover,
+/* as specific as the dark theme's zebra rows */
 :root[data-theme="dark"] .result-row.row-selected,
 :root[data-theme="dark"] .result-row.row-selected:hover {
-    background: rgba(110, 168, 254, 0.18);
+    background: var(--color-selected-bg);
 }
 
 /* Open panel colour-coded by annotation (Version2 design): Function teal, Population amber, Structure green.

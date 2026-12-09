@@ -32,8 +32,8 @@
 }
 
 .pv-toast--info    { background: var(--color-brand-solid); color: white; }
-.pv-toast--success { background: #1a7a45; color: white; }
-.pv-toast--warning { background: #b45309; color: white; }
+.pv-toast--success { background: var(--color-success-accent); color: white; }
+.pv-toast--warning { background: var(--color-warning-accent); color: white; }
 .pv-toast--error   { background: var(--color-danger); color: white; }
 
 .pv-toast__icon {

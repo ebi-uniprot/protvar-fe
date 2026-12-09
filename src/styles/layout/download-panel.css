@@ -136,7 +136,7 @@
 .dp-field-error {
   margin-left: 0.4rem;
   font-size: var(--font-size-xs);
-  color: var(--color-danger, #c0392b);
+  color: var(--color-danger);
   font-weight: var(--font-weight-normal);
 }
 

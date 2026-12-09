@@ -76,5 +76,5 @@
 :root[data-theme="dark"] .data-richness-badge {
         background: rgba(110, 168, 254, 0.15);
         border-color: rgba(110, 168, 254, 0.3);
-        color: #6ea8fe;
+        color: var(--color-primary);
 }
