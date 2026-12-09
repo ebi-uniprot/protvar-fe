@@ -56,7 +56,7 @@ function shouldIncludeRegion(
 /**
  * Format position label for display
  */
-export function getPositionLabel(begin: string, end: string, type: string): JSX.Element {
+export function getPositionLabel(begin: string, end: string, type: string): React.JSX.Element {
   const beginNum = Number(begin);
   const endNum = Number(end);
 
