@@ -1084,6 +1084,10 @@
 .strips-track--zoned::before { left: var(--strips-cut-1); }
 .strips-track--zoned::after  { left: var(--strips-cut-2); }
 
+.strips-track--split {
+    background: linear-gradient(90deg, var(--strips-benign) 50%, var(--strips-pathogenic) 50%);
+}
+
 .strips-track--none {
     background: none;
     box-shadow: none;
@@ -1111,10 +1115,6 @@
     background: var(--score-bg);
     box-shadow: 0 0 0 2px var(--color-bg-elevated), 0 0 0 3px var(--color-text-muted);
     transform: translate(-50%, -50%);
-}
-
-.strips-dot--inline {
-    left: 6px;
 }
 
 .strips-na {

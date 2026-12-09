@@ -45,6 +45,7 @@ type Row = {
   text?: string;      // the tool's own category
   call?: Call;
   ticks?: number[];   // reference marks on a plain track (0..1)
+  split?: boolean;    // a yes/no call: track halved benign | pathogenic, the dot in its half
   cutoffs?: string;   // the tool's cut-offs, for the hover text
 };
 
@@ -143,8 +144,9 @@ export const PredictionStrips: React.FC<Props> = (p) => {
   }
   if (p.m3dPred) {
     const bad = p.m3dPred.prediction.toUpperCase() === 'DAMAGING';
-    other.push({ key: 'm3d', name: 'Missense3D', color: bad ? STD_PATHOGENIC_COLOR : STD_BENIGN_COLOR,
-      text: p.m3dPred.prediction.toLowerCase() });
+    other.push({ key: 'm3d', name: 'Missense3D', pos: bad ? 0.75 : 0.25, split: true,
+      color: bad ? STD_PATHOGENIC_COLOR : STD_BENIGN_COLOR, text: p.m3dPred.prediction.toLowerCase(),
+      cutoffs: 'a neutral or damaging call, no score' });
   }
 
   const summary = scored.length === 0 ? 'No pathogenicity predictor has a score for this variant'
@@ -190,11 +192,10 @@ function StripRow({ row, zoned }: { row: Row; zoned?: boolean }) {
     <div className={`strips-row${row.text ? '' : ' strips-row--na'}`}
          title={row.cutoffs ? `${row.name}: ${row.cutoffs}` : undefined}>
       <span className="strips-name">{row.name}</span>
-      <span className={`strips-track${zoned ? ' strips-track--zoned' : ''}${has ? '' : ' strips-track--none'}`}>
+      <span className={`strips-track${zoned ? ' strips-track--zoned' : ''}${row.split ? ' strips-track--split' : ''}${has ? '' : ' strips-track--none'}`}>
         {row.ticks?.map(t => <i key={t} className="strips-tick" aria-hidden="true" style={{ left: `${t * 100}%` }} />)}
-        {has && <i className="strips-dot" aria-hidden="true" style={{ left: `${row.pos! * 100}%`, '--score-bg': row.color } as CSSProperties} />}
+        {has && <i className="strips-dot" aria-hidden="true" style={{ left: `clamp(6px, ${row.pos! * 100}%, calc(100% - 6px))`, '--score-bg': row.color } as CSSProperties} />}
         {!has && !row.text && <span className="strips-na">not available</span>}
-        {!has && row.text && <i className="strips-dot strips-dot--inline" style={{ '--score-bg': row.color } as CSSProperties} />}
       </span>
       <span className="strips-value">{row.value ?? ''}</span>
       <span className="strips-text">{row.text ?? ''}</span>
