@@ -312,8 +312,54 @@
     margin-bottom: 0.5rem;
 }
 
-.prediction-radar svg {
+.radar-chart {
     overflow: visible;
+}
+
+.radar-ring {
+    fill: var(--color-bg-secondary);
+    stroke: var(--color-border-medium);
+    stroke-width: 0.5;
+}
+
+.radar-axis {
+    stroke: var(--color-text-muted);
+    stroke-width: 0.5;
+}
+
+.radar-shape {
+    fill-opacity: 0.3;
+    stroke-width: 1;
+    transition: fill-opacity var(--transition-fast);
+}
+
+.radar-shape:hover {
+    fill-opacity: 0.6;
+}
+
+.radar-caption {
+    font-size: 11px;
+    font-weight: var(--font-weight-semibold);
+    fill: var(--color-text-secondary);
+}
+
+.radar-caption--na {
+    font-weight: var(--font-weight-normal);
+    fill: var(--color-border-medium);
+}
+
+.radar-point {
+    fill: var(--color-bg-elevated);
+    stroke: var(--color-text-muted);
+    stroke-width: 1;
+    cursor: default;
+    transition: r var(--transition-fast);
+}
+
+.radar-point:focus-visible {
+    outline: none;
+    stroke: var(--color-brand);
+    stroke-width: 2;
 }
 
 .radar-tooltip {

@@ -1,6 +1,4 @@
 import React, { useState } from 'react';
-import RadarChartLib from 'react-svg-radar-chart';
-import 'react-svg-radar-chart/build/css/index.css';
 import { AmScore, ConservScore, EsmScore, M3dPred, PopEveScore } from '../../../../types/MappingResponse';
 import { Foldx } from '../../../../types/Prediction';
 import { STD_BENIGN_COLOR, STD_COLOR_GRADIENT, STD_PATHOGENIC_COLOR, STD_UNCERTAIN_COLOR } from './PredictionConstants';
@@ -10,9 +8,7 @@ import { caddScoreAttr } from './CaddScorePred';
 import { conservScoreAttr } from './ConservPred';
 import { ESM_SCORE_ATTR } from './EsmPred';
 import { aminoAcid3to1Letter } from '../../../../utills/Util';
-
-// an old webpack UMD bundle: the component is on .default (Create React App unwrapped it; Vite does not)
-const RadarChart = ((RadarChartLib as any).default ?? RadarChartLib) as React.ComponentType<any>;
+import { RadarChart } from '../../../elements/RadarChart';
 
 interface PredictionRadarProps {
   conservScore?: ConservScore;
@@ -137,15 +133,6 @@ function averageStdColors(colors: (string | undefined)[]): string {
 
 // --- component ---
 
-// Library default: captionMargin = 10, zoomDistance = 1.2
-// viewBox = "-captionMargin 0 (size + 2*captionMargin) size"
-// dot position (in local coords centered at size/2, size/2):
-//   x = cos(angle - π/2) * value * chartSize/2
-//   y = sin(angle - π/2) * value * chartSize/2
-// where angle = 2π * i / N, chartSize = size / zoomDistance
-const CAPTION_MARGIN = 10;
-const ZOOM_DISTANCE = 1.2;
-
 export const PredictionRadar: React.FC<PredictionRadarProps> = ({
   conservScore, amScore, caddScore, esmScore, popEveScore, foldxs, variantAA, m3dPred, size = 200,
 }) => {
@@ -178,10 +165,6 @@ export const PredictionRadar: React.FC<PredictionRadarProps> = ({
     .filter(key => scores[key] !== undefined)
     .map(key => stdColors[key]);
   const fillColor = averageStdColors(availableColors);
-
-  const radarData = Object.fromEntries(
-    Object.keys(scores).map(key => [key, scores[key] ?? 0])
-  );
 
   const totalAxes = Object.keys(scores).length;
 
@@ -217,66 +200,15 @@ export const PredictionRadar: React.FC<PredictionRadarProps> = ({
   }
   if (m3dPred) tooltipValues['m3d'] = m3dPred.prediction.toLowerCase();
 
-  const options = {
-    scales: 4,
-    dots: false,
-    captionProps: (caption: { key: string }) => ({
-      className: 'caption',
-      textAnchor: 'middle' as const,
-      fontSize: 11,
-      fontFamily: 'inherit',
-      fill: scores[caption.key] !== undefined ? '#444' : '#ccc',
-      fontWeight: scores[caption.key] !== undefined ? '600' : '400',
-    }),
-  };
-
-  const axisKeys = Object.keys(CAPTIONS);
-  const N_AXES = axisKeys.length;
-  const chartHalfSize = size / ZOOM_DISTANCE / 2;
-
-  const dotOverlay = (
-    <svg
-      width={size}
-      height={size}
-      viewBox={`${-CAPTION_MARGIN} 0 ${size + 2 * CAPTION_MARGIN} ${size}`}
-      style={{ position: 'absolute', top: 0, left: 0, pointerEvents: 'none' }}
-    >
-      {axisKeys.map((key, i) => {
-        if (scores[key] === undefined) return null;
-        const angle = 2 * Math.PI * i / N_AXES;
-        const v = scores[key] ?? 0;
-        const cx = size / 2 + Math.cos(angle - Math.PI / 2) * v * chartHalfSize;
-        const cy = size / 2 + Math.sin(angle - Math.PI / 2) * v * chartHalfSize;
-        const isHovered = hoveredKey === key;
-        return (
-          <circle
-            key={`dot-${key}`}
-            cx={cx} cy={cy}
-            r={isHovered ? 5 : 3}
-            fill="white"
-            stroke="#ccc"
-            strokeWidth={1}
-            style={{ pointerEvents: 'auto', cursor: 'default' }}
-            onMouseEnter={() => setHoveredKey(key)}
-            onMouseLeave={() => setHoveredKey(null)}
-          />
-        );
-      })}
-    </svg>
-  );
+  const axes = Object.keys(CAPTIONS).map(key => ({
+    key, label: CAPTIONS[key], value: scores[key],
+    title: `${CAPTIONS[key]}: ${tooltipValues[key] ?? 'not available'}`,
+  }));
 
   return (
     <div className="prediction-radar">
-      <div style={{ position: 'relative', display: 'inline-block' }}>
-        <RadarChart
-          captions={CAPTIONS}
-          data={[{ data: radarData, meta: { color: fillColor } }]}
-          size={size}
-          options={options}
-        />
-        {dotOverlay}
-      </div>
-      <div className="radar-tooltip">
+      <RadarChart axes={axes} color={fillColor} size={size} active={hoveredKey} onActive={setHoveredKey} />
+      <div className="radar-tooltip" aria-live="polite">
         {hoveredKey
           ? <><strong>{CAPTIONS[hoveredKey]}</strong>: {tooltipValues[hoveredKey] ?? 'N/A'}</>
           : (availableCount < totalAxes ? 'Grey: score not available' : ' ')
