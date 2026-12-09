@@ -65,7 +65,7 @@
     font-weight: var(--font-weight-semibold);
     color: var(--color-text-primary);
     padding: 8px 12px;
-    background: var(--color-brand-lightest);
+    background: transparent;   /* on the panel surface; the rule below separates it */
     border-bottom: 1px solid var(--color-border-light);
     margin: 0;
 }
@@ -298,12 +298,6 @@
 
 :root[data-theme="dark"] .annotation-column {
         background: var(--color-bg-primary);
-}
-
-:root[data-theme="dark"] .column-header {
-        background: var(--color-bg-secondary);
-        color: var(--color-text-primary);
-        border-color: var(--color-border-light);
 }
 
 :root[data-theme="dark"] .section-title {

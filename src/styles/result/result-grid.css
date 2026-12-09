@@ -75,10 +75,11 @@
 
 /* Column labels: same tracks as the rows, so each sits above its data */
 .result-col-header {
-    background: var(--color-brand-lightest);
+    background: var(--color-bg-secondary);   /* neutral: the pills and badges below carry the colour */
     color: var(--color-text-secondary);
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.01em;
 }
 
 .result-col-header > * {
@@ -979,15 +980,6 @@
 /* ============================================
    DARK MODE
    ============================================ */
-
-:root[data-theme="dark"] .result-header {
-        background: var(--color-bg-primary);
-        border-bottom-color: #4a6ab0;
-}
-
-:root[data-theme="dark"] .result-col-header {
-        background: #4a6090;
-}
 
 :root[data-theme="dark"] .result-row.row-even:hover,
 :root[data-theme="dark"] .result-row.row-odd:hover {
