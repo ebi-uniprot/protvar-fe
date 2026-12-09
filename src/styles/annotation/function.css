@@ -1054,20 +1054,24 @@
 }
 
 .strips-track {
+    /* tints mixed from the accents at a fixed strength, so the tracks show on light and dark panels alike */
+    --strips-plain: color-mix(in srgb, var(--color-text-muted) 22%, transparent);
+    --strips-benign: color-mix(in srgb, var(--color-info-accent) 28%, transparent);
+    --strips-uncertain: color-mix(in srgb, var(--color-text-muted) 22%, transparent);
+    --strips-pathogenic: color-mix(in srgb, var(--color-danger-accent) 28%, transparent);
     position: relative;
     height: 10px;
     border-radius: var(--radius-full);
-    background: var(--color-bg-tertiary);
+    background: var(--strips-plain);
 }
 
 /* benign | uncertain | pathogenic tints; the two cut-off lines line up across predictors */
 .strips-track--zoned {
     background:
         linear-gradient(to right,
-            var(--color-info-bg) 0 var(--strips-cut-1),
-            var(--color-bg-tertiary) var(--strips-cut-1) var(--strips-cut-2),
-            var(--color-danger-bg) var(--strips-cut-2) 100%);
-    box-shadow: inset 0 0 0 1px var(--color-border-light);
+            var(--strips-benign) 0 var(--strips-cut-1),
+            var(--strips-uncertain) var(--strips-cut-1) var(--strips-cut-2),
+            var(--strips-pathogenic) var(--strips-cut-2) 100%);
 }
 
 .strips-track--zoned::before,
@@ -1077,7 +1081,7 @@
     top: -3px;
     bottom: -3px;
     width: 1px;
-    background: var(--color-border-medium);
+    background: var(--color-text-muted);
 }
 
 .strips-track--zoned::before { left: var(--strips-cut-1); }
@@ -1098,7 +1102,7 @@
     top: 1px;
     bottom: 1px;
     width: 1px;
-    background: var(--color-border-medium);
+    background: var(--color-text-muted);
 }
 
 .strips-dot {
