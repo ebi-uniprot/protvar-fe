@@ -17,11 +17,12 @@ export class ResidueViewer {
 
   async mount(canvas: HTMLCanvasElement, container: HTMLDivElement): Promise<void> {
     const $3Dmol = await import('3dmol');
-    // Background follows the active theme (navy in dark, white otherwise).
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    // Transparent: the card behind shows through, in either theme (and a theme switch needs no remount).
+    // Black, not white: 3Dmol's canvas isn't premultiplied, so a white clear at alpha 0 still shows white.
     this.viewer = $3Dmol.createViewer(container, {
       canvas,
-      backgroundColor: dark ? '#0e2438' : '#ffffff',
+      backgroundColor: 'black',
+      backgroundAlpha: 0,
     });
     if (!this.viewer) throw new Error('Could not initialise the 3D viewer.');
   }
