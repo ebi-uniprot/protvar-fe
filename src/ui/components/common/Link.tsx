@@ -29,29 +29,18 @@ export const PVLink = ({ url,
 // A link whose host is switched off in config.json: still looks like a link, muted, but not one (not clickable)
 const offTitle = (title?: string) => title ? `${title} (${LINK_OFF_TITLE.toLowerCase()})` : LINK_OFF_TITLE
 
-// External link with arrow icon
-export const ExtLink = ({ url, title, text} : LinkProps) => {
-  if (!linkAllowed(url)) return <span className="ext-link link-off" role="link" aria-disabled="true" title={offTitle(title)}>
-    {text && `${text} `}
-    <span className="ext-arrow">↗</span>
-  </span>
-  return <a href={url} className="ext-link"
-      title={title}
-      target="_blank" rel="noopener noreferrer">
-    {text && `${text} `}
-    <span className="ext-arrow">↗</span>
-  </a>
-}
-
-// External link with plain text, no icon — for inline or table cell use
-export const TextLink = ({ url, title, text} : LinkProps) => {
-  if (!linkAllowed(url)) return <span className="text-link link-off" role="link" aria-disabled="true" title={offTitle(title)}>{text}</span>
-  return <a
-      href={url}
-      title={title}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-link"
-    >{text}
-  </a>
+/**
+ * The one link to another site (new tab). linksOff in config.json applies: a switched-off link shows muted, not clickable.
+ * - text: the text plus a ↗ arrow (class ext-link)
+ * - plain + text: the text only, for IDs in tables and inline (class text-link)
+ * - children: any content as given, e.g. a logo; class only if the caller sets one
+ */
+export const ExtLink = ({ url, title, text, plain, className, children }: {
+  url: string, title?: string, text?: string, plain?: boolean, className?: string, children?: React.ReactNode
+}) => {
+  const cls = className ?? (children ? undefined : plain ? 'text-link' : 'ext-link')
+  const content = children ?? (plain ? text : <>{text && `${text} `}<span className="ext-arrow">↗</span></>)
+  if (!linkAllowed(url)) return <span className={cls ? `${cls} link-off` : 'link-off'} role="link" aria-disabled="true"
+      title={offTitle(title)}>{content}</span>
+  return <a href={url} title={title} className={cls} target="_blank" rel="noopener noreferrer">{content}</a>
 }

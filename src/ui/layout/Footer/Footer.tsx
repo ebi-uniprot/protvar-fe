@@ -1,4 +1,5 @@
 import FooterStatus from './FooterStatus';
+import { ExtLink } from '../../components/common/Link';
 import React from 'react';
 import { CookieConsent } from "react-cookie-consent";
 import { GA_ID } from '../../../constants/const';
@@ -33,27 +34,27 @@ const Footer: React.FC = () => {
         <div className="partners-section">
           <p className="partners-heading">In collaboration with our partners</p>
           <div className="partner-logos">
-            <a href={UNIPROT_HOME_URL} target="_blank" rel="noreferrer" title="UniProt">
+            <ExtLink url={UNIPROT_HOME_URL} title="UniProt">
               <img src={uniprotLogo} loading="lazy" alt="UniProt" className="collaborator-img" />
-            </a>
-            <a href={OPEN_TARGETS_URL} target="_blank" rel="noreferrer" title="Open Targets">
+            </ExtLink>
+            <ExtLink url={OPEN_TARGETS_URL} title="Open Targets">
               <img src={openTargetsLogo} loading="lazy" alt="Open Targets" className="collaborator-img" />
-            </a>
-            <a href={UKFG_URL} target="_blank" rel="noreferrer" title="UK Human Functional Genomics Initiative">
+            </ExtLink>
+            <ExtLink url={UKFG_URL} title="UK Human Functional Genomics Initiative">
               <img src={ukfgLogo} loading="lazy" alt="UK Human Functional Genomics Initiative" className="collaborator-img" />
-            </a>
-            <a href={DECIPHER_URL} target="_blank" rel="noreferrer" title="DECIPHER">
+            </ExtLink>
+            <ExtLink url={DECIPHER_URL} title="DECIPHER">
               <img src={decipherLogo} loading="lazy" alt="DECIPHER" className="collaborator-img" />
-            </a>
-            <a href={ENSEMBL_HOME_URL} target="_blank" rel="noreferrer" title="Ensembl">
+            </ExtLink>
+            <ExtLink url={ENSEMBL_HOME_URL} title="Ensembl">
               <img src={ensemblLogo} loading="lazy" alt="Ensembl" className="collaborator-img" />
-            </a>
-            <a href={ENSEMBL_VEP_URL} target="_blank" rel="noreferrer" title="Ensembl VEP">
+            </ExtLink>
+            <ExtLink url={ENSEMBL_VEP_URL} title="Ensembl VEP">
               <img src={vepGif} loading="lazy" alt="Ensembl VEP" className="collaborator-img" />
-            </a>
-            <a href={PDBE_URL} target="_blank" rel="noreferrer" title="PDBe">
+            </ExtLink>
+            <ExtLink url={PDBE_URL} title="PDBe">
               <img src={pdbeLogo} loading="lazy" alt="PDBe" className="collaborator-img" />
-            </a>
+            </ExtLink>
           </div>
         </div>
       </div>

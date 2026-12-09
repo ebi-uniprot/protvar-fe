@@ -4,7 +4,7 @@ import { NoteCorner, NoteText } from "./RowNotes";
 import Tool from "../../elements/Tooltip";
 import { getIdUrl, getIdValue } from "./PrimaryRow";
 import { getEnsemblViewUrl } from "../../../constants/ExternalUrls";
-import { TextLink } from "../../components/common/Link";
+import { ExtLink } from "../../components/common/Link";
 
 interface MsgRowProps {
   message: Message;
@@ -29,14 +29,14 @@ const MsgRow = ({ message, input, genomicVariant, index, showId = true }: MsgRow
         {showId && <span>
           {idValue && (
             <Tool tip="Variant ID provided by the user">
-              <TextLink url={getIdUrl(idValue)} text={idValue} />
+              <ExtLink plain url={getIdUrl(idValue)} text={idValue} />
             </Tool>
           )}
         </span>}
         {/* genomic-pos */}
         <span>
           <Tool tip="Genomic coordinate — click to view the region in Ensembl" pos="up-left">
-            <TextLink url={getEnsemblViewUrl(genomicVariant.chromosome, genomicVariant.position)} text={genomicPos} />
+            <ExtLink plain url={getEnsemblViewUrl(genomicVariant.chromosome, genomicVariant.position)} text={genomicPos} />
           </Tool>
         </span>
         {/* message spanning the remaining columns */}

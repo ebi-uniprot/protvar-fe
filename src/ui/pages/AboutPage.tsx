@@ -98,12 +98,11 @@ const ACK_GROUPS: { title: string; tools: AckTool[] }[] = [
 
 const AckTile = ({ tool }: { tool: AckTool }) => (
   <div className="about-ack-item">
-    <a href={tool.url} target="_blank" rel="noreferrer" title={tool.name}
-       className="about-ack-logo">
+    <ExtLink url={tool.url} title={tool.name} className="about-ack-logo">
       {tool.logo
         ? <img src={tool.logo} loading="lazy" alt={tool.name} />
         : <span className="about-ack-name">{tool.name}</span>}
-    </a>
+    </ExtLink>
     {tool.logo && (tool.caption || tool.links) && (
       <div className="about-ack-caption">
         {/* prefix shared by the links, e.g. Alpha Missense · Genome · Fold */}
@@ -111,7 +110,7 @@ const AckTile = ({ tool }: { tool: AckTool }) => (
         {(tool.links ?? [{ label: tool.name, url: tool.url }]).map((l, i) => (
           <React.Fragment key={l.label}>
             {i > 0 && ' · '}
-            <a href={l.url} target="_blank" rel="noreferrer" title={(tool.prefix ?? '') + l.label}>{l.label}</a>
+            <ExtLink url={l.url} title={(tool.prefix ?? '') + l.label}>{l.label}</ExtLink>
           </React.Fragment>
         ))}
       </div>
@@ -197,15 +196,15 @@ function AboutPageContent() {
         <h6 className="about-section-title">Funding</h6>
         <p>ProtVar is funded by</p>
         <div className="about-funder-logos">
-          <a href={EMBL_DE_URL} target="_blank" rel="noreferrer" title="EMBL">
+          <ExtLink url={EMBL_DE_URL} title="EMBL">
             <img src={EMBLLogo} loading="lazy" alt="EMBL" className="about-funder-logo" />
-          </a>
-          <a href={OPEN_TARGETS_URL} target="_blank" rel="noreferrer" title="Open Targets">
+          </ExtLink>
+          <ExtLink url={OPEN_TARGETS_URL} title="Open Targets">
             <img src={OTLogo} loading="lazy" alt="Open Targets" className="about-funder-logo" />
-          </a>
-          <a href={UKFG_URL} target="_blank" rel="noreferrer" title="UK Human Functional Genomics Initiative">
+          </ExtLink>
+          <ExtLink url={UKFG_URL} title="UK Human Functional Genomics Initiative">
             <img src={UKFGLogo} loading="lazy" alt="UK Human Functional Genomics Initiative" className="about-funder-logo" />
-          </a>
+          </ExtLink>
         </div>
       </section>
 

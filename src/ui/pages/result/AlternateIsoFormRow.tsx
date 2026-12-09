@@ -1,6 +1,6 @@
 import React from 'react';
 import { UNIPROT_ACCESSION_URL } from "../../../constants/ExternalUrls";
-import { TextLink } from "../../components/common/Link";
+import { ExtLink } from "../../components/common/Link";
 import { CONSEQUENCES } from "../../../constants/SearchResultTable";
 import { fullAminoAcidName } from "../../../utills/Util";
 import Tool from "../../elements/Tooltip";
@@ -61,7 +61,7 @@ export function getAlternateIsoFormRow(isoformKey: string, index: number, isofor
     isoform: <span key="isoform" className="isoform-cell">
       <CanonicalIcon isCanonical={false} accession={isoform.accession} />
       <Tool tip="Click to see the UniProt page for this accession">
-        <TextLink url={UNIPROT_ACCESSION_URL + isoform.accession} text={isoform.accession} />
+        <ExtLink plain url={UNIPROT_ACCESSION_URL + isoform.accession} text={isoform.accession} />
       </Tool>
     </span>,
     protein: <span key="protein" className="card-sep cell-protein-name">{getProteinName(isoform.proteinName)}</span>,

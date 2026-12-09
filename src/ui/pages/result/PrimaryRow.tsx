@@ -14,7 +14,7 @@ import {
   UNIPROT_ACCESSION_URL
 } from "../../../constants/ExternalUrls";
 import Tool from "../../elements/Tooltip";
-import { TextLink } from "../../components/common/Link";
+import { ExtLink } from "../../components/common/Link";
 import { caddScoreAttr, formatCaddScore } from "../../components/function/prediction/CaddScorePred";
 import { aviScoreAttr, AVI_SCORE_ATTR, genomeWideRank } from "../../components/function/prediction/AviScorePred";
 import { pangolinAttr, pangolinDetail, PANGOLIN_SCORE_ATTR } from "../../components/function/prediction/PangolinPred";
@@ -142,7 +142,7 @@ export const getNewPrimaryRow = (
         id: <span key="id" className={isIdInput ? 'cell-id-input' : ''}>
           {idValue && (
             <Tool tip="Variant ID provided by the user">
-              <TextLink url={getIdUrl(idValue)} text={idValue} />
+              <ExtLink plain url={getIdUrl(idValue)} text={idValue} />
             </Tool>
           )}
         </span>,
@@ -153,7 +153,7 @@ export const getNewPrimaryRow = (
             <Tool el="span" tip={`Converted from GRCh37: you entered "${input.inputStr}"`} className="lift-badge">37&rarr;38</Tool>
           )}
           <Tool tip={`Genomic coordinate (chr-pos-ref-alt) for input "${input.inputStr}" — click to view the region in Ensembl`}>
-            <TextLink url={getEnsemblViewUrl(genomicVariant.chromosome, genomicVariant.position)} text={genomicPos} />
+            <ExtLink plain url={getEnsemblViewUrl(genomicVariant.chromosome, genomicVariant.position)} text={genomicPos} />
           </Tool>
         </span>,
 
@@ -161,7 +161,7 @@ export const getNewPrimaryRow = (
         gene: <span key="gene" className="card-sep cell-gene">
           {gene.geneName && (
             gene.ensg
-              ? <Tool tip="Gene — click to view in Ensembl"><TextLink url={getEnsemblIdUrl(gene.ensg)} text={gene.geneName} /></Tool>
+              ? <Tool tip="Gene — click to view in Ensembl"><ExtLink plain url={getEnsemblIdUrl(gene.ensg)} text={gene.geneName} /></Tool>
               : <span>{gene.geneName}</span>
           )}
         </span>,
@@ -224,7 +224,7 @@ export const getNewPrimaryRow = (
         isoform: <span key="isoform" className={`isoform-cell ${isProteinInput ? 'cell-protein-input' : ''}`}>
           <CanonicalIcon isCanonical={isoform.canonical} accession={isoform.accession} sameAs={isoform.sameAs} />
           <Tool tip="Click to see the UniProt page for this accession">
-            <TextLink url={UNIPROT_ACCESSION_URL + isoform.accession} text={isoform.accession} />
+            <ExtLink plain url={UNIPROT_ACCESSION_URL + isoform.accession} text={isoform.accession} />
           </Tool>
           {hasAltIsoForm && (
             <Tool
@@ -326,7 +326,7 @@ export const getNewPrimaryRow = (
             <span className="isoform-cell">
               <CanonicalIcon isCanonical={false} accession={altIso.accession} />
               <Tool tip="Click to see the UniProt page for this accession">
-                <TextLink url={UNIPROT_ACCESSION_URL + altIso.accession} text={altIso.accession} />
+                <ExtLink plain url={UNIPROT_ACCESSION_URL + altIso.accession} text={altIso.accession} />
               </Tool>
             </span>
             <span className="card-sep cell-protein-name">{getProteinName(altIso.proteinName)}</span>
