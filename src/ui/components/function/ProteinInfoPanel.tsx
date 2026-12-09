@@ -5,6 +5,7 @@ import {Comment, CommentType} from "../../../types/Comment";
 import {Evidence} from "../../../types/Common";
 import {ExpandableText} from "../common/ExpandableText";
 import React from "react";
+import { Badge } from "../../elements/Badge";
 
 interface ProteinInfoPanelProps {
   functionalData: FunctionalInfo;
@@ -25,7 +26,7 @@ function ProteinInfoPanel(props: ProteinInfoPanelProps) {
         <div className="section-title">
           <span>
             General Function
-            {functionComments.length > 0 && <span className="count-badge" style={{ marginLeft: 5 }}>{functionComments.length}</span>}
+            {functionComments.length > 0 && <Badge count style={{ marginLeft: 5 }}>{functionComments.length}</Badge>}
           </span>
         </div>
         {!hasFunction ? (

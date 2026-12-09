@@ -84,18 +84,6 @@
     line-height: var(--line-height-normal);
 }
 
-.pv-tile-new {
-    font-size: 9px;
-    font-weight: var(--font-weight-bold);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    background: #dcfce7;
-    color: #166534;
-    padding: 1px 5px;
-    border-radius: var(--radius-full);
-    flex-shrink: 0;
-}
-
 .pv-tile-pattern {
     display: block;
     font-family: var(--font-family-mono);
@@ -130,42 +118,7 @@
     .pv-links-grid {
         grid-template-columns: 1fr;
     }
-}
-
-/* ── Version badges ── */
-.release-badge {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: var(--radius-full);
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-bold);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    vertical-align: middle;
-    margin-right: 6px;
-}
-
-.release-badge-version {
-    background: var(--color-brand-solid);
-    color: white;
-}
-
-.release-badge-ui {
-    background: #dbeafe;
-    color: #1d4ed8;
-}
-
-.release-badge-api {
-    background: #dcfce7;
-    color: #166534;
-}
-
-.release-badge-data {
-    background: #ede9fe;
-    color: #6d28d9;
-}
-
-.release-categories {
+}.release-categories {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
@@ -439,3 +392,6 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* badge before a release-note title or item */
+.release-badge { margin-right: 6px; }

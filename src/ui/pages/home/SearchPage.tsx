@@ -17,6 +17,7 @@ import {buildFilterParams} from "../../components/search/filterUtils";
 import {parseIdParam, singleIdPath} from "../../../utills/InputTypeResolver";
 import {hasPrimaryFilter, PRIMARY_FILTER_PROMPT} from "../../../utills/PrimaryFilter";
 import {ANNOTATE_CARDS, BROWSE_CARDS, FORMAT_EXAMPLES, ID_EXAMPLES, PASTE_BOX, SEMANTIC_CARDS} from "../../../constants/Example";
+import { Badge } from "../../elements/Badge";
 
 type SearchMode = 'annotate' | 'browse' | 'semantic'; // annotate=variant annotation; browse=by identifier and/or filters; semantic=free-text search
 export type GenomeAssembly = 'auto' | 'grch38' | 'grch37';
@@ -556,10 +557,10 @@ const SearchPage: React.FC = () => {
         {activeMode === 'semantic' && (
           <>
             {formTitle(TextAlignStart, 'Search by description', 'Describe a disease, drug response or mechanism.',
-              <span className="form-tag" tabIndex={0}
+              <Badge tone="violet" className="form-tag" tabIndex={0}
                     title="Experimental AI search — results are ranked by meaning, not exact matches, and accuracy varies by query.">
                 <FlaskConical size={12} aria-hidden="true" /> Experimental
-              </span>)}
+              </Badge>)}
 
             <div className="composer">
               <textarea

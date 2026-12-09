@@ -15,6 +15,7 @@ import Spaces from '../../elements/Spaces'
 import {STORE_DOWNLOADS, STORE_HISTORY} from '../../../constants/storage'
 import { Icon } from '../../elements/Icon';
 import {appConfig} from '../../../config'
+import { Badge } from "../../elements/Badge";
 
 type Tab = 'history' | 'downloads'
 
@@ -71,9 +72,9 @@ function HistoryTab() {
               <tr key={record.id}>
                 <td>{getRelativeTime(parseDateString(lastActivity(record)))}</td>
                 <td className="col-center">
-                  <span className={`activity-type-badge activity-type-${record.type}`}>
+                  <Badge tone={record.type === 'submission' ? 'brand' : 'success'} square caps>
                     {record.type === 'submission' ? 'Submitted' : 'Browse'}
-                  </span>
+                  </Badge>
                 </td>
                 <td>
                   {editingId === record.id ? (
@@ -315,9 +316,9 @@ function GroupedView() {
         return (
           <div key={record.id} className="grouped-item">
             <div className="grouped-item-header">
-              <span className={`activity-type-badge activity-type-${record.type}`}>
+              <Badge tone={record.type === 'submission' ? 'brand' : 'success'} square caps>
                 {record.type === 'submission' ? 'Submitted' : 'Browse'}
-              </span>
+              </Badge>
               <span
                 className="activity-result-link grouped-item-title"
                 onClick={() => navigate(record.url)}

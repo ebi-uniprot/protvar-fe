@@ -4,6 +4,7 @@ import { HelpCommandBlock } from '../shared/HelpCommandBlock';
 import { HelpPromptCard } from '../shared/HelpPromptCard';
 import {MCP_SPEC_URL} from "../../../../constants/ExternalUrls";
 import { Icon } from '../../../elements/Icon';
+import { Badge } from "../../../elements/Badge";
 
 // The MCP endpoint mirrors the API base URL for whichever environment the
 // front-end is pointed at: .../ProtVar/api  ->  .../ProtVar/mcp
@@ -47,9 +48,9 @@ export const McpHelp: React.FC = () => {
     <div className="help-content">
       <h1 id="mcp">
         ProtVar MCP{' '}
-        <span className="experimental-text-badge">
+        <Badge tone="violet" className="pv-badge--super">
           <Icon name="flask" /> experimental
-        </span>
+        </Badge>
       </h1>
 
       <p>

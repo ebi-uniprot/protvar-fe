@@ -18,6 +18,7 @@ import { LegendCategories } from '../../common/LegendCategories';
 import { AFConfidenceLegend } from '../../structure/alphafoldConfidence';
 import {PUBMED_URL} from "../../../../constants/ExternalUrls";
 import { Icon } from '../../../elements/Icon';
+import { Badge } from "../../../elements/Badge";
 
 const PATHOGENIC_EXAMPLE = {
   conservScore:  { score: 0.93 },
@@ -106,9 +107,9 @@ export const PredictionsHelp: React.FC = () => {
 
       <h2 id="predictions:radar">
         ProtVar Score Radar{' '}
-        <span className="experimental-text-badge">
+        <Badge tone="violet" className="pv-badge--super">
           <Icon name="flask" /> experimental
-        </span>
+        </Badge>
       </h2>
       <p>
         A radar chart summarises all available prediction scores for a variant in a single view.

@@ -13,6 +13,7 @@ import {useStructureNavigation} from "../../../hooks/useStructureNavigation";
 import {NoAnnotationData} from "../common/NoAnnotationData";
 import {Comment} from "../../../types/Comment";
 import { Icon } from '../../elements/Icon';
+import { Badge } from "../../elements/Badge";
 
 export interface FunctionalDataProps {
   annotation: string
@@ -95,7 +96,7 @@ function FunctionalData(props: FunctionalDataProps) {
       <div className="annotation-intro">
         <span className="annotation-desc">Residue annotations and protein features</span>
         {dataRichness > 0.7 && (
-          <span className="data-richness-badge" title={`Data richness: ${(dataRichness * 100).toFixed(0)}%`}><Icon name="check-circle-fill" /> Rich data</span>
+          <Badge tone="brand" className="data-richness-badge" title={`Data richness: ${(dataRichness * 100).toFixed(0)}%`}><Icon name="check-circle-fill" /> Rich data</Badge>
         )}
       </div>
       <div className="annotation-content">

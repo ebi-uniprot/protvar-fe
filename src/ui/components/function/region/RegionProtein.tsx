@@ -3,6 +3,7 @@ import { EmptyElement } from '../../../../constants/ConstElement';
 import {Comment} from "../../../../types/Comment";
 import React from "react";
 import { Icon } from '../../../elements/Icon';
+import { Badge } from "../../../elements/Badge";
 
 function RegionProtein(props: RegionProteinProps & {
   title: string;
@@ -27,7 +28,7 @@ function RegionProtein(props: RegionProteinProps & {
       >
         <Icon name="chevron-right" className="chevron-icon" />
         <span className="protein-info-title">{title}</span>
-        <span className="count-badge">{components.length}</span>
+        <Badge count>{components.length}</Badge>
       </button>
 
       <div className={`collapsible-anim${isExpanded ? ' open' : ''}`}>

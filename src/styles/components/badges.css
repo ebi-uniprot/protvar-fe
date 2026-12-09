@@ -1,217 +1,52 @@
 /**
- * badges.css - Badge and label components
- * Tags, labels, badges, and status indicators
+ * badges.css - one badge style for every small label (Badge.tsx / badgeClass)
+ *
+ *   .pv-badge            soft pill, 11px semibold
+ *   --square             small corner radius: compact codes (MISS, can, iso)
+ *   --solid              filled with the tone colour, white text
+ *   --caps               uppercase, slightly tracked
+ *   --count              numeric counter: centred, min width
+ *   --<tone>             neutral (default) | brand | info | success | warning | danger | violet | teal
+ *
+ * A tone only sets --badge-bg / --badge-fg / --badge-solid, so one-off
+ * colours (e.g. the protein-type labels) are a modifier setting those three.
  */
 
-/* ============================================
-   BASE BADGE
-   ============================================ */
-
-.badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 6px;
-    background: var(--color-gray-200);
-    border-radius: var(--radius-sm);
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text-primary);
-}
-
-/* Compact numeric count indicator */
-.count-badge {
+.pv-badge {
+    --badge-bg: var(--color-bg-tertiary);
+    --badge-fg: var(--color-text-secondary);
+    --badge-solid: var(--color-gray-700);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 18px;
-    padding: 1px 5px;
-    background: var(--color-bg-secondary);
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-full);
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text-muted);
-    line-height: 1.4;
-}
-
-/* ============================================
-   DATA RICHNESS BADGE
-   ============================================ */
-
-.data-richness-badge {
-    display: inline-flex;
-    align-items: center;
     gap: var(--spacing-xs);
-    padding: 3px 8px;
-    background: rgba(74, 144, 226, 0.1);
-    border: 1px solid rgba(74, 144, 226, 0.2);
+    padding: 2px 7px;
     border-radius: var(--radius-full);
-    font-size: var(--font-size-xs);
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    font-size: var(--font-size-2xs);
     font-weight: var(--font-weight-semibold);
-    color: var(--color-primary);
-    margin-left: var(--spacing-sm);
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    vertical-align: middle;
+    flex-shrink: 0;
 }
 
-.data-richness-badge i {
-    font-size: var(--font-size-3xs);
-}
+.pv-badge--square { border-radius: var(--radius-xs); padding: 2px 5px; }
+.pv-badge--caps { text-transform: uppercase; letter-spacing: 0.04em; }
+.pv-badge--solid { background: var(--badge-solid); color: var(--color-text-on-solid); }
+.pv-badge--count { min-width: 20px; padding: 1px 6px; font-variant-numeric: tabular-nums; }
+.pv-badge i { font-size: var(--font-size-3xs); }
 
-/* ============================================
-   POCKET BADGE
-   ============================================ */
+/* Tones */
+.pv-badge--brand   { --badge-bg: var(--color-primary-lightest); --badge-fg: var(--color-primary); --badge-solid: var(--color-brand-solid); }
+.pv-badge--info    { --badge-bg: var(--color-info-bg);    --badge-fg: var(--color-info-fg);    --badge-solid: var(--color-info-accent); }
+.pv-badge--success { --badge-bg: var(--color-success-bg); --badge-fg: var(--color-success-fg); --badge-solid: var(--color-success-accent); }
+.pv-badge--warning { --badge-bg: var(--color-warning-bg); --badge-fg: var(--color-warning-fg); --badge-solid: var(--color-warning-accent); }
+.pv-badge--danger  { --badge-bg: var(--color-danger-bg);  --badge-fg: var(--color-danger-fg);  --badge-solid: var(--color-danger-accent); }
+.pv-badge--violet  { --badge-bg: var(--color-violet-bg);  --badge-fg: var(--color-violet-fg);  --badge-solid: var(--color-violet-fg); }
+.pv-badge--teal    { --badge-bg: var(--color-teal-bg);    --badge-fg: var(--color-teal-fg);    --badge-solid: var(--color-teal-fg); }
 
-.pocket-badge {
-    background: var(--color-primary-lightest);
-    color: var(--color-primary);
-    padding: 2px 6px;
-    border-radius: var(--radius-sm);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
-}
-
-/* ============================================
-   STRUCTURE BADGE (Resolution, Method)
-   ============================================ */
-
-.structure-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 6px;
-    background: var(--color-gray-100);
-    border-radius: var(--radius-sm);
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-primary);
-}
-
-
-/* ============================================
-   EXPERIMENTAL FEATURE BADGE
-   ============================================ */
-
-.experimental-text-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.2rem;
-    font-size: 0.6em;
-    font-weight: 600;
-    color: #9b59b6;
-    background: rgba(155, 89, 182, 0.1);
-    border-radius: var(--radius-xs);
-    padding: 2px 6px;
-    vertical-align: super;
-    margin-left: 0.4em;
-    letter-spacing: 0.02em;
-}
-
-/* ============================================
-   STATUS BADGES
-   ============================================ */
-
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 8px;
-    border-radius: var(--radius-full);
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-semibold);
-}
-
-.status-badge.status-success {
-    background: rgba(40, 167, 69, 0.1);
-    color: var(--color-success);
-}
-
-.status-badge.status-warning {
-    background: rgba(255, 193, 7, 0.1);
-    color: var(--color-warning);
-}
-
-.status-badge.status-danger {
-    background: rgba(220, 53, 69, 0.1);
-    color: var(--color-danger);
-}
-
-.status-badge.status-info {
-    background: rgba(23, 162, 184, 0.1);
-    color: var(--color-info);
-}
-
-/* ============================================
-   XREF SIGNIFICANCE BADGE
-   ============================================ */
-
-.xref-significance {
-    font-style: italic;
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-sm);
-}
-
-/* ============================================
-   RESPONSIVE DESIGN
-   ============================================ */
-
-@media (max-width: 768px) {
-    .badge,
-    .pocket-badge,
-    .structure-badge,
-    .conf-badge,
-    .status-badge {
-        font-size: var(--font-size-3xs);
-        padding: 2px 5px;
-    }
-
-    .data-richness-badge {
-        font-size: var(--font-size-3xs);
-        padding: 2px 6px;
-    }
-}
-
-/* ============================================
-   DARK MODE SUPPORT
-   ============================================ */
-
-:root[data-theme="dark"] .badge {
-        background: var(--color-bg-tertiary);
-        color: var(--color-text-primary);
-}
-
-:root[data-theme="dark"] .data-richness-badge {
-        background: rgba(110, 168, 254, 0.15);
-        border-color: rgba(110, 168, 254, 0.3);
-        color: var(--color-primary);
-}
-
-:root[data-theme="dark"] .pocket-badge {
-        background: rgba(110, 168, 254, 0.15);
-        color: var(--color-primary);
-}
-
-:root[data-theme="dark"] .structure-badge {
-        background: rgba(110, 168, 254, 0.15);
-        color: var(--color-primary);
-}
-
-:root[data-theme="dark"] .status-badge.status-success {
-        background: rgba(40, 167, 69, 0.2);
-        color: #4ade80;
-}
-
-:root[data-theme="dark"] .status-badge.status-warning {
-        background: rgba(255, 193, 7, 0.2);
-        color: #fbbf24;
-}
-
-:root[data-theme="dark"] .status-badge.status-danger {
-        background: rgba(220, 53, 69, 0.2);
-        color: #f87171;
-}
-
-:root[data-theme="dark"] .status-badge.status-info {
-        background: rgba(23, 162, 184, 0.2);
-        color: #38bdf8;
-}
-
-:root[data-theme="dark"] .xref-significance {
-        color: var(--color-text-tertiary);
-}
+/* "Experimental" marker next to a heading */
+.pv-badge--super { vertical-align: super; margin-left: 0.4em; }

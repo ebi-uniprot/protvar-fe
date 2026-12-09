@@ -4,6 +4,7 @@ import React from "react";
 import {Interaction} from "../../../../types/Prediction";
 import {PvStructureViewer} from "../viewer/PvStructureViewer";
 import {useStructureUrl} from "../useStructureUrl";
+import { Badge } from "../../../elements/Badge";
 
 
 interface InteractingStructureTableProps {
@@ -56,7 +57,7 @@ function InteractingStructures({
     <>
       <div className="structure-section-header">
         Predicted Interacting Structure
-        <span className="count-badge">{count}</span>
+        <Badge count>{count}</Badge>
       </div>
       <div className="structure-col-header interaction-col-header">
         <span>Chain A</span>

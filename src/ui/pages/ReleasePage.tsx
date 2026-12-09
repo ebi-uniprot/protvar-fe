@@ -1,7 +1,7 @@
 import DefaultPageLayout from "../layout/DefaultPageLayout";
 import React, {useEffect} from "react";
 import {useSearchParams} from "react-router";
-import ReleaseNotes, {ReleaseBadge, ReleaseNote} from "./release/ReleaseNote";
+import ReleaseNotes, {ReleaseBadge, ReleaseNote, ReleaseVersion} from "./release/ReleaseNote";
 import Statistics from "./release/Statistics";
 import { Icon } from '../elements/Icon';
 import {appConfig} from '../../config'
@@ -52,7 +52,7 @@ function ReleasePageContent() {
 
       {activeTab === 'notes' && <div className="release-notes">
       {/* ── v3.0 ── */}
-      <ReleaseNote isDefaultOpen title={<><span className="release-badge release-badge-version">v3.0</span> UniProt 2026_02 data, AlphaGenome Variant Impact &amp; Pangolin <small>2026</small></>}>
+      <ReleaseNote isDefaultOpen title={<><ReleaseVersion>v3.0</ReleaseVersion> UniProt 2026_02 data, AlphaGenome Variant Impact &amp; Pangolin <small>2026</small></>}>
         <div className="release-categories">
           <div className="release-category">
             <ReleaseBadge type="ui" />
@@ -122,7 +122,7 @@ function ReleasePageContent() {
       </ReleaseNote>
 
       {/* ── v2.0 ── */}
-      <ReleaseNote isDefaultOpen title={<><span className="release-badge release-badge-version">v2.0</span> ProtVar 2.0 <small>2026</small></>}>
+      <ReleaseNote isDefaultOpen title={<><ReleaseVersion>v2.0</ReleaseVersion> ProtVar 2.0 <small>2026</small></>}>
         <div className="release-categories">
           <div className="release-category">
             <ReleaseBadge type="ui" />
@@ -176,7 +176,7 @@ function ReleasePageContent() {
       </ReleaseNote>
 
       {/* ── v1.4 ── */}
-      <ReleaseNote isDefaultOpen title={<><span className="release-badge release-badge-version">v1.4</span> Remapping &amp; data update <small>2025</small></>}>
+      <ReleaseNote isDefaultOpen title={<><ReleaseVersion>v1.4</ReleaseVersion> Remapping &amp; data update <small>2025</small></>}>
         <div className="release-category">
           <ReleaseBadge type="data" />
           <ul>

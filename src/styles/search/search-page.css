@@ -145,18 +145,7 @@
     color: var(--color-text-secondary);
 }
 
-.form-tag {
-    cursor: help;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 2px 8px;
-    border-radius: var(--radius-full);
-    background: var(--color-warning-bg);
-    color: var(--color-warning-fg);
-    font-size: var(--font-size-2xs);
-    font-weight: var(--font-weight-medium);
-}
+.form-tag { cursor: help; }
 
 /* The composer: one rounded box holding the input and its toolbar */
 .composer {
@@ -651,9 +640,6 @@
     font-size: var(--font-size-sm);
 }
 
-:root[data-theme="dark"] .form-tag {
-    background: rgba(255, 153, 1, 0.15);
-}
 
 /* ============================================
    ERROR MESSAGE

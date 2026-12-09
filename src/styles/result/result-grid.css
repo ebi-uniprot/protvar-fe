@@ -492,34 +492,10 @@
     align-items: center;
 }
 
-.protein-type-icon {
-    font-size: 0.65rem;
-    font-weight: var(--font-weight-bold);
-    /* line-height 1 + equal vertical padding: the text sits centred (the inherited row line-height left it
-       high in a taller box) */
-    display: inline-flex;
-    align-items: center;
-    line-height: 1;
-    padding: 2px 4px;
-    border-radius: var(--radius-xs);
-    flex-shrink: 0;
-}
-
-.protein-type-icon--canonical {
-    background: var(--color-primary-light);
-    color: white;
-}
-
-.protein-type-icon--isoform {
-    background: #9ab0d8;
-    color: white;
-}
-
-/* unreviewed entry: the quietest of the three — light grey, same shape */
-.protein-type-icon--unreviewed {
-    background: #b3b3b3;   /* between --color-gray-600 and -500: light, white text still legible */
-    color: white;
-}
+/* Protein type label (can / iso / unr): a solid square badge in the entry's colour */
+.protein-type--canonical  { --badge-solid: var(--color-primary-light); }
+.protein-type--isoform    { --badge-solid: #9ab0d8; }
+.protein-type--unreviewed { --badge-solid: #b3b3b3; }   /* light grey, white text still legible */
 
 .button--toggle-isoforms {
     background: none;
@@ -785,19 +761,6 @@
    CONSEQUENCE BADGES
    ============================================ */
 
-.consequence-badge {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-variant: small-caps;
-    font-weight: var(--font-weight-bold);
-    padding: 1px 5px;
-    border-radius: var(--radius-xs);
-    letter-spacing: 0.04em;
-}
-
-.conseq-miss  { background: #fff3cd; color: #856404; }
-.conseq-syn   { background: #d1e7dd; color: #0f5132; }
-.conseq-stop  { background: #f8d7da; color: #842029; }
 
 /* ============================================
    MISC

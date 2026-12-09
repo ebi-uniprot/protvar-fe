@@ -10,6 +10,7 @@ import {
   getFeatureLabel,
   getFeaturePriority,
 } from '../utils/featureRanking';
+import { Badge } from "../../../elements/Badge";
 
 interface FeatureListProps {
   features: Feature[];
@@ -56,7 +57,7 @@ function FeatureGroup({ type, features, expandedSections, onToggle, keyPrefix }:
       <div className="feature-group-header">
         <span className="feature-type-label">{label}</span>
         {features.length > 1 && (
-          <span className="count-badge">{features.length}</span>
+          <Badge count>{features.length}</Badge>
         )}
       </div>
       <div className="feature-group-items">

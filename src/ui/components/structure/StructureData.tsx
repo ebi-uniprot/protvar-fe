@@ -23,6 +23,7 @@ import {
 } from "./viewer/viewerColors";
 import {ALPHAFILL_URL} from "../../../constants/ExternalUrls";
 import { Icon } from '../../elements/Icon';
+import { Badge } from "../../elements/Badge";
 
 
 
@@ -474,7 +475,7 @@ function StructureData(props: StructureDataProps) {
           <div className="annotation-intro">
             <span className="annotation-desc">Experimental and predicted structures</span>
             {dataRichness > 0.7 && (
-              <span className="data-richness-badge" title={`Data richness: ${(dataRichness * 100).toFixed(0)}%`}><Icon name="check-circle-fill" /> Rich data</span>
+              <Badge tone="brand" className="data-richness-badge" title={`Data richness: ${(dataRichness * 100).toFixed(0)}%`}><Icon name="check-circle-fill" /> Rich data</Badge>
             )}
           </div>
           {urlStructureWarning && (

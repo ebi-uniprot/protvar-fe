@@ -4,6 +4,7 @@ import {DbReferenceObject} from "../../../../types/Common";
 import {ExtLink, PVLink} from "../../common/Link";
 import {ExpandableList} from "../../common/ExpandableList";
 import { getSourceRank } from "../../common/sourceRanking";
+import { Badge } from "../../../elements/Badge";
 
 const XREF_SHOW_LIMIT = 5;
 const PV_SEARCH = '/search?q=';   // app route (the router adds /ProtVar); the current pattern, not /query?search=
@@ -88,7 +89,7 @@ function XRefList({xrefs, populationFrequencies, clinicalSignificances, protVarL
               <div className="xref-source-meta">
                 <span className="xref-source-name">{source}</span>
                 {sourceXrefs.length > 1 && (
-                  <span className="count-badge">{sourceXrefs.length}</span>
+                  <Badge count>{sourceXrefs.length}</Badge>
                 )}
                 {significance && (
                   <span className="xref-significance">{significance.type.toLowerCase()}</span>

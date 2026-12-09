@@ -10,6 +10,7 @@ import AssociatedDiseases from "./common/AssociatedDiseases";
 import XRefList, { isSingleBaseChange } from "./common/XRefList";
 import PopulationFrequencyDetails from "./common/PopulationFrequencyDetails";
 import { Icon } from '../../elements/Icon';
+import { Badge } from "../../elements/Badge";
 
 interface PopulationDataProps {
   annotation: string
@@ -90,7 +91,7 @@ function PopulationData(props: PopulationDataProps) {
       <div className="annotation-intro">
         <span className="annotation-desc">Co-located variants and disease associations</span>
         {dataRichness > 0.7 && (
-          <span className="data-richness-badge" title={`Data richness: ${(dataRichness * 100).toFixed(0)}%`}><Icon name="check-circle-fill" /> Rich data</span>
+          <Badge tone="brand" className="data-richness-badge" title={`Data richness: ${(dataRichness * 100).toFixed(0)}%`}><Icon name="check-circle-fill" /> Rich data</Badge>
         )}
       </div>
 

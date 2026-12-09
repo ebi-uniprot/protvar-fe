@@ -36,28 +36,6 @@
 }
 
 /* ============================================
-   DATA RICHNESS INDICATOR (Optional badge)
-   ============================================ */
-
-.data-richness-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3px 8px;
-    background: rgba(74, 144, 226, 0.1);
-    border: 1px solid rgba(74, 144, 226, 0.2);
-    border-radius: var(--radius-xl);
-    font-size: var(--font-size-2xs);
-    font-weight: 600;
-    color: var(--color-primary);
-    margin-left: 8px;
-}
-
-.data-richness-badge i {
-    font-size: var(--font-size-3xs);
-}
-
-/* ============================================
    DARK MODE
    ============================================ */
 
@@ -73,8 +51,4 @@
         color: var(--color-primary);
 }
 
-:root[data-theme="dark"] .data-richness-badge {
-        background: rgba(110, 168, 254, 0.15);
-        border-color: rgba(110, 168, 254, 0.3);
-        color: var(--color-primary);
-}
+.data-richness-badge { margin-left: var(--spacing-sm); }

@@ -8,14 +8,15 @@ import { EmptyElement } from "../../../constants/ConstElement";
 import { Isoform } from "../../../types/MappingResponse";
 import { aaChangeStr } from "./PrimaryRow";
 import { ColumnId, inGroup, ResultColumn, visibleColumns } from "../../../constants/resultColumns";
+import { Badge, badgeClass } from "../../elements/Badge";
 
 export function ConsequenceBadge({ consequence }: { consequence?: string }) {
   if (!consequence) return null;
   const lower = consequence.toLowerCase();
-  if (lower.includes('missense'))   return <span className="consequence-badge conseq-miss">miss</span>;
-  if (lower.includes('synonymous')) return <span className="consequence-badge conseq-syn">syn</span>;
-  if (lower.includes('stop'))       return <span className="consequence-badge conseq-stop">stop</span>;
-  return <span className="consequence-badge">{consequence}</span>;
+  if (lower.includes('missense'))   return <Badge tone="warning" square caps>miss</Badge>;
+  if (lower.includes('synonymous')) return <Badge tone="success" square caps>syn</Badge>;
+  if (lower.includes('stop'))       return <Badge tone="danger" square caps>stop</Badge>;
+  return <Badge square>{consequence}</Badge>;
 }
 
 export function aaChangeTip(change: string | undefined) {
@@ -38,13 +39,13 @@ export function CanonicalIcon(props: { isCanonical: boolean | undefined, accessi
   if (props.isCanonical === undefined)
     return EmptyElement;
   else if (props.isCanonical)
-    return <Tool el="span" className="protein-type-icon protein-type-icon--canonical"
+    return <Tool el="span" className={badgeClass({ solid: true, square: true }, 'protein-type--canonical')}
                  tip={`Canonical isoform${props.sameAs?.length ? `, also listed in UniProt as ${props.sameAs.join(', ')}` : ''}`}>can</Tool>;
   else if (!props.accession || REVIEWED_ISOFORM.test(props.accession))
-    return <Tool el="span" tip="Isoform of a reviewed entry" className="protein-type-icon protein-type-icon--isoform">iso</Tool>;
+    return <Tool el="span" tip="Isoform of a reviewed entry" className={badgeClass({ solid: true, square: true }, 'protein-type--isoform')}>iso</Tool>;
   else
     return <Tool el="span" tip="Unreviewed entry (TrEMBL), not an isoform of a reviewed protein"
-                 className="protein-type-icon protein-type-icon--unreviewed">unr</Tool>;
+                 className={badgeClass({ solid: true, square: true }, 'protein-type--unreviewed')}>unr</Tool>;
 }
 
 export function getProteinName(proteinName?: string) {

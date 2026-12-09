@@ -11,6 +11,7 @@ import {EmptyState} from "./common/EmptyState";
 import {FeatureList} from "./features/FeatureList";
 import AminoAcidModel from "./AminoAcidModel";
 import {Prediction} from "./prediction/Prediction";
+import { Badge } from "../../elements/Badge";
 
 
 interface ResidueColumnProps {
@@ -37,7 +38,7 @@ export function ResidueColumn(props: ResidueColumnProps) {
         <span>
           UniProt Annotations
           {props.residues.length > 0 && (
-            <span className="count-badge" style={{ marginLeft: 6 }}>{props.residues.length}</span>
+            <Badge count style={{ marginLeft: 6 }}>{props.residues.length}</Badge>
           )}
         </span>
       </div>

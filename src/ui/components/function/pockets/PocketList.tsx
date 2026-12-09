@@ -10,6 +10,7 @@ import { EmptyState } from '../common/EmptyState';
 import { ExpandableList } from '../../common/ExpandableList';
 import { Box } from 'lucide-react';
 import { Icon } from '../../../elements/Icon';
+import { Badge } from "../../../elements/Badge";
 
 interface PocketListProps {
   pockets: Pocket[];
@@ -38,7 +39,7 @@ export function PocketList({ pockets, expandedSections, onToggle, onViewInStruct
         aria-expanded={isExpanded}
       >
         <Icon name="chevron-right" className="chevron-icon" />
-        <span>Pockets containing variant <span className="count-badge">{pockets.length}</span></span>
+        <span>Pockets containing variant <Badge count>{pockets.length}</Badge></span>
       </button>
 
       <div className={`collapsible-anim${isExpanded ? ' open' : ''}`}>

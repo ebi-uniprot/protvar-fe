@@ -223,29 +223,6 @@
 }
 
 /* ============================================
-   SOURCE TYPE BADGES
-   ============================================ */
-
-.annotation-badge {
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-medium);
-    padding: 2px 7px;
-    border-radius: var(--radius-full);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.annotation-badge--function   { background: #e8f0fb; color: #1a4f9c; }
-.annotation-badge--disease    { background: #fdecea; color: #a02020; }
-.annotation-badge--pathway    { background: #e6f4ea; color: #1e6b35; }
-.annotation-badge--tissue     { background: #e0f5f5; color: #0d6060; }
-.annotation-badge--dev        { background: #fff3e0; color: #8a4e00; }
-.annotation-badge--name       { background: #f0ebff; color: #5b2d9e; }
-.annotation-badge--other      { background: var(--color-bg-secondary); color: var(--color-text-secondary); }
-
-/* ============================================
    MATCHING ANNOTATIONS
    ============================================ */
 

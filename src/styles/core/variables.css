@@ -83,6 +83,12 @@
     --color-success-fg: #166534;
     --color-success-accent: #1a7a45;
 
+    /* Extra category tones (badges that need more hues than the four statuses) */
+    --color-violet-bg: #f0ebff;
+    --color-violet-fg: #5b2d9e;
+    --color-teal-bg: #e0f5f5;
+    --color-teal-fg: #0d6060;
+
     /* Selected row / item tint */
     --color-selected-bg: #dbe5f6;
 
@@ -299,6 +305,10 @@
         --color-success-accent: #4ccc74;
 
         --color-selected-bg: rgba(110, 168, 254, 0.18);
+        --color-violet-bg: #2e2448;
+        --color-violet-fg: #cbb6f5;
+        --color-teal-bg: #163d3f;
+        --color-teal-fg: #9adbd6;
 
         /* Text Colors - Dark Mode (cool off-white) */
         --color-text-primary: #e6eef5;

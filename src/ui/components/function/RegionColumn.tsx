@@ -10,6 +10,7 @@ import {EmptyState} from "./common/EmptyState";
 import {FeatureList} from "./features/FeatureList";
 import {PocketList} from "./pockets/PocketList";
 import {InteractionList} from "./interactions/InteractionList";
+import { Badge } from "../../elements/Badge";
 
 
 interface RegionColumnProps {
@@ -32,7 +33,7 @@ export function RegionColumn(props: RegionColumnProps) {
         <span>
           UniProt Annotations
           {props.regions.length > 0 && (
-            <span className="count-badge" style={{ marginLeft: 6 }}>{props.regions.length}</span>
+            <Badge count style={{ marginLeft: 6 }}>{props.regions.length}</Badge>
           )}
         </span>
       </div>

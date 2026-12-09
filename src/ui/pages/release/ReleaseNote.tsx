@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import { Icon } from '../../elements/Icon';
+import { Badge } from "../../elements/Badge";
 
 type ReleaseNoteProps = {
   title: React.ReactNode;
@@ -26,15 +27,22 @@ export interface ReleaseBadgeProps {
   label?: string;
 }
 
+const RELEASE_TONE = { ui: 'info', api: 'success', data: 'violet' } as const;
+
 export const ReleaseBadge: React.FC<ReleaseBadgeProps> = ({ type, label }) => (
-  <span className={`release-badge release-badge-${type}`}>{label ?? type.toUpperCase()}</span>
+  <Badge tone={RELEASE_TONE[type]} caps className="release-badge">{label ?? type}</Badge>
+);
+
+/** Version label in a release-note title (v3.0). */
+export const ReleaseVersion: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <Badge tone="brand" solid caps className="release-badge">{children}</Badge>
 );
 
 const ReleaseNotes: React.FC = () => {
   return (
       <ReleaseNote
         isDefaultOpen
-        title={<><span className="release-badge release-badge-version">v1.0</span> Launch &amp; updates <small>2023–2024</small></>}
+        title={<><ReleaseVersion>v1.0</ReleaseVersion> Launch &amp; updates <small>2023–2024</small></>}
       >
         <ul>
           <li><strong>June–October 2024</strong>

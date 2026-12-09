@@ -3,6 +3,7 @@ import Evidences from "../../common/Evidences";
 import {VariantAssociation} from "../../../../types/PopulationObservation";
 import {ExpandableList} from "../../common/ExpandableList";
 import {ExpandableText} from "../../common/ExpandableText";
+import { Badge } from "../../../elements/Badge";
 
 
 interface AssociatedDiseasesProps {
@@ -15,7 +16,7 @@ function AssociatedDiseases({ associations }: AssociatedDiseasesProps) {
   return (
     <div className="association-section">
       <div className="section-title">
-        <span>Associated Diseases <span className="count-badge">{associations.length}</span></span>
+        <span>Associated Diseases <Badge count>{associations.length}</Badge></span>
       </div>
       <ExpandableList
         items={associations}

@@ -140,27 +140,6 @@
     max-width: 220px;
 }
 
-.activity-type-badge {
-    display: inline-block;
-    font-size: var(--font-size-3xs);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    padding: 2px 6px;
-    border-radius: var(--radius-sm);
-    white-space: nowrap;
-}
-
-.activity-type-submission {
-    background: var(--color-brand-lightest);
-    color: var(--color-brand-dark);
-}
-
-.activity-type-browse {
-    background: #e8f4e8;
-    color: #2d6a2d;
-}
-
 .activity-result-link {
     color: var(--color-brand);
     cursor: pointer;

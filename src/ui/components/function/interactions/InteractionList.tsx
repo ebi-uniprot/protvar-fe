@@ -9,6 +9,7 @@ import { EmptyState } from '../common/EmptyState';
 import { ExpandableList } from '../../common/ExpandableList';
 import { Box } from 'lucide-react';
 import { Icon } from '../../../elements/Icon';
+import { Badge } from "../../../elements/Badge";
 
 interface InteractionListProps {
   interactions: Interaction[];
@@ -36,7 +37,7 @@ export function InteractionList({ interactions, accession, expandedSections, onT
         aria-expanded={isExpanded}
       >
         <Icon name="chevron-right" className="chevron-icon" />
-        <span>Protein-protein interfaces containing variant <span className="count-badge">{interactions.length}</span></span>
+        <span>Protein-protein interfaces containing variant <Badge count>{interactions.length}</Badge></span>
       </button>
 
       <div className={`collapsible-anim${isExpanded ? ' open' : ''}`}>

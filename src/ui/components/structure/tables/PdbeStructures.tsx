@@ -5,6 +5,7 @@ import React from "react";
 import {PvStructureViewer} from "../viewer/PvStructureViewer";
 import {useStructureUrl} from "../useStructureUrl";
 import {ExtLink} from "../../common/Link";
+import { Badge } from "../../../elements/Badge";
 
 interface PdbeStructureTableProps {
   isoFormAccession: string;
@@ -64,7 +65,7 @@ function PdbeStructures({ isoFormAccession, pdbeData, selectedPdbId, setSelected
     <>
       <div className="structure-section-header">
         PDBe Experimental Structure <ExtLink url={PDB_URL_INTERFACE_BY_PROTEIN + isoFormAccession} title="View in PDBe" />
-        <span className="count-badge">{count}</span>
+        <Badge count>{count}</Badge>
       </div>
       <div className="structure-col-header pdb-col-header">
         <span>ID</span>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { Icon } from '../../elements/Icon';
+import { Badge } from "../../elements/Badge";
 
 interface Tile {
   icon: string;
@@ -71,7 +72,7 @@ export const ProtVarLinksCard: React.FC = () => (
           <div className="pv-tile-body">
             <div className="pv-tile-title">
               {tile.title}
-              {tile.isNew && <span className="pv-tile-new">new</span>}
+              {tile.isNew && <Badge tone="success" caps>new</Badge>}
             </div>
             <code className="pv-tile-pattern">{tile.pattern}</code>
             <div className="pv-tile-example">{tile.example}</div>

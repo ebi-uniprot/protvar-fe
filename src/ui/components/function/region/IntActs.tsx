@@ -4,6 +4,7 @@ import { INTACT_URL } from "../../../../constants/ExternalUrls";
 import {IntAct, IntActComment} from "../../../../types/Comment";
 import {ExtLink} from "../../common/Link";
 import { Icon } from '../../../elements/Icon';
+import { Badge } from "../../../elements/Badge";
 
 interface IntActsProps extends RegionProteinProps {
   accession: string
@@ -43,7 +44,7 @@ function IntActs(props: IntActsProps) {
           >
             <Icon name="chevron-right" className="chevron-icon" />
             <span className="protein-info-title">Interactions</span>
-            <span className="count-badge">{intActComments[0].interactions.length}</span>
+            <Badge count>{intActComments[0].interactions.length}</Badge>
           </button>
 
           <div className={`collapsible-anim${isExpanded ? ' open' : ''}`}>

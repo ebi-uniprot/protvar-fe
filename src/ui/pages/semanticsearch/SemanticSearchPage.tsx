@@ -10,23 +10,24 @@ import { modelRank } from '../../../constants/semanticSearch';
 import PageHelp from '../../components/help/PageHelp';
 import { Icon } from '../../elements/Icon';
 import {appConfig} from '../../../config'
+import { Badge, BadgeTone } from "../../elements/Badge";
 
 const PAGE_SIZE = 10;
 const DEFAULT_MODEL = 'qwen3';
 
-const SOURCE_TYPE_LABELS: Record<string, { label: string; cls: string }> = {
-  protein_name:                  { label: 'Name',        cls: 'annotation-badge--name' },
-  comment_FUNCTION:              { label: 'Function',    cls: 'annotation-badge--function' },
-  comment_PATHWAY:               { label: 'Pathway',     cls: 'annotation-badge--pathway' },
-  comment_DISEASE:               { label: 'Disease',     cls: 'annotation-badge--disease' },
-  comment_TISSUE_SPECIFICITY:    { label: 'Tissue',      cls: 'annotation-badge--tissue' },
-  comment_DEVELOPMENTAL_STAGE:   { label: 'Development', cls: 'annotation-badge--dev' },
-  comment_SIMILARITY:            { label: 'Similarity',  cls: 'annotation-badge--other' },
-  feature_CHAIN:                 { label: 'Chain',       cls: 'annotation-badge--other' },
+const SOURCE_TYPE_LABELS: Record<string, { label: string; tone: BadgeTone }> = {
+  protein_name:                  { label: 'Name',        tone: 'violet' },
+  comment_FUNCTION:              { label: 'Function',    tone: 'info' },
+  comment_PATHWAY:               { label: 'Pathway',     tone: 'success' },
+  comment_DISEASE:               { label: 'Disease',     tone: 'danger' },
+  comment_TISSUE_SPECIFICITY:    { label: 'Tissue',      tone: 'teal' },
+  comment_DEVELOPMENTAL_STAGE:   { label: 'Development', tone: 'warning' },
+  comment_SIMILARITY:            { label: 'Similarity',  tone: 'neutral' },
+  feature_CHAIN:                 { label: 'Chain',       tone: 'neutral' },
 };
 
 function sourceTypeInfo(type: string) {
-  return SOURCE_TYPE_LABELS[type] ?? { label: type.replace(/^(comment_|feature_)/, ''), cls: 'annotation-badge--other' };
+  return SOURCE_TYPE_LABELS[type] ?? { label: type.replace(/^(comment_|feature_)/, ''), tone: 'neutral' as const };
 }
 
 const score1dp = (distance: number) => Math.round((1 - distance) * 1000) / 10;
@@ -103,7 +104,7 @@ function ResultCard({ result, onView }: { result: GroupedResult; onView: (acc: s
       </div>
       <div className="annotation-matches">
         {rankedMatches.map(m => {
-          const { label, cls } = sourceTypeInfo(m.sourceType);
+          const { label, tone } = sourceTypeInfo(m.sourceType);
           const posLabel = m.beginPos !== null && m.endPos !== null
             ? m.beginPos === m.endPos
               ? `position ${m.beginPos}`
@@ -111,7 +112,7 @@ function ResultCard({ result, onView }: { result: GroupedResult; onView: (acc: s
             : null;
           return (
             <div key={m.sourceType} className="annotation-match">
-              <span className={`annotation-badge ${cls}`}>{label}</span>
+              <Badge tone={tone} caps>{label}</Badge>
               <p className="match-text">"{m.sourceText}"</p>
               {posLabel && (
                 <span className="match-position">
@@ -145,7 +146,7 @@ function PopulationResultCard({ result }: { result: GroupedPopulationResult }) {
       <div className="annotation-matches">
         {result.matches.map((m, i) => (
           <div key={i} className="annotation-match">
-            <span className="annotation-badge annotation-badge--disease">Variant</span>
+            <Badge tone="danger" caps>Variant</Badge>
             <p className="match-text">"{m.sourceText}"</p>
             {m.position != null && (
               <span className="match-position">
