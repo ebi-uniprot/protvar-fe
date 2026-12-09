@@ -51,7 +51,7 @@ function EsmPredIcon(props: {esm?: EsmScore, stdColor: boolean }) {
   return <></>
 }
 
-function esmScoreAttr(score: number) {
+export function esmScoreAttr(score: number) {
   if (score >= -5 && score < 0) {
     return ESM_SCORE_ATTR[0]
   } else if (score >= -10 && score < -5) {

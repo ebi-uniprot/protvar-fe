@@ -947,3 +947,191 @@
 }
 
 .prediction-view-switch { margin-bottom: 0.5rem; }
+
+/* ============================================
+   PREDICTION STRIPS (PredictionStrips.tsx): one track per score; predictor cut-offs aligned at 40% / 60%
+   ============================================ */
+
+.prediction-strips {
+    container-type: inline-size;
+    --strips-cut-1: 40%;
+    --strips-cut-2: 60%;
+    padding: 0.5rem 0 0.75rem;
+    border-bottom: 1px solid var(--color-border-light);
+    margin-bottom: 0.5rem;
+    font-size: var(--font-size-sm);
+}
+
+.strips-summary {
+    margin: 0 0 var(--spacing-sm);
+    color: var(--color-text-primary);
+}
+
+.strips-summary span {
+    color: var(--color-text-secondary);
+}
+
+.strips-grid {
+    display: grid;
+    grid-template-columns: max-content minmax(6rem, 3fr) max-content minmax(8rem, 2fr);
+    column-gap: var(--spacing-md);
+    row-gap: 6px;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+.strips-row {
+    display: contents;
+}
+
+.strips-head > :first-child {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-secondary);
+}
+
+.strips-head > :first-child small {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: var(--font-weight-normal);
+}
+
+.strips-head--wide > :first-child {
+    grid-column: 1 / -1;
+}
+
+.strips-head--wide ~ .strips-head--wide > :first-child {
+    margin-top: var(--spacing-sm);
+}
+
+.strips-zone-labels {
+    margin-bottom: -2px;
+}
+
+/* narrow panel: the category goes under its track */
+@container (max-width: 34rem) {
+    .strips-grid {
+        grid-template-columns: max-content minmax(5rem, 1fr) max-content;
+        row-gap: 2px;
+    }
+    .strips-head > :nth-child(4) {
+        display: none;
+    }
+    .strips-text {
+        grid-column: 2 / -1;
+        margin-bottom: 6px;
+        font-size: var(--font-size-xs);
+    }
+    .strips-row--na .strips-text {
+        display: none;
+    }
+}
+
+.strips-zone-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--font-size-2xs);
+    color: var(--color-text-secondary);
+}
+
+.strips-name {
+    color: var(--color-text-primary);
+}
+
+.strips-track {
+    position: relative;
+    height: 10px;
+    border-radius: var(--radius-full);
+    background: var(--color-bg-tertiary);
+}
+
+/* benign | uncertain | pathogenic tints; the two cut-off lines line up across predictors */
+.strips-track--zoned {
+    background:
+        linear-gradient(to right,
+            var(--color-info-bg) 0 var(--strips-cut-1),
+            var(--color-bg-tertiary) var(--strips-cut-1) var(--strips-cut-2),
+            var(--color-danger-bg) var(--strips-cut-2) 100%);
+    box-shadow: inset 0 0 0 1px var(--color-border-light);
+}
+
+.strips-track--zoned::before,
+.strips-track--zoned::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 1px;
+    background: var(--color-border-medium);
+}
+
+.strips-track--zoned::before { left: var(--strips-cut-1); }
+.strips-track--zoned::after  { left: var(--strips-cut-2); }
+
+.strips-track--none {
+    background: none;
+    box-shadow: none;
+}
+
+.strips-track--none::before,
+.strips-track--none::after {
+    display: none;
+}
+
+.strips-tick {
+    position: absolute;
+    top: 1px;
+    bottom: 1px;
+    width: 1px;
+    background: var(--color-border-medium);
+}
+
+.strips-dot {
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--score-bg);
+    box-shadow: 0 0 0 2px var(--color-bg-elevated), 0 0 0 3px var(--color-text-muted);
+    transform: translate(-50%, -50%);
+}
+
+.strips-dot--inline {
+    left: 6px;
+}
+
+.strips-na {
+    font-size: var(--font-size-xs);
+    font-style: italic;
+    color: var(--color-text-muted);
+    line-height: 10px;
+}
+
+.strips-value {
+    text-align: right;
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-primary);
+}
+
+.strips-text {
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-tight, 1.25);
+}
+
+.strips-row--na .strips-name {
+    color: var(--color-text-muted);
+}
+
+.strips-note {
+    margin: 0;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.strips-row--na .strips-track {
+    margin-bottom: 6px;
+}

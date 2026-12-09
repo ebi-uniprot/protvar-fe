@@ -17,6 +17,7 @@ import {Missense3dPred} from "./Missense3dPred";
 import {usePredictionHighlight} from "../../../../hooks/usePredictionHighlight";
 import {PredictionWrapper} from "./PredictionWrapper";
 import {PredictionRadar} from "./PredictionRadar";
+import {PredictionStrips} from "./PredictionStrips";
 import { Icon } from '../../../elements/Icon';
 
 export type PredictionCategory = {
@@ -43,7 +44,7 @@ export interface PredictionProps {
 export const Prediction = (props: PredictionProps) => {
   const state = useContext(AppContext);
   const { highlightedPrediction } = usePredictionHighlight();
-  const [view, setView] = useState<'chart' | 'table'>('table');
+  const [view, setView] = useState<'chart' | 'radar' | 'table'>('table');
 
   const hasScores = !!(
     props.functionalData.conservScore ||
@@ -62,10 +63,24 @@ export const Prediction = (props: PredictionProps) => {
       {hasScores && (
         <Segmented label="Predictions view" className="prediction-view-switch" value={view} onChange={setView}
                    options={[{ id: 'table', label: <><Icon name="table" /> Table</> },
-                             { id: 'chart', label: <><Icon name="radar" /> Chart<sup><Icon name="flask" title="Experimental feature" /></sup></> }]} />
+                             { id: 'chart', label: <><Icon name="bar-chart" /> Chart<sup><Icon name="flask" title="Experimental feature" /></sup></> },
+                             { id: 'radar', label: <><Icon name="radar" /> Radar</> }]} />
       )}
 
-      {view === 'chart' && <PredictionRadar
+      {view === 'chart' && <PredictionStrips
+        conservScore={props.functionalData.conservScore}
+        amScore={props.amScore}
+        caddScore={props.caddScore}
+        aviScore={props.aviScore}
+        pangolin={props.pangolin}
+        esmScore={props.functionalData.esmScore}
+        popEveScore={props.functionalData.popEveScore}
+        foldxs={props.functionalData.foldxs}
+        variantAA={props.variantAA}
+        m3dPred={props.functionalData.m3dPred}
+      />}
+
+      {view === 'radar' && <PredictionRadar
         conservScore={props.functionalData.conservScore}
         amScore={props.amScore}
         caddScore={props.caddScore}
