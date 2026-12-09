@@ -4,7 +4,7 @@ import {AlphaMissensePred} from "./AlphaMissensePred";
 //import {EvePred} from "./EvePred";
 import {EsmPred} from "./EsmPred";
 import {FoldxPred} from "./FoldxPred";
-import React, {useContext, useState} from "react";
+import React, {useContext, useEffect, useState} from "react";
 import { Segmented } from "../../../elements/Segmented";
 import {AppContext} from "../../../App";
 import {CaddScorePred} from "./CaddScorePred";
@@ -44,7 +44,11 @@ export interface PredictionProps {
 export const Prediction = (props: PredictionProps) => {
   const state = useContext(AppContext);
   const { highlightedPrediction } = usePredictionHighlight();
-  const [view, setView] = useState<'chart' | 'radar' | 'table'>('table');
+  const [view, setView] = useState<'overview' | 'table' | 'radar'>('overview');
+  // a prediction link (?pred=cadd) highlights a row of the table: show the table so the row is there
+  useEffect(() => {
+    if (highlightedPrediction) setView('table');
+  }, [highlightedPrediction]);
 
   const hasScores = !!(
     props.functionalData.conservScore ||
@@ -58,16 +62,18 @@ export const Prediction = (props: PredictionProps) => {
     props.functionalData.m3dPred
   );
 
+  const shown = hasScores ? view : 'table';   // no scores: the table view carries the empty states
+
   return (
     <>
       {hasScores && (
         <Segmented label="Predictions view" className="prediction-view-switch" value={view} onChange={setView}
-                   options={[{ id: 'table', label: <><Icon name="table" /> Table</> },
-                             { id: 'chart', label: <><Icon name="bar-chart" /> Chart</> },
+                   options={[{ id: 'overview', label: <><Icon name="bar-chart" /> Overview</> },
+                             { id: 'table', label: <><Icon name="table" /> Table</> },
                              { id: 'radar', label: <><Icon name="radar" /> Radar<sup><Icon name="flask" title="Experimental feature" /></sup></> }]} />
       )}
 
-      {view === 'chart' && <PredictionStrips
+      {shown === 'overview' && <PredictionStrips
         conservScore={props.functionalData.conservScore}
         amScore={props.amScore}
         caddScore={props.caddScore}
@@ -80,7 +86,7 @@ export const Prediction = (props: PredictionProps) => {
         m3dPred={props.functionalData.m3dPred}
       />}
 
-      {view === 'radar' && <PredictionRadar
+      {shown === 'radar' && <PredictionRadar
         amScore={props.amScore}
         caddScore={props.caddScore}
         aviScore={props.aviScore}
@@ -92,7 +98,7 @@ export const Prediction = (props: PredictionProps) => {
         m3dPred={props.functionalData.m3dPred}
       />}
 
-      {view === 'table' && <>
+      {shown === 'table' && <>
       {/* 1. CONSERVATION - Fundamental evolutionary context */}
       {/*<div className="prediction-subsection-header">Conservation</div>*/}
       <PredictionWrapper
