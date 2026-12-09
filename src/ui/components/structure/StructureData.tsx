@@ -83,55 +83,45 @@ function StructureData(props: StructureDataProps) {
   useEffect(() => {
     let isCancelled = false;
 
-    getStructureData(proteinStructureUri)
-      .then((res) => {
-        // Sort PDB entries by resolution ascending (best quality first); entries
-        // without one (NMR comes back as 0.0, sometimes null) go to the end. This
-        // single source of ordering covers both the table display and the
-        // default-selected structure (pdbeData[0]).
-        const sorted = (res.data ?? []).slice().sort((a, b) => {
-          if (!a.resolution && !b.resolution) return 0;
-          if (!a.resolution) return 1;
-          if (!b.resolution) return -1;
-          return a.resolution - b.resolution;
-        });
-        if (!isCancelled) setPdbeData(sorted);
-        return getPredictedStructure(isoFormAccession);
-      })
-      .then((res) => {
-        const filtered = Array.isArray(res.data) ? res.data.filter((i) => i.uniprotAccession === isoFormAccession) : [];
-        if (!isCancelled) addPredictedStructures(filtered);
-        return filtered.length > 0;
-      })
+    // The four lookups are independent, so they run at once (they used to run one after another, ~0.5 s).
+    // Pockets/interfaces only apply to a predicted model: fetched alongside, used if AlphaFold or AlphaFill has one.
+    const pdbe = getStructureData(proteinStructureUri).then((res) => {
+      // Sort PDB entries by resolution ascending (best quality first); entries
+      // without one (NMR comes back as 0.0, sometimes null) go to the end. This
+      // single source of ordering covers both the table display and the
+      // default-selected structure (pdbeData[0]).
+      const sorted = (res.data ?? []).slice().sort((a, b) => {
+        if (!a.resolution && !b.resolution) return 0;
+        if (!a.resolution) return 1;
+        if (!b.resolution) return -1;
+        return a.resolution - b.resolution;
+      });
+      if (!isCancelled) setPdbeData(sorted);
+    });
+    const alphafold = getPredictedStructure(isoFormAccession)
+      .then((res) => Array.isArray(res.data) ? res.data.filter((i) => i.uniprotAccession === isoFormAccession) : [])
       .catch(error => {
-        if (error.response?.status === 404) {
-          console.log('No AlphaFold structure (404)');
-          return false;
-        }
-        throw error;
-      })
-      .then((hasAFold) => {
-        return hasAlphafillStructure(isoFormAccession)
-          .then((hasAFill) => {
-            if (hasAFill && !isCancelled) {
-              addPredictedStructures([{ modelEntityId: "AlphaFill-" + isoFormAccession, cifUrl: ALPHAFILL_URL + isoFormAccession }]);
-            }
-            return hasAFold || hasAFill;
-          })
-      })
-      .then((hasPredicted) => {
-        if (hasPredicted) {
-          return getPredictionData(isoFormAccession, aaPosition, ['pocket', 'interface']);
-        }
-        return null;
-      })
-      .then((res) => {
+        if (error.response?.status === 404) console.log('No AlphaFold structure (404)');
+        else console.error("Error fetching AlphaFold structure:", error);
+        return [];
+      });
+    const alphafill = hasAlphafillStructure(isoFormAccession).catch(() => false);
+    const prediction = getPredictionData(isoFormAccession, aaPosition, ['pocket', 'interface']).catch(() => null);
+
+    Promise.all([alphafold, alphafill])
+      .then(async ([afold, hasAFill]) => {
+        if (isCancelled) return;
+        // same order as before: AlphaFold models, then AlphaFill
+        addPredictedStructures(afold);
+        if (hasAFill) addPredictedStructures([{ modelEntityId: "AlphaFill-" + isoFormAccession, cifUrl: ALPHAFILL_URL + isoFormAccession }]);
+        const res = (afold.length > 0 || hasAFill) ? await prediction : null;
         if (res && !isCancelled) {
           setInteractionData(res.data.interface ?? []);
           setPocketData(res.data.pocket ?? []);
         }
-      })
-      .catch((err) => console.error("Error fetching structure data:", err))
+      });
+
+    Promise.all([pdbe.catch((err) => console.error("Error fetching structure data:", err)), alphafold, alphafill, prediction])
       .finally(() => {
         if (!isCancelled) setIsLoading(false);
       });
