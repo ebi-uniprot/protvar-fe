@@ -6,6 +6,7 @@ import {Pocket} from "../../../../types/Prediction";
 import {PvStructureViewer} from "../viewer/PvStructureViewer";
 import {useStructureUrl} from "../useStructureUrl";
 import {ExtLink} from "../../common/Link";
+import { Card } from "../../../elements/Card";
 
 
 interface PredictedStructureTableProps {
@@ -48,9 +49,8 @@ function PredictedStructures({
       : '–';
 
     cards.push(
-      <div
-        key={rowId}
-        className={`predicted-structure-card${isSelected ? ' active' : ''}`}
+      <Card as="button" type="button"
+        key={rowId} compact interactive selected={isSelected} className="predicted-structure-card"
         onClick={() => {
           setSelected(predStruc);
           urlParams.setStructure(isAlphaFill ? "alphafill" : "alphafold");
@@ -66,7 +66,7 @@ function PredictedStructures({
         </span>
         <span className="predicted-card-pos">{aaPos}</span>
         <span className="predicted-card-pockets">{pocketSpans}</span>
-      </div>
+      </Card>
     );
   });
 

@@ -5,6 +5,7 @@ import {Interaction} from "../../../../types/Prediction";
 import {PvStructureViewer} from "../viewer/PvStructureViewer";
 import {useStructureUrl} from "../useStructureUrl";
 import { Badge } from "../../../elements/Badge";
+import { Card } from "../../../elements/Card";
 
 
 interface InteractingStructureTableProps {
@@ -36,9 +37,8 @@ function InteractingStructures({
     const modelUrl = `${API_URL}/prediction/interface/${i.a}/${i.b}/model`;
 
     rows.push(
-      <div
-        key={rowId}
-        className={`predicted-interaction-card${isSelected ? ' active' : ''}`}
+      <Card as="button" type="button"
+        key={rowId} compact interactive selected={isSelected} className="predicted-interaction-card"
         onClick={() => {
           setSelected(i);
           urlParams.setStructure("interaction", rowId);
@@ -49,7 +49,7 @@ function InteractingStructures({
         <span className="interaction-protein" title={`Residues: ${formatRange(i.aresidues)}`}>{i.a}</span>
         <span className="interaction-protein" title={`Residues: ${formatRange(i.bresidues)}`}>{i.b}</span>
         <span className="interaction-pdockq">{i.pdockq.toFixed(3)}</span>
-      </div>
+      </Card>
     );
   });
 

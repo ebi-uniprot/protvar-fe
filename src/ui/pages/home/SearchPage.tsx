@@ -18,6 +18,7 @@ import {parseIdParam, singleIdPath} from "../../../utills/InputTypeResolver";
 import {hasPrimaryFilter, PRIMARY_FILTER_PROMPT} from "../../../utills/PrimaryFilter";
 import {ANNOTATE_CARDS, BROWSE_CARDS, FORMAT_EXAMPLES, ID_EXAMPLES, PASTE_BOX, SEMANTIC_CARDS} from "../../../constants/Example";
 import { Badge } from "../../elements/Badge";
+import { Card } from "../../elements/Card";
 
 type SearchMode = 'annotate' | 'browse' | 'semantic'; // annotate=variant annotation; browse=by identifier and/or filters; semantic=free-text search
 export type GenomeAssembly = 'auto' | 'grch38' | 'grch37';
@@ -445,14 +446,14 @@ const SearchPage: React.FC = () => {
               <span className="variant-cards-label">Try a well-known variant</span>
               <div className="variant-cards-grid">
                 {ANNOTATE_CARDS.map(card => (
-                  <button key={card.name} type="button" className="variant-card" onClick={() => navigate(card.to)}
+                  <Card as="button" muted interactive key={card.name} type="button" className="variant-card" onClick={() => navigate(card.to)}
                           title={card.note}>
                     <span className="variant-card-head">
                       <strong>{card.name}</strong>
                       <span className="variant-card-tag">{card.tag}</span>
                     </span>
                     <span className="variant-card-detail">{card.detail} · <code>{card.code}</code></span>
-                  </button>
+                  </Card>
                 ))}
               </div>
             </div>
@@ -525,7 +526,7 @@ const SearchPage: React.FC = () => {
               <span className="variant-cards-label">Try a ready-made view</span>
               <div className="variant-cards-grid">
                 {BROWSE_CARDS.filter(card => card.code !== 'all genes').map(card => (
-                  <button key={card.name} type="button" className="variant-card" onClick={() => navigate(card.to)}
+                  <Card as="button" muted interactive key={card.name} type="button" className="variant-card" onClick={() => navigate(card.to)}
                           title={card.note}>
                     <span className="variant-card-head">
                       <strong>{card.name}</strong>
@@ -535,7 +536,7 @@ const SearchPage: React.FC = () => {
                       {card.detail}
                       {card.code.toLowerCase() !== card.tag.toLowerCase() && <> · <code>{card.code}</code></>}
                     </span>
-                  </button>
+                  </Card>
                 ))}
               </div>
             </div>

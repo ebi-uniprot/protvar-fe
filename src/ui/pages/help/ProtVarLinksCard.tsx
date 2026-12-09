@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 import { Icon } from '../../elements/Icon';
 import { Badge } from "../../elements/Badge";
+import { Card } from "../../elements/Card";
 
 interface Tile {
   icon: string;
@@ -59,7 +60,7 @@ const TILES: Tile[] = [
 ];
 
 export const ProtVarLinksCard: React.FC = () => (
-  <div className="pv-links-card">
+  <Card className="pv-links-card">
     <div className="pv-links-header">
       <Icon name="link-45deg" />
       <span>Direct Access Patterns</span>
@@ -80,5 +81,5 @@ export const ProtVarLinksCard: React.FC = () => (
         </Link>
       ))}
     </div>
-  </div>
+  </Card>
 );

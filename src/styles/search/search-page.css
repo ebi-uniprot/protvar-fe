@@ -473,7 +473,6 @@
     font-size: var(--font-size-xs);
 }
 
-
 .form-more {
     align-self: flex-start;
     display: inline-flex;
@@ -524,22 +523,18 @@
 }
 
 .variant-card {
+    border-color: transparent;   /* soft fill, no outline; the outline comes on hover */
     display: flex;
     flex-direction: column;
     gap: 3px;
     padding: 10px 12px;
-    border: 1px solid transparent;          /* soft fill, no outline; the outline comes on hover */
-    border-radius: 10px;
-    background: var(--color-bg-secondary);
     color: var(--color-text-primary);
     font: inherit;
     text-align: left;
     cursor: pointer;
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .variant-card:hover {
-    border-color: var(--color-brand-lighter);
     background: var(--color-bg-primary);
 }
 
@@ -639,7 +634,6 @@
     color: var(--color-text-secondary);
     font-size: var(--font-size-sm);
 }
-
 
 /* ============================================
    ERROR MESSAGE

@@ -86,7 +86,6 @@
     white-space: nowrap;
 }
 
-
 /* ============================================
    DATA ROWS
    ============================================ */
@@ -160,8 +159,6 @@
     border-left: 1px solid var(--color-border-light);
     border-right: 1px solid var(--color-border-light);
 }
-
-
 
 /* isoform-cell must stay visible so the chevron isn't clipped by the column boundary */
 .card-row > .isoform-cell {
@@ -472,7 +469,6 @@
     background: var(--color-bg-tertiary);
 }
 
-
 /* ============================================
    ISOFORM CELL
    ============================================ */
@@ -761,7 +757,6 @@
    CONSEQUENCE BADGES
    ============================================ */
 
-
 /* ============================================
    MISC
    ============================================ */
@@ -1021,9 +1016,7 @@
     grid-template-columns: subgrid;
     position: relative;
     margin-top: 10px;
-    border: 1px solid var(--color-border-medium);
-    border-radius: 10px;
-    background: var(--color-bg-elevated);
+    padding: 0;
 }
 
 .result-card--empty {
@@ -1068,7 +1061,7 @@
 /* Corner triangle follows the card's rounded corner */
 .result-card > .note-marker::before,
 .result-card > .note-corner {
-    border-top-left-radius: 9px;
+    border-top-left-radius: calc(var(--radius-lg) - 1px);   /* inside the card border */
 }
 
 .result-table--compact .result-card {

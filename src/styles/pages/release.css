@@ -5,11 +5,9 @@
 /* ── Direct-links card ── */
 
 .pv-links-card {
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-xl);
+    padding: 0;
     overflow: hidden;
     margin-bottom: 1.5rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
 .pv-links-header {
@@ -291,22 +289,7 @@
 }
 
 .stat-card {
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-lg);
     padding: 14px 16px;
-    /* a touch lighter than --color-brand-lightest (#e8f0f7), keeps a faint blue tint */
-    background: var(--color-bg-secondary);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-    transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
-}
-
-:root[data-theme="dark"] .stat-card {
-    background: var(--color-bg-elevated);
-}
-
-.stat-card:hover {
-    border-color: var(--color-border-medium);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
 }
 
 .stat-card-label {

@@ -6,6 +6,7 @@ import {PvStructureViewer} from "../viewer/PvStructureViewer";
 import {useStructureUrl} from "../useStructureUrl";
 import {ExtLink} from "../../common/Link";
 import { Badge } from "../../../elements/Badge";
+import { Card } from "../../../elements/Card";
 
 interface PdbeStructureTableProps {
   isoFormAccession: string;
@@ -41,9 +42,8 @@ function PdbeStructures({ isoFormAccession, pdbeData, selectedPdbId, setSelected
     const tooltip = chains.map(c => `${c.pdbId}  Chain ${c.chainId}  Pos ${c.start}  ${c.resolution} Å  ${c.experimentalMethod}`).join('\n');
 
     cards.push(
-      <div
-        key={id}
-        className={`pdb-structure-card${isSelected ? ' active' : ''}`}
+      <Card as="button" type="button"
+        key={id} compact interactive selected={isSelected} className="pdb-structure-card"
         title={tooltip}
         onClick={() => {
           setSelected(first);
@@ -57,7 +57,7 @@ function PdbeStructures({ isoFormAccession, pdbeData, selectedPdbId, setSelected
         <span className="pdb-card-pos">{first.start}</span>
         <span className="pdb-card-resolution">{first.resolution ? `${first.resolution}` : '–'}</span>
         <span className="pdb-card-method">{first.experimentalMethod}</span>
-      </div>
+      </Card>
     );
   }
 

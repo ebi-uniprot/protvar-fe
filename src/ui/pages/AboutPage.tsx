@@ -53,6 +53,7 @@ import {
 } from "../../constants/ExternalUrls";
 import { Icon } from '../elements/Icon';
 import {appConfig} from '../../config'
+import { Card } from "../elements/Card";
 
 // Data & tools tiles. Caption only where the logo doesn't carry the name (`caption`),
 // or `links` when one logo stands for several resources.
@@ -148,18 +149,18 @@ function AboutPageContent() {
       <section className="about-section">
         <h6 className="about-section-title">Resources</h6>
         <div className="about-resources">
-          <a className="about-resource-card" href={PROTVAR_VIDEO_URL} target="_blank" rel="noreferrer">
+          <Card as="a" interactive className="about-resource-card" href={PROTVAR_VIDEO_URL} target="_blank" rel="noreferrer">
             <Icon name="play-circle" className="about-resource-icon" />
             <span>Launch webinar</span>
-          </a>
-          <a className="about-resource-card" href="ProtVar_Jan_2024.pdf" target="_blank" rel="noreferrer">
+          </Card>
+          <Card as="a" interactive className="about-resource-card" href="ProtVar_Jan_2024.pdf" target="_blank" rel="noreferrer">
             <Icon name="file-pdf" className="about-resource-icon" />
             <span>Presentation (Jan 2024)</span>
-          </a>
-          <a className="about-resource-card" href="ProtVar_tutorial.pdf" target="_blank" rel="noreferrer">
+          </Card>
+          <Card as="a" interactive className="about-resource-card" href="ProtVar_tutorial.pdf" target="_blank" rel="noreferrer">
             <Icon name="file-pdf" className="about-resource-icon" />
             <span>Tutorial (Sep 2023)</span>
-          </a>
+          </Card>
         </div>
       </section>
 

@@ -2,6 +2,7 @@ import React from 'react';
 import {useStats} from "../../../context/StatsContext";
 import {ReleaseStat} from "../../../types/Stats";
 import {STATS_CARDS, STATS_SECTIONS, StatsItem} from "../../../constants/statsLayout";
+import { Card } from "../../elements/Card";
 
 // Layout from constants/statsLayout; labels, values and versions from GET /stats.
 
@@ -110,11 +111,11 @@ interface StatsCardProps {
 }
 
 export function StatsCard({label, value, sub, title}: StatsCardProps) {
-  return <div className="stat-card" title={title}>
+  return <Card muted className="stat-card" title={title}>
     <div className="stat-card-label">{label}</div>
     <div className="stat-card-value">{value}</div>
     {sub && <div className="stat-card-sub">{sub}</div>}
-  </div>;
+  </Card>;
 }
 
 export default Statistics;

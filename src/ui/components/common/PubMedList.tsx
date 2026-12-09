@@ -5,6 +5,7 @@ import {ExtLink} from "./Link";
 import {PUBMED_EUTILS_URL} from "../../../constants/ExternalUrls";
 import { Icon } from '../../elements/Icon';
 import { Chip } from "../../elements/Chip";
+import { Card } from "../../elements/Card";
 
 // Shared instance for PubMed API
 const pubmedApi = axios.create({
@@ -164,7 +165,7 @@ const PubMedList: React.FC<PubMedListProps> = ({
         if (!article) return null;
 
         return (
-          <div key={id} className="pubmed-article-card">
+          <Card muted key={id} className="pubmed-article-card">
             <div className="pubmed-article-pmid">
               <ExtLink url={sourceUrl} text={id} />
             </div>
@@ -195,7 +196,7 @@ const PubMedList: React.FC<PubMedListProps> = ({
                 )}
               </>
             )}
-          </div>
+          </Card>
         );
       })}
     </div>

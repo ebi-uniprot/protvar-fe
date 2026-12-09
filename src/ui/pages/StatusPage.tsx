@@ -8,6 +8,7 @@ import {useStats} from '../../context/StatsContext'
 import {formatNumber} from './release/Statistics'
 import { Icon } from '../elements/Icon';
 import {appConfig} from '../../config'
+import { Card } from "../elements/Card";
 
 const POLL_INTERVAL_MS = 30_000
 const MAX_POLL_DURATION_MS = 15 * 60 * 1000   // give up after 15 min of an idle/forgotten tab
@@ -30,11 +31,11 @@ function StateIndicator({state}: {state: OverallState}) {
 
 function ServiceCard({name, state, hint}: {name: string; state: ServiceState; hint?: string}) {
   return (
-    <div className="status-card">
+    <Card className="status-card">
       <div className="status-card-name">{name}</div>
       <StateIndicator state={state} />
       {hint && <div className="status-card-hint">{hint}</div>}
-    </div>
+    </Card>
   )
 }
 
@@ -52,7 +53,7 @@ function SemanticSearchCard({embeddings}: {embeddings: [string, ServiceState][]}
   const ordered = [...embeddings].sort(([a], [b]) => modelRank(a) - modelRank(b))
   const overall = modelsOverall(ordered.map(([, state]) => state))
   return (
-    <div className="status-card">
+    <Card className="status-card">
       <div className="status-card-name">Semantic search</div>
       <StateIndicator state={overall} />
       <div className="status-card-hint status-card-models">
@@ -65,7 +66,7 @@ function SemanticSearchCard({embeddings}: {embeddings: [string, ServiceState][]}
           </React.Fragment>
         ))}
       </div>
-    </div>
+    </Card>
   )
 }
 

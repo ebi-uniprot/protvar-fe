@@ -23,6 +23,7 @@ import {
   setAnnotationParam,
   deleteAnnotationParam
 } from "./annotationUrl";
+import { Card } from "../../elements/Card";
 
 interface ResultTableProps {
   data: PagedMappingResponse | null;
@@ -393,7 +394,7 @@ function InputCard({ input, hasRows, noteOpen, onToggleNote, children }: {
   const genes = Array.from(new Set(mapped.flatMap(gv => gv.genes.map(g => g.geneName))));
   const meta = hasRows ? `${plural(mapped.length, 'variant')} · ${genes.join(', ')}` : 'not mapped';
   return (
-    <div className={`result-card${hasRows ? '' : ' result-card--empty'}`}>
+    <Card className={`result-card${hasRows ? '' : ' result-card--empty'}`}>
       {noted && <NoteMarker messages={input.messages} open={noteOpen} onToggle={onToggleNote} />}
       {!hasRows && input.messages.length > 0 && <NoteCorner type={worstType(input.messages)} />}
       <div className="result-card-header">
@@ -405,7 +406,7 @@ function InputCard({ input, hasRows, noteOpen, onToggleNote, children }: {
       </div>
       {noted && noteOpen && <NoteRow messages={input.messages} />}
       {children}
-    </div>
+    </Card>
   );
 }
 

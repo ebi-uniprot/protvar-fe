@@ -1,6 +1,12 @@
 /**
- * cards.css - Card component styles
- * Consolidated card patterns from function, population, structure, and predictions
+ * cards.css — Card.tsx: one surface for every card
+ *
+ *   .card                 white (elevated) surface, light border, lg corners
+ *   .card--muted          tinted surface: nested or secondary cards
+ *   .card--compact        tight padding: list rows
+ *   .card--interactive    clickable: hover border, focus ring, .is-selected
+ *
+ * The family classes below (pdb-structure-card, …) hold only their internal layout.
  */
 
 /* Shared selection flash — brief pulse then settles to light-blue selected bg */
@@ -9,131 +15,50 @@
     100% { background: var(--color-primary-lightest); }
 }
 
-/* ============================================
-   BASE CARD
-   ============================================ */
-
 .card {
-    background: var(--color-bg-elevated);
-    border: 1px solid var(--color-border-medium);
+    display: block;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: 1px solid var(--color-border-light);
     border-radius: var(--radius-lg);
-    padding: var(--spacing-lg);
-    box-shadow: var(--shadow-sm);
-    transition: box-shadow var(--transition-base);
-}
-
-.card:hover {
-    box-shadow: var(--shadow-md);
-}
-
-
-/* ============================================
-   ALLELE FREQUENCY CARD
-   ============================================ */
-
-.allele-freq-card {
     background: var(--color-bg-elevated);
-    border: 1px solid var(--color-border-medium);
-    border-radius: var(--radius-md);
-    padding: 10px 12px;
-    transition: box-shadow var(--transition-base);
+    color: inherit;
 }
 
-.allele-freq-card:hover {
-    box-shadow: var(--shadow-md);
+.card--muted { background: var(--color-bg-secondary); }
+
+.card--compact { padding: 5px var(--spacing-md); border-radius: var(--radius-md); }
+
+.card--interactive {
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 
-.allele-freq-top {
-    display: flex;
-    align-items: baseline;
-    gap: var(--spacing-sm);
-    margin-bottom: 6px;
+.card--interactive:hover { border-color: var(--color-brand-lighter); }
+
+.card--interactive:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
 }
 
-.allele-name {
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text-primary);
+.card--interactive.is-selected {
+    background: var(--color-primary-lightest);
+    border-color: var(--color-primary);
+    animation: selectedItemFlash 0.8s ease-out;
 }
 
-.allele-value {
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-primary);
-    font-family: var(--font-family-mono);
-}
-
-.allele-freq-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--spacing-md);
-    font-size: var(--font-size-sm);
-}
-
-.allele-classification {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--color-text-secondary);
-    font-style: italic;
-}
-
-.allele-classification .pv-icon {
-    font-size: var(--font-size-3xs);
-}
-
-.allele-count {
-    color: var(--color-text-muted);
-    font-family: var(--font-family-mono);
+@media (prefers-reduced-motion: reduce) {
+    .card--interactive { transition: none; animation: none; }
 }
 
 /* ============================================
-   PROTEIN CHANGE CARD
-   ============================================ */
-
-.protein-change-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--spacing-lg);
-    padding: 14px 16px;
-    background: var(--color-bg-elevated);
-    border: 1px solid var(--color-border-medium);
-    border-radius: var(--radius-md);
-    margin-bottom: var(--spacing-lg);
-    transition: box-shadow var(--transition-base);
-}
-
-.protein-change-card:hover {
-    box-shadow: var(--shadow-md);
-}
-
-.protein-change {
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text-primary);
-    flex-shrink: 0;
-}
-
-.genomic-location {
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-normal);
-    color: var(--color-text-muted);
-    font-family: var(--font-family-mono);
-    text-align: right;
-    word-break: break-all;
-}
-
-/* ============================================
-   ASSOCIATION CARD
+   ASSOCIATION (population: associated diseases)
    ============================================ */
 
 .association-card {
-    background: var(--color-bg-tertiary);
     padding: 10px 12px;
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-sm);
     margin-bottom: var(--spacing-sm);
     font-size: var(--font-size-base);
 }
@@ -148,11 +73,8 @@
     margin-bottom: 2px;
 }
 
-
-/* pocket-card, interaction-grid, pred-card → moved to pockets-interactions.css as compact rows */
-
 /* ============================================
-   PDB STRUCTURE CARDS (compact row layout)
+   STRUCTURE LISTS (structure panel: PDB, predicted models, predicted interfaces): compact selectable rows
    ============================================ */
 
 .pdb-structure-card {
@@ -160,28 +82,45 @@
     grid-template-columns: 3.5rem 4.5rem 3rem 4rem 1fr;
     align-items: center;
     gap: var(--spacing-sm);
-    padding: 5px 12px;
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-sm);
     margin-bottom: 2px;
-    cursor: pointer;
-    transition: background var(--transition-fast), border-color var(--transition-fast);
     font-size: var(--font-size-sm);
 }
 
-.pdb-structure-card:hover {
-    background: var(--color-gray-50);
-    border-color: var(--color-border-medium);
+.predicted-interaction-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: 2px;
+    font-size: var(--font-size-sm);
 }
 
-.pdb-structure-card.active {
-    background: var(--color-primary-lightest);
-    border-color: var(--color-primary);
-    animation: selectedItemFlash 0.8s ease-out;
+.predicted-structure-card {
+    display: grid;
+    grid-template-columns: 1fr 3.5rem 1fr;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: 2px;
+    font-size: var(--font-size-sm);
 }
 
-.pdb-structure-card:last-child {
+/* rows are buttons: full width */
+.pdb-structure-card,
+.predicted-interaction-card,
+.predicted-structure-card {
+    width: 100%;
+}
+
+.pdb-structure-card:last-child,
+.predicted-interaction-card:last-child,
+.predicted-structure-card:last-child {
     margin-bottom: 0;
+}
+
+.association-name {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 2px;
 }
 
 .pdb-card-id {
@@ -215,39 +154,6 @@
     text-overflow: ellipsis;
 }
 
-/* ============================================
-   PREDICTED INTERACTION CARDS (compact row)
-   ============================================ */
-
-.predicted-interaction-card {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    align-items: center;
-    gap: var(--spacing-sm);
-    padding: 5px 12px;
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-sm);
-    margin-bottom: 2px;
-    cursor: pointer;
-    transition: background var(--transition-fast), border-color var(--transition-fast);
-    font-size: var(--font-size-sm);
-}
-
-.predicted-interaction-card:hover {
-    background: var(--color-gray-50);
-    border-color: var(--color-border-medium);
-}
-
-.predicted-interaction-card.active {
-    background: var(--color-primary-lightest);
-    border-color: var(--color-primary);
-    animation: selectedItemFlash 0.8s ease-out;
-}
-
-.predicted-interaction-card:last-child {
-    margin-bottom: 0;
-}
-
 .interaction-protein {
     color: var(--color-text-primary);
     font-size: var(--font-size-xs);
@@ -263,108 +169,6 @@
     white-space: nowrap;
 }
 
-/* ============================================
-   STRUCTURE CARDS (legacy, kept for reference)
-   ============================================ */
-
-.structure-card {
-    background: var(--color-bg-elevated);
-    border: 2px solid var(--color-border-medium);
-    border-radius: var(--radius-md);
-    padding: 14px 16px;
-    margin-bottom: 10px;
-    cursor: pointer;
-    transition: all var(--transition-base);
-}
-
-.structure-card:hover {
-    border-color: var(--color-primary);
-    box-shadow: var(--shadow-primary-sm);
-}
-
-.structure-card.active {
-    background: var(--color-primary-lightest);
-    border-color: var(--color-primary);
-    border-width: 2px;
-    box-shadow: var(--shadow-primary-md);
-}
-
-.structure-card:last-child {
-    margin-bottom: 0;
-}
-
-/* Structure Card Header - PDB ID and metadata */
-.structure-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: var(--spacing-sm);
-}
-
-.structure-card-id {
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-bold);
-    color: var(--color-text-primary);
-}
-
-.structure-card-metadata {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-sm);
-    font-size: var(--font-size-base);
-    color: var(--color-text-secondary);
-    font-weight: var(--font-weight-medium);
-}
-
-.structure-card-metadata .separator {
-    color: var(--color-gray-500);
-}
-
-/* Structure Card Details */
-.structure-card-details {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-md);
-    font-size: var(--font-size-base);
-    color: var(--color-text-secondary);
-}
-
-.structure-card-chain {
-    font-weight: var(--font-weight-medium);
-}
-
-.structure-card-position {
-    font-family: var(--font-family-mono);
-    color: var(--color-text-muted);
-}
-
-/* Predicted Structure Card - grid row (matches predicted-col-header) */
-.predicted-structure-card {
-    display: grid;
-    grid-template-columns: 1fr 3.5rem 1fr;
-    align-items: center;
-    gap: var(--spacing-sm);
-    padding: 5px 12px;
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-sm);
-    margin-bottom: 2px;
-    cursor: pointer;
-    transition: background var(--transition-fast), border-color var(--transition-fast);
-    font-size: var(--font-size-sm);
-}
-
-.predicted-structure-card:hover {
-    background: var(--color-gray-50);
-    border-color: var(--color-border-medium);
-}
-
-.predicted-structure-card.active {
-    background: var(--color-primary-lightest);
-    border-color: var(--color-primary);
-    animation: selectedItemFlash 0.8s ease-out;
-}
-
-/* Name column */
 .predicted-card-name {
     display: flex;
     align-items: baseline;
@@ -392,267 +196,23 @@
     flex-shrink: 0;
 }
 
-/* Position column */
 .predicted-card-pos {
     color: var(--color-text-secondary);
     font-size: var(--font-size-xs);
     text-align: left;
 }
 
-/* Pockets column */
 .predicted-card-pockets {
     color: var(--color-text-muted);
     font-size: var(--font-size-xs);
 }
 
-.pockets-none {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-xs);
-}
-
-.pockets-label {
-    font-size: var(--font-size-xs);
-    color: var(--color-text-muted);
-}
-
-/* ============================================
-   PUBMED ARTICLE CARD
-   ============================================ */
-
-.pubmed-article-card {
-    margin-top: 6px;
-    margin-left: 20px;
-    padding: 10px 12px;
-    background: var(--color-bg-tertiary);
-    border-left: 3px solid var(--color-primary);
-    border-radius: var(--radius-sm);
-    font-size: var(--font-size-base);
-    animation: slideDown 0.2s ease-out;
-}
-
-@keyframes slideDown {
-    from {
-        opacity: 0;
-        transform: translateY(-4px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.pubmed-article-title {
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-text-primary);
-    margin-bottom: 6px;
-    line-height: var(--line-height-normal);
-    display: flex;
-    gap: 6px;
-}
-
-.pubmed-article-title i {
-    margin-top: 2px;
-    flex-shrink: 0;
-    color: var(--color-primary);
-}
-
-.pubmed-article-authors {
-    font-size: var(--font-size-sm);
-    color: var(--color-text-secondary);
-    display: flex;
-    gap: 6px;
-    line-height: var(--line-height-normal);
-}
-
-.pubmed-article-authors i {
-    margin-top: 2px;
-    flex-shrink: 0;
-    color: var(--color-text-muted);
-}
-
-/* ============================================
-   RESPONSIVE DESIGN
-   ============================================ */
-
 @media (max-width: 768px) {
-    .card {
-        padding: var(--spacing-md);
-    }
-
-
-    .protein-change-card {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--spacing-sm);
-        padding: 12px 14px;
-    }
-
-    .protein-change {
-        font-size: var(--font-size-lg);
-    }
-
-    .genomic-location {
-        font-size: var(--font-size-sm);
-        text-align: left;
-    }
-
-    .allele-freq-card {
-        padding: var(--spacing-sm) 10px;
-    }
-
-    .association-card {
-        padding: 10px 12px;
-        font-size: var(--font-size-sm);
-    }
-
-    .interaction-grid {
-        grid-template-columns: 1fr;
-        gap: var(--spacing-sm);
-    }
-
-    .structure-card,
-    .predicted-structure-card {
-        padding: 12px 14px;
-    }
-
-    .pubmed-article-card {
-        margin-left: 16px;
-        padding: var(--spacing-sm) 10px;
-        font-size: var(--font-size-sm);
-    }
-}
-
-/* ============================================
-   DARK MODE SUPPORT
-   ============================================ */
-
-:root[data-theme="dark"] .card,
-:root[data-theme="dark"] .allele-freq-card,
-:root[data-theme="dark"] .protein-change-card,
-:root[data-theme="dark"] .pred-card,
-:root[data-theme="dark"] .pocket-card,
-:root[data-theme="dark"] .interaction-grid,
-:root[data-theme="dark"] .structure-card,
-:root[data-theme="dark"] .predicted-structure-card {
-        background: var(--color-bg-secondary);
-        border-color: var(--color-border-light);
-}
-
-:root[data-theme="dark"] .card:hover,
-:root[data-theme="dark"] .allele-freq-card:hover,
-:root[data-theme="dark"] .protein-change-card:hover,
-:root[data-theme="dark"] .pred-card:hover,
-:root[data-theme="dark"] .pocket-card:hover,
-:root[data-theme="dark"] .interaction-grid:hover {
-        box-shadow: var(--shadow-md);
-}
-
-
-:root[data-theme="dark"] .structure-card:hover,
-:root[data-theme="dark"] .predicted-structure-card:hover,
-:root[data-theme="dark"] .interaction-grid:hover {
-        border-color: var(--color-primary);
-        box-shadow: var(--shadow-primary-sm);
-}
-
-:root[data-theme="dark"] .structure-card.active,
-:root[data-theme="dark"] .predicted-structure-card.active,
-:root[data-theme="dark"] .interaction-grid.active {
-        background: var(--color-primary-lightest);
-        border-color: var(--color-primary);
-}
-
-:root[data-theme="dark"] .pdb-structure-card,
-:root[data-theme="dark"] .predicted-interaction-card,
-:root[data-theme="dark"] .predicted-structure-card {
-        border-color: var(--color-border-light);
-}
-
-:root[data-theme="dark"] .pdb-structure-card:hover,
-:root[data-theme="dark"] .predicted-interaction-card:hover,
-:root[data-theme="dark"] .predicted-structure-card:hover {
-        background: var(--color-bg-tertiary);
-        border-color: var(--color-border-medium);
-}
-
-:root[data-theme="dark"] .pdb-structure-card.active,
-:root[data-theme="dark"] .predicted-interaction-card.active,
-:root[data-theme="dark"] .predicted-structure-card.active {
-        background: var(--color-primary-lightest);
-        border-color: var(--color-primary);
-}
-
-:root[data-theme="dark"] .pdb-card-id {
-        color: var(--color-text-primary);
+    .association-card { font-size: var(--font-size-sm); }
 }
 
 :root[data-theme="dark"] .pdb-card-chain,
 :root[data-theme="dark"] .pdb-card-resolution,
 :root[data-theme="dark"] .pdb-card-method {
-        color: var(--color-text-tertiary);
-}
-
-:root[data-theme="dark"] .interaction-protein {
-        color: var(--color-text-secondary);
-}
-
-:root[data-theme="dark"] .interaction-pdockq {
-        color: var(--color-primary);
-}
-
-:root[data-theme="dark"] .predicted-card-note,
-:root[data-theme="dark"] .pockets-label {
-        color: var(--color-text-muted);
-}
-
-:root[data-theme="dark"] .allele-name,
-:root[data-theme="dark"] .protein-change,
-:root[data-theme="dark"] .association-name,
-:root[data-theme="dark"] .pocket-score,
-:root[data-theme="dark"] .pdockq-score,
-:root[data-theme="dark"] .structure-card-id,
-:root[data-theme="dark"] .predicted-card-model {
-        color: var(--color-text-primary);
-}
-
-:root[data-theme="dark"] .allele-value {
-        color: var(--color-primary);
-}
-
-:root[data-theme="dark"] .allele-classification,
-:root[data-theme="dark"] .structure-card-metadata,
-:root[data-theme="dark"] .structure-card-details {
-        color: var(--color-text-tertiary);
-}
-
-:root[data-theme="dark"] .allele-count,
-:root[data-theme="dark"] .genomic-location,
-:root[data-theme="dark"] .structure-card-position {
-        color: var(--color-text-tertiary);
-}
-
-:root[data-theme="dark"] .association-card {
-        background: var(--color-bg-secondary);
-        border-color: var(--color-border-light);
-}
-
-:root[data-theme="dark"] .pubmed-article-card {
-        background: var(--color-bg-secondary);
-        border-left-color: var(--color-primary);
-}
-
-:root[data-theme="dark"] .pubmed-article-title {
-        color: var(--color-text-primary);
-}
-
-:root[data-theme="dark"] .pubmed-article-title i {
-        color: var(--color-primary);
-}
-
-:root[data-theme="dark"] .pubmed-article-authors {
-        color: var(--color-text-tertiary);
-}
-
-:root[data-theme="dark"] .pubmed-article-authors i {
-        color: var(--color-text-muted);
+    color: var(--color-text-tertiary);
 }

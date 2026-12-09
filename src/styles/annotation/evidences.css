@@ -129,9 +129,6 @@
 .pubmed-article-card {
     margin-top: 6px;
     padding: 10px 12px;
-    background: var(--color-bg-secondary);
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-sm);
     font-size: var(--font-size-sm);
     animation: slideDown 0.2s ease-out;
 }
@@ -290,11 +287,6 @@
         color: var(--color-text-secondary);
 }
 
-:root[data-theme="dark"] .pubmed-article-card {
-        background: var(--color-bg-secondary);
-        border-color: var(--color-border-light);
-}
-
 :root[data-theme="dark"] .pubmed-article-title {
         color: var(--color-text-primary);
 }
@@ -326,7 +318,6 @@
 :root[data-theme="dark"] .pubmed-article-loading {
         color: var(--color-text-secondary);
 }
-
 
 :root[data-theme="dark"] .xref-pop-freq,
 :root[data-theme="dark"] .xref-pop-freq-inline {

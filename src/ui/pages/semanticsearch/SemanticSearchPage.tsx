@@ -12,6 +12,7 @@ import { Icon } from '../../elements/Icon';
 import {appConfig} from '../../../config'
 import { Badge, BadgeTone } from "../../elements/Badge";
 import { Button } from "../../elements/Button";
+import { Card } from "../../elements/Card";
 
 const PAGE_SIZE = 10;
 const DEFAULT_MODEL = 'qwen3';
@@ -96,7 +97,7 @@ function ResultCard({ result, onView }: { result: GroupedResult; onView: (acc: s
   ).sort((a, b) => a.distance - b.distance);
 
   return (
-    <div className="protein-card">
+    <Card className="protein-card">
       <div className="protein-card-header">
         <div className="protein-card-title">
           {result.proteinName && <span className="protein-name">{result.proteinName}</span>}
@@ -132,13 +133,13 @@ function ResultCard({ result, onView }: { result: GroupedResult; onView: (acc: s
           View variants <Icon name="arrow-right" />
         </Button>
       </div>
-    </div>
+    </Card>
   );
 }
 
 function PopulationResultCard({ result }: { result: GroupedPopulationResult }) {
   return (
-    <div className="protein-card">
+    <Card className="protein-card">
       <div className="protein-card-header">
         <div className="protein-card-title">
           <span className="protein-accession">{result.accession}</span>
@@ -158,7 +159,7 @@ function PopulationResultCard({ result }: { result: GroupedPopulationResult }) {
           </div>
         ))}
       </div>
-    </div>
+    </Card>
   );
 }
 

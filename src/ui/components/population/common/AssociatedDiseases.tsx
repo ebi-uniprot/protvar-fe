@@ -4,6 +4,7 @@ import {VariantAssociation} from "../../../../types/PopulationObservation";
 import {ExpandableList} from "../../common/ExpandableList";
 import {ExpandableText} from "../../common/ExpandableText";
 import { Badge } from "../../../elements/Badge";
+import { Card } from "../../../elements/Card";
 
 
 interface AssociatedDiseasesProps {
@@ -34,11 +35,11 @@ function AssociationCard({ association }: { association: VariantAssociation }) {
   const showDescription = description && description !== name;
 
   return (
-    <div className="association-card">
+    <Card muted className="association-card">
       {name && <div className="association-name">{name}</div>}
       {showDescription && <ExpandableText text={description} charLimit={150} />}
       <Evidences evidences={association.evidences} />
-    </div>
+    </Card>
   );
 }
 
