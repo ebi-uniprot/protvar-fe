@@ -1,34 +1,36 @@
 /**
- * buttons.css — All button styles
+ * buttons.css — button styles
  *
- * Semantic groups:
- *   PRIMARY ACTION   .btn .btn-brand      — Submit, Browse, Download
- *   SECONDARY ACTION .btn .btn-secondary  — Clear All, Cancel
- *   CONFIRM ACTION   .btn .btn-primary           — Download panel Submit, Apply filters
- *   EXAMPLE / CHIP   .example-tag                — search page example snippets
- *   TOOL / CONTEXTUAL .icon-btn                  — Share, Legends, Save, Edit in toolbars
- *   DANGER           .icon-btn .icon-btn-danger  — Delete actions
- *   GHOST / EXPAND   .show-btn                   — Show more / Show less
- *   INLINE           .pubmed-btn                 — tiny inline citation buttons
- *   TABLE            .table-action-btn           — structure table row actions
+ * Actions (Button.tsx / buttonClass):
+ *   .btn                     base: 13px medium, md corners
+ *   .btn-primary             the one filled action on a screen (brand blue)
+ *   .btn-secondary           outlined; toolbars, Cancel, Load more
+ *   .btn-ghost               no border until hover; dismiss / inline icon actions
+ *   .btn-sm  .btn-icon       smaller / square icon-only
+ *   .btn-danger              destructive: turns red on hover
+ *   [aria-pressed="true"]    toggled on (e.g. Saved)
+ *
+ * Other families below: show-more chips, pubmed inline buttons, text toggles.
  */
 
-/* ============================================
-   BASE BUTTON STYLES
-   ============================================ */
-
 .btn {
-    padding: var(--spacing-sm) var(--spacing-md);
-    border-radius: var(--radius-md);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
-    cursor: pointer;
-    transition: all var(--transition-base);
-    border: 1px solid;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--transition-base), border-color var(--transition-base), color var(--transition-base);
 }
 
 .btn:focus-visible {
@@ -41,162 +43,60 @@
     cursor: not-allowed;
 }
 
-/* ============================================
-   BUTTON VARIANTS
-   ============================================ */
+.btn-sm { padding: var(--spacing-xs) var(--spacing-sm); font-size: var(--font-size-xs); }
+.btn-icon { padding: 6px; }
+.btn-sm.btn-icon { padding: var(--spacing-xs); }
+.btn i { display: block; }
 
-/* Large button modifier — used for prominent action buttons (search submit, etc.) */
-.btn-sm {
-    padding: 0.25rem 0.5rem;
-    font-size: var(--font-size-sm);
-}
-
-.btn-lg {
-    padding: 0.75rem 2rem;
-    font-size: 1rem;
-    border-radius: var(--radius-lg);
-    font-weight: var(--font-weight-semibold);
-}
-
-/* Brand button — ProtVar navy, used for primary CTA */
-.btn-brand {
-    background: var(--color-brand-solid);
-    color: white;
-    border-color: var(--color-brand);
-}
-
-/* flat: darkens on hover, no lift or glow */
-.btn-brand:hover:not(:disabled) {
-    background: var(--color-brand-solid-dark);
-    border-color: var(--color-brand-dark);
-}
-
-.btn-brand:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
-}
-
-/* Primary Button */
 .btn-primary {
-    background: var(--color-primary);
-    color: white;
-    border-color: var(--color-primary);
+    background: var(--color-brand-solid);
+    border-color: var(--color-brand-solid);
+    color: var(--color-text-on-solid);
 }
 
 .btn-primary:hover:not(:disabled) {
-    background: var(--color-primary-dark);
-    border-color: var(--color-primary-dark);
+    background: var(--color-brand-solid-dark);
+    border-color: var(--color-brand-solid-dark);
+    color: var(--color-text-on-solid);
 }
 
-.btn-primary:active:not(:disabled) {
-    transform: translateY(1px);
+/* disabled primary: a quiet grey fill, not a faded blue that reads as broken */
+.btn-primary:disabled {
+    background: var(--color-bg-tertiary);
+    border-color: var(--color-border-light);
+    color: var(--color-text-tertiary);
+    opacity: 1;
 }
 
-/* Secondary Button */
 .btn-secondary {
     background: var(--color-bg-elevated);
-    color: var(--color-text-primary);
-    border-color: var(--color-border-dark);
+    border-color: var(--color-border-medium);
 }
 
-/* quiet hover: a grey wash, no colour change */
 .btn-secondary:hover:not(:disabled) {
-    background: var(--color-bg-tertiary);
-    border-color: var(--color-border-dark);
-}
-
-/* Reset/Clear Button */
-.btn-reset {
-    background: var(--color-gray-200);
-    color: var(--color-text-secondary);
-    border-color: var(--color-gray-500);
-}
-
-.btn-reset:hover:not(:disabled) {
-    background: var(--color-gray-300);
-    border-color: var(--color-gray-600);
-    color: var(--color-text-primary);
-}
-
-/* ============================================
-   ICON BUTTON
-   ============================================ */
-
-/* Toolbar tools (View, Share, Save, Legends): one outlined style, the same size as the primary button beside them */
-.tool-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-xs);
-    padding: var(--spacing-sm) var(--spacing-md);
-    border: 1px solid var(--color-border-medium);
-    border-radius: var(--radius-md);
-    background: var(--color-bg-primary);
-    color: var(--color-text-secondary);
-    font: inherit;
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.2;
-    cursor: pointer;
-    transition: border-color var(--transition-base), color var(--transition-base), background var(--transition-base);
-}
-
-.tool-btn:hover:not(:disabled) {
     border-color: var(--color-brand-light);
     color: var(--color-brand);
 }
 
-.tool-btn.active {
-    border-color: var(--color-brand-lighter);
-    background: var(--color-brand-lightest);
-    color: var(--color-brand);
-}
-
-.tool-btn:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-}
-
-.icon-btn {
-    background: var(--color-bg-elevated);
-    border: 1px solid var(--color-border-dark);
-    border-radius: var(--radius-md);
-    padding: 6px 10px;
-    cursor: pointer;
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-lg);
-    transition: all var(--transition-base);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-}
-
-.icon-btn:hover {
+.btn-ghost:hover:not(:disabled) {
     background: var(--color-bg-tertiary);
     color: var(--color-text-primary);
 }
 
-.icon-btn:active {
-    transform: scale(0.95);
+.btn-danger:hover:not(:disabled) {
+    background: var(--color-danger-bg);
+    border-color: var(--color-danger-accent);
+    color: var(--color-danger-fg);
 }
 
-.icon-btn:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-    border-radius: var(--radius-md);
+@media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
 }
 
-.icon-btn i {
-    display: block;
-}
-
-/* Danger modifier — trash / destructive actions */
-.icon-btn-danger:hover {
-    background: rgba(220, 53, 69, 0.08);
-    border-color: var(--color-danger);
-    color: var(--color-danger);
+.btn[aria-pressed="true"] {
+    background: var(--color-brand-lightest);
+    border-color: var(--color-brand-lighter);
+    color: var(--color-brand);
 }
 
 /* ============================================
@@ -265,55 +165,6 @@
 }
 
 /* ============================================
-   TABLE ACTION BUTTONS
-   ============================================ */
-
-.table-action-btn {
-    background: var(--color-bg-elevated);
-    border: 1px solid var(--color-border-dark);
-    border-radius: var(--radius-sm);
-    padding: 6px 12px;
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
-    color: var(--color-text-secondary);
-    cursor: pointer;
-    transition: all var(--transition-base);
-}
-
-.table-action-btn:hover {
-    background: var(--color-primary);
-    border-color: var(--color-primary);
-    color: white;
-}
-
-.table-action-btn:active {
-    transform: translateY(1px);
-}
-
-.table-action-btn.btn-zoom {
-    background: var(--color-primary);
-    border-color: var(--color-primary);
-    color: white;
-}
-
-.table-action-btn.btn-zoom:hover {
-    background: var(--color-primary-dark);
-    border-color: var(--color-primary-dark);
-}
-
-.table-action-btn.btn-reset {
-    background: var(--color-gray-200);
-    border-color: var(--color-gray-500);
-    color: var(--color-text-secondary);
-}
-
-.table-action-btn.btn-reset:hover {
-    background: var(--color-gray-300);
-    border-color: var(--color-gray-600);
-    color: var(--color-text-primary);
-}
-
-/* ============================================
    EXPANDABLE TEXT TOGGLE BUTTON
    ============================================ */
 
@@ -353,46 +204,15 @@
         padding: 5px 10px;
     }
 
-    .icon-btn {
-        font-size: var(--font-size-base);
-    }
-
     .show-btn {
         font-size: var(--font-size-sm);
         padding: 5px 10px;
-    }
-
-    .table-action-btn {
-        padding: 5px 10px;
-        font-size: var(--font-size-xs);
     }
 }
 
 /* ============================================
    DARK MODE SUPPORT
    ============================================ */
-
-:root[data-theme="dark"] .btn-secondary {
-        background: var(--color-bg-secondary);
-        color: var(--color-text-primary);
-        border-color: var(--color-border-light);
-}
-
-:root[data-theme="dark"] .btn-secondary:hover:not(:disabled) {
-        background: var(--color-bg-tertiary);
-}
-
-:root[data-theme="dark"] .icon-btn {
-        background: var(--color-bg-secondary);
-        border-color: var(--color-border-light);
-        color: var(--color-text-secondary);
-}
-
-:root[data-theme="dark"] .icon-btn:hover {
-        background: var(--color-bg-tertiary);
-        border-color: var(--color-primary);
-        color: var(--color-primary);
-}
 
 :root[data-theme="dark"] .show-btn {
         border-color: var(--color-border-medium);
@@ -415,43 +235,10 @@
         color: var(--color-primary);
 }
 
-:root[data-theme="dark"] .table-action-btn {
-        background: var(--color-bg-primary);
-        border-color: var(--color-border-medium);
-        color: var(--color-text-secondary);
-}
-
-:root[data-theme="dark"] .table-action-btn:hover {
-        background: var(--color-primary);
-        border-color: var(--color-primary);
-        color: white;
-}
-
 :root[data-theme="dark"] .expandable-text-toggle {
         color: var(--color-primary);
 }
 
 :root[data-theme="dark"] .expandable-text-toggle:hover {
         color: var(--color-primary-light);
-}
-
-/* ============================================
-   EXAMPLE / CHIP BUTTON
-   Search page example snippets — .example-tag
-   Pill shape, brand-tinted at rest, solid brand fill on hover.
-   Defined here for reference; styles live in search-page.css
-   because they co-locate with the search layout.
-   ============================================ */
-
-/* ============================================
-   DISABLED STATE HELPER
-   Applied by Button.tsx when loading or disabled.
-   ============================================ */
-
-.button-disabled,
-.button-disabled:hover,
-.button-disabled:focus {
-    opacity: 0.5;
-    cursor: not-allowed;
-    pointer-events: none;
 }

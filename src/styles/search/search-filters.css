@@ -388,32 +388,6 @@
    APPLY BUTTON
    ============================================ */
 
-.apply-button {
-    background: var(--color-brand-solid);
-    color: white;
-    border: none;
-    padding: 0.55rem 1.1rem;
-    border-radius: var(--radius-md);
-    font-weight: var(--font-weight-semibold);
-    cursor: pointer;
-    transition: all var(--transition-base);
-    font-size: var(--font-size-sm);
-}
-
-.apply-button:hover:not(:disabled) {
-    background: var(--color-brand-solid-dark);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(10, 83, 148, 0.3);
-}
-
-.apply-button:disabled {
-    background: var(--color-border-dark);
-    cursor: not-allowed;
-    opacity: 0.6;
-    transform: none;
-    box-shadow: none;
-}
-
 /* ============================================
    FOCUS STATES
    ============================================ */
@@ -421,7 +395,6 @@
 /* :focus-visible — outline shows for keyboard nav, not on mouse click.
    Inset (negative offset) so the container's overflow:hidden never clips it. */
 .filter-button:focus-visible,
-.apply-button:focus-visible,
 .filter-header:focus-visible,
 .radio-label input[type="radio"]:focus-visible,
 .checkbox-label input[type="checkbox"]:focus-visible {
@@ -499,14 +472,9 @@
 
 @media (prefers-reduced-motion: reduce) {
     .filter-button,
-    .apply-button,
     .filter-header,
     .filter-header .filter-chevron {
         transition: none;
-    }
-
-    .apply-button:hover:not(:disabled) {
-        transform: none;
     }
 }
 
@@ -720,20 +688,6 @@
 
 .search-filters--rail .apply-button {
     width: 100%;
-    padding: 0.45rem 0.75rem;
-    font-size: var(--font-size-xs);
-    border-radius: var(--radius-md);
-}
-
-.search-filters--rail .apply-button:hover:not(:disabled) {
-    transform: none;
-    box-shadow: none;
-}
-
-.search-filters--rail .apply-button:disabled {
-    background: var(--color-bg-tertiary);
-    color: var(--color-text-tertiary);
-    opacity: 1;
 }
 
 /* sections: space, no rules */

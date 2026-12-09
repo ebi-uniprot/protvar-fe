@@ -16,6 +16,7 @@ import {STORE_DOWNLOADS, STORE_HISTORY} from '../../../constants/storage'
 import { Icon } from '../../elements/Icon';
 import {appConfig} from '../../../config'
 import { Badge } from "../../elements/Badge";
+import { Button } from "../../elements/Button";
 
 type Tab = 'history' | 'downloads'
 
@@ -54,7 +55,7 @@ function HistoryTab() {
       <div className="activity-list-header">
         <span>{records.length} entr{records.length === 1 ? 'y' : 'ies'}</span>
         {records.length > 1 && (
-          <button className="icon-btn icon-btn-danger" onClick={handleDeleteAll}><Icon name="trash" /> Delete all</button>
+          <Button size="sm" danger onClick={handleDeleteAll}><Icon name="trash" /> Delete all</Button>
         )}
       </div>
       <div className="table-scroll">
@@ -91,14 +92,14 @@ function HistoryTab() {
                       <NavLink to={record.url} className="activity-result-link">
                         {record.name ?? record.id}
                       </NavLink>
-                      <Icon name="pencil" className="icon-btn" onClick={() => setEditingId(record.id)} />
+                      <Button variant="ghost" size="sm" icon title="Rename" onClick={() => setEditingId(record.id)}><Icon name="pencil" /></Button>
                     </span>
                   )}
                 </td>
                 <td className="col-center">
                   <ShareLink url={`${APP_URL}${record.url}`} />
                   <Spaces count={2} />
-                  <button className="icon-btn icon-btn-danger" title="Delete" onClick={() => handleDelete(record.id)}><Icon name="trash" /></button>
+                  <Button size="sm" icon danger title="Delete" onClick={() => handleDelete(record.id)}><Icon name="trash" /></Button>
                 </td>
               </tr>
             ))}
@@ -187,7 +188,7 @@ function DownloadsTab() {
           <div className="activity-list-header">
             <span>{downloads.length} download{downloads.length !== 1 ? 's' : ''}</span>
             {downloads.length > 1 && (
-              <button className="icon-btn icon-btn-danger" onClick={handleDeleteAll}><Icon name="trash" /> Delete all</button>
+              <Button size="sm" danger onClick={handleDeleteAll}><Icon name="trash" /> Delete all</Button>
             )}
           </div>
           <div className="table-scroll">
@@ -222,7 +223,7 @@ function DownloadsTab() {
                         ) : (
                           <span className="activity-name-cell" onClick={() => setEditingId(dl.id)}>
                             {dl.jobName || <i>Unnamed</i>}
-                            <Icon name="pencil" className="icon-btn" />
+                            <Button variant="ghost" size="sm" icon title="Rename"><Icon name="pencil" /></Button>
                           </span>
                         )}
                       </td>
@@ -260,20 +261,18 @@ function DownloadsTab() {
                         )}
                       </td>
                       <td className="col-center">
-                        <button
-                          className="icon-btn"
+                        <Button size="sm" icon
                           title="Download file"
                           disabled={dl.status !== 'ready'}
                           onClick={() => downloadFile(dl.fileUrl)}
-                        ><Icon name="download" /></button>
+                        ><Icon name="download" /></Button>
                         <Spaces count={2} />
                         <ShareLink url={dl.fileUrl} disabled={dl.status !== 'ready'} />
                         <Spaces count={2} />
-                        <button
-                          className="icon-btn icon-btn-danger"
+                        <Button size="sm" icon danger
                           title="Delete"
                           onClick={() => handleDelete(dl.id)}
-                        ><Icon name="trash" /></button>
+                        ><Icon name="trash" /></Button>
                       </td>
                     </tr>
                   )
@@ -342,11 +341,10 @@ function GroupedView() {
                         {dl.size && dl.size > 0 ? ` · ${humanFileSize(dl.size)}` : ''}
                       </span>
                       {dl.status === 'ready' && (
-                        <button
-                          className="icon-btn"
+                        <Button size="sm" icon
                           title="Download"
                           onClick={() => downloadFile(dl.fileUrl)}
-                        ><Icon name="download" /></button>
+                        ><Icon name="download" /></Button>
                       )}
                       <span className="grouped-download-date">
                         {getRelativeTime(parseDateString(dl.requestedAt))}
@@ -403,12 +401,11 @@ function RetentionBanner() {
         <Icon name="info-circle" /> Submitted entries are kept for{' '}
         <strong>90 days</strong>; download files for <strong>30 days</strong>.
       </span>
-      <button
-        className="icon-btn"
+      <Button size="sm" variant="ghost" icon
         title="Don't show this again"
         onClick={dismiss}
         aria-label="Dismiss retention notice"
-      ><Icon name="x-lg" /></button>
+      ><Icon name="x-lg" /></Button>
     </div>
   )
 }

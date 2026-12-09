@@ -1,5 +1,6 @@
 import { Message, MessageType } from "../../../types/MappingResponse";
 import Tool from "../../elements/Tooltip";
+import { Button } from "../../elements/Button";
 
 // Notes (BE messages) on an input that has result rows: a corner marker on its first row, and a
 // one-line note row under it when opened. Inputs without rows keep their own message row (MsgRow).
@@ -62,9 +63,9 @@ export function NotesBar({ counts, showAll, onToggle }: {
       {parts}
       <span className="notes-scope">on this page</span>
       {counts.warn + counts.info > 0 && (
-        <button className="btn btn-secondary btn-sm" onClick={onToggle} aria-pressed={showAll}>
+        <Button size="sm" onClick={onToggle} pressed={showAll}>
           {showAll ? 'Hide all notes' : 'Show all notes'}
-        </button>
+        </Button>
       )}
     </div>
   );

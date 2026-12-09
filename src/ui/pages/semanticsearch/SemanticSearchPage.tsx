@@ -11,6 +11,7 @@ import PageHelp from '../../components/help/PageHelp';
 import { Icon } from '../../elements/Icon';
 import {appConfig} from '../../../config'
 import { Badge, BadgeTone } from "../../elements/Badge";
+import { Button } from "../../elements/Button";
 
 const PAGE_SIZE = 10;
 const DEFAULT_MODEL = 'qwen3';
@@ -127,9 +128,9 @@ function ResultCard({ result, onView }: { result: GroupedResult; onView: (acc: s
         })}
       </div>
       <div className="protein-card-footer">
-        <button className="btn btn-secondary view-variants-btn" onClick={() => onView(result.accession)}>
+        <Button className="view-variants-btn" onClick={() => onView(result.accession)}>
           View variants <Icon name="arrow-right" />
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -342,12 +343,11 @@ function SemanticSearchPageContent() {
           )}
 
           {!loading && hasMore && (
-            <button
-              className="btn btn-secondary load-more-btn"
+            <Button className="load-more-btn"
               onClick={() => setPage(p => p + 1)}
             >
               Load more results
-            </button>
+            </Button>
           )}
           {loading && page > 0 && (
             <div className="search-state">

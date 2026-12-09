@@ -44,6 +44,7 @@ import SearchFilters, {
 } from "../../components/search/SearchFilters";
 import { Icon } from '../../elements/Icon';
 import { PUBLIC_URL } from '../../../config';
+import { Button, buttonClass } from "../../elements/Button";
 
 const INVALID_PAGE = `The requested page number is invalid or out of range. Displaying page ${DEFAULT_PAGE} by default.`
 const INVALID_PAGE_SIZE = `The specified page size is invalid. Using the default page size of ${DEFAULT_PAGE_SIZE} instead.`
@@ -675,8 +676,8 @@ function ResultPageContent({ mode: modeProp, queryType, idType }: ResultPageProp
         <h4 className="error-page-title">{loadError.title}</h4>
         <p className="error-page-text">{loadError.text}</p>
         <div className="error-page-actions">
-          <button className="btn btn-primary" onClick={() => window.location.reload()}>Try again</button>
-          <button className="btn btn-secondary" onClick={() => navigate(HOME)}>Back to search</button>
+          <Button variant="primary" onClick={() => window.location.reload()}>Try again</Button>
+          <Button onClick={() => navigate(HOME)}>Back to search</Button>
         </div>
       </div>
     );
@@ -696,7 +697,7 @@ function ResultPageContent({ mode: modeProp, queryType, idType }: ResultPageProp
               : "We couldn't find any matching variant data. Try a different search."}
         </p>
         <div className="error-page-actions">
-          <button className="btn btn-primary" onClick={() => navigate(HOME)}>Back to search</button>
+          <Button variant="primary" onClick={() => navigate(HOME)}>Back to search</Button>
         </div>
       </div>
     );
@@ -766,23 +767,22 @@ function ResultPageContent({ mode: modeProp, queryType, idType }: ResultPageProp
         </div>
         <div className="result-table-toolbar__tools">
           {/* one style for the tools; Download stays the primary action */}
-          <button type="button" className="tool-btn" title="Layout, columns and colours"
+          <Button title="Layout, columns and colours"
                   onClick={() => appState.updateState("drawer", <ColumnChooser layout={layout} onLayoutChange={changeLayout} />)}>
             <Icon name="sliders" /> View
-          </button>
-          <ShareLink url={shareUrl} linkText="Share" className="tool-btn" />
+          </Button>
+          <ShareLink url={shareUrl} linkText="Share" className={buttonClass()} />
           {isBrowseIdentifier && (
-            <button type="button" className={`tool-btn${isSaved ? ' active' : ''}`}
+            <Button pressed={isSaved}
                     title={isSaved ? 'Saved to history' : 'Save to history'} onClick={handleSaveBrowse}>
               <Icon name={isSaved ? 'bookmark-fill' : 'bookmark'} /> {isSaved ? 'Saved' : 'Save'}
-            </button>
+            </Button>
           )}
-          <button type="button" className="tool-btn" title="Colour legends"
+          <Button title="Colour legends"
                   onClick={() => appState.updateState("drawer", <LegendContent />)}>
             <Icon name="circle-half" /> Legends
-          </button>
-          <button
-            className="btn btn-brand"
+          </Button>
+          <Button variant="primary"
             title="Download results"
             onClick={() => appState.updateState("drawer",
               <DownloadPanel
@@ -795,7 +795,7 @@ function ResultPageContent({ mode: modeProp, queryType, idType }: ResultPageProp
                 result={isQueryMode ? undefined : data ?? undefined} />)}
           >
             <Icon name="download" /> Download
-          </button>
+          </Button>
         </div>
       </div>
     )}

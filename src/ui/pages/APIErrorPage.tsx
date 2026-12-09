@@ -3,6 +3,7 @@ import { CONTACT, HOME } from '../../constants/BrowserPaths';
 import DefaultPageLayout from '../layout/DefaultPageLayout';
 import { useNoindex } from '../../hooks/useNoindex';
 import { Icon } from '../elements/Icon';
+import { buttonClass } from "../elements/Button";
 
 const APIErrorContent = () => {
   useNoindex();
@@ -17,7 +18,7 @@ const APIErrorContent = () => {
       if it keeps happening.
     </p>
     <div className="error-page-actions">
-      <Link to={HOME} className="btn btn-primary">Back to search</Link>
+      <Link to={HOME} className={buttonClass({ variant: 'primary' })}>Back to search</Link>
     </div>
   </div>
   );

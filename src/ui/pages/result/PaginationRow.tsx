@@ -4,6 +4,7 @@ import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE, PERMITTED_PAGE_SIZES } from '../../../
 import { PagedMappingResponse } from '../../../types/PagedMappingResponse';
 import { effectiveTotalPages, isTotalCapped, isTotalUnknown } from '../../../utills/PaginationFormat';
 import { Icon } from '../../elements/Icon';
+import { Button } from "../../elements/Button";
 
 interface PaginationRowProps {
   loading: boolean;
@@ -58,12 +59,12 @@ function PaginationRow({ loading, data }: PaginationRowProps) {
   return (
     <div className="pagination-row">
       <div className="pagination-nav">
-        <button className="btn btn-secondary btn-sm" onClick={() => changePage(1)} disabled={atFirst}>
+        <Button size="sm" icon onClick={() => changePage(1)} disabled={atFirst}>
           <Icon name="chevron-double-left" />
-        </button>
-        <button className="btn btn-secondary btn-sm" onClick={() => changePage(data!.page - 1)} disabled={atFirst}>
+        </Button>
+        <Button size="sm" icon onClick={() => changePage(data!.page - 1)} disabled={atFirst}>
           <Icon name="chevron-left" />
-        </button>
+        </Button>
         <span
           className="pagination-info"
           title={
@@ -76,23 +77,21 @@ function PaginationRow({ loading, data }: PaginationRowProps) {
             : unknown ? `Page ${data.page}`
             : `${data.page} / ${totalPages}${capped ? '+' : ''}`}
         </span>
-        <button
-          className="btn btn-secondary btn-sm"
+        <Button size="sm" icon
           onClick={() => changePage(data!.page + 1)}
           disabled={atLast}
           title={atLast ? lastHint : undefined}
         >
           <Icon name="chevron-right" />
-        </button>
+        </Button>
         {!unknown && (
-          <button
-            className="btn btn-secondary btn-sm"
+          <Button size="sm" icon
             onClick={() => changePage(totalPages!)}
             disabled={atLast}
             title={atLast ? lastHint : undefined}
           >
             <Icon name="chevron-double-right" />
-          </button>
+          </Button>
         )}
       </div>
       <select

@@ -1,6 +1,7 @@
 import React, {useContext, useEffect, useState} from "react";
 import {AppContext} from "../../App";
 import { Icon } from '../../elements/Icon';
+import { Button } from "../../elements/Button";
 
 export const SideDrawer = () => {
   const state = useContext(AppContext)
@@ -33,22 +34,20 @@ export const SideDrawer = () => {
       {/* Drawer */}
       <div className={`side-drawer ${state.drawer ? 'open' : ''}`} style={{width}}>
         <div className="drawer-header">
-          <button
-            className="btn btn-secondary"
+          <Button icon
             onClick={handleToggleWidth}
             title={width === '50%' ? 'Expand drawer' : 'Collapse drawer'}
           >
             <Icon name={width === '50%' ? 'arrows-angle-expand' : 'arrows-angle-contract'} />
             {width === '50%' ? 'Expand' : 'Collapse'}
-          </button>
-          <button
-            className="btn btn-secondary"
+          </Button>
+          <Button icon
             onClick={() => state.updateState("drawer", undefined)}
             title="Close drawer"
           >
             <Icon name="x-lg" />
             Close
-          </button>
+          </Button>
         </div>
 
         <div className="drawer-content">

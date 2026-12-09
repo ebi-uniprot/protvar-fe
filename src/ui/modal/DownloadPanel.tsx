@@ -1,5 +1,5 @@
 import {useCallback, useContext, useMemo, useState} from 'react';
-import Button from '../elements/form/Button';
+import { Button } from '../elements/Button';
 import {emailValidate} from '../../utills/Validator';
 import {DownloadRecord, recordFromResponse} from "../../types/DownloadRecord";
 import Notify from "../elements/Notify";
@@ -252,10 +252,10 @@ export function DownloadPanel(props: DownloadPanelProps) {
       </div>
 
       <div className="dp-actions">
-        <Button onClick={handleSubmit} className="btn btn-primary">
+        <Button variant="primary" onClick={handleSubmit}>
           Generate
         </Button>
-        <Button onClick={() => appState.updateState("drawer", undefined)} className="btn btn-secondary">
+        <Button onClick={() => appState.updateState("drawer", undefined)}>
           Cancel
         </Button>
       </div>

@@ -4,6 +4,7 @@ import { useResultColumns } from "./useResultColumns";
 import ViewSwitch, { LayoutSwitch } from "./ViewSwitch";
 import { ResultLayout } from "../../../types/UserPrefs";
 import { AppContext } from "../../App";
+import { Button } from "../../elements/Button";
 
 const GROUPS: { group: ColumnGroup; title: string }[] = [
   { group: 'genomic', title: 'Genomic' },
@@ -45,7 +46,7 @@ export default function ColumnChooser({ layout, onLayoutChange }: {
           ))}
         </div>
       ))}
-      <button className="btn btn-secondary" onClick={reset}>Reset columns</button>
+      <Button onClick={reset}>Reset columns</Button>
       <p className="column-chooser-note">Downloads include all columns unless you choose only those shown.</p>
       <strong className="column-chooser-section">Colours</strong>
       <label className="toggle-switch" title="Toggle between standardised and original source colours">

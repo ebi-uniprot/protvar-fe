@@ -7,21 +7,9 @@
 
 /* ── CopyButton (HelpCopyButton.tsx) ─────────────────────────────────────── */
 
-.help-copy-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.15rem 0.5rem;
-    font-size: 0.75rem;
-    background: var(--color-bg-primary);
-    color: var(--color-text-secondary);
-    border: 1px solid var(--color-border-medium);
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-}
-
-.help-copy-btn--copied {
-    color: var(--color-success);
+.help-copy-btn--copied,
+.help-copy-btn--copied:hover:not(:disabled) {
+    color: var(--color-success-fg);
 }
 
 /* ── CommandBlock (HelpCommandBlock.tsx) ─────────────────────────────────── */

@@ -9,6 +9,7 @@ import {ShareLink} from "../../components/common/ShareLink";
 import {STORE_HISTORY} from "../../../constants/storage";
 import { Icon } from '../../elements/Icon';
 import { ArrowRight } from 'lucide-react';
+import { Button } from "../../elements/Button";
 
 // The sidebar shows only the latest few, so it never needs to scroll; the rest are on the History page
 const MAX_RECENT = 3
@@ -59,11 +60,10 @@ const RecentActivity = () => {
             </span>
             <div className="map-item-options">
               <ShareLink url={`${APP_URL}${record.url}`} />
-              <button
+              <Button size="sm" icon danger
                 title="Delete"
-                className="icon-btn icon-btn-danger"
                 onClick={() => handleDelete(record.id)}
-              ><Icon name="trash" /></button>
+              ><Icon name="trash" /></Button>
             </div>
           </li>
         ))}

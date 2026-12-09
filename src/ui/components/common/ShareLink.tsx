@@ -12,6 +12,7 @@ import React, {useContext} from "react";
 import {APP_URL, AppContext} from "../../App";
 import {useLocation, useSearchParams} from "react-router";
 import { Icon } from '../../elements/Icon';
+import { buttonClass } from '../../elements/Button';
 import { buildAnnotationParam, parseAnnotationKey, setAnnotationParam } from '../../pages/result/annotationUrl';
 
 interface ShareLinkProps {
@@ -27,7 +28,7 @@ enum ShareType {
 
 export const ShareLink = (props: {url: string, linkText?: string, disabled?: boolean, className?: string}) => {
   const state = useContext(AppContext)
-  return <button type="button" className={props.className ?? 'icon-btn'} title="Copy a link to share"
+  return <button type="button" className={props.className ?? buttonClass({ icon: true, size: 'sm' })} title="Copy a link to share"
             disabled={props.disabled}
             onClick={() => {
           navigator.clipboard?.writeText(props.url).catch(() => {});   // the panel shows the link anyway
@@ -47,7 +48,7 @@ export const ShareAnnotationIcon = (props: {annotation: string, withText?: boole
     const shareUrl = `${APP_URL}${location.pathname}?${searchParams.toString()}`
     navigator.clipboard?.writeText(shareUrl).catch(() => {});
     state.updateState("drawer", <ShareContent shareUrl={shareUrl} title={``} />)
-  }} className={props.withText ? 'annotation-share' : 'icon-btn'}><Icon name="share" />{props.withText && ' Share'}</button>
+  }} className={props.withText ? 'annotation-share' : buttonClass({ icon: true, size: 'sm' })}><Icon name="share" />{props.withText && ' Share'}</button>
 }
 
 const ShareContent = (props: ShareLinkProps) => {

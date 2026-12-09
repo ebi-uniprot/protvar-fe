@@ -10,6 +10,7 @@ import {
 import FilterChips from "./FilterChips";
 import RangeSlider from "./RangeSlider";
 import { Icon } from '../../elements/Icon';
+import { Button } from "../../elements/Button";
 
 export interface SearchFilterParams {
   // Variant Type
@@ -279,9 +280,9 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
           {/* Update Results — top-right of the panel */}
           {onApply && (
             <div className="filter-panel-actions">
-              <button className="apply-button" onClick={onApply} disabled={loading || !hasPendingChanges}>
+              <Button variant="primary" className="apply-button" onClick={onApply} disabled={loading || !hasPendingChanges}>
                 <Icon name="arrow-clockwise" /> {loading ? 'Loading…' : 'Update'}
-              </button>
+              </Button>
             </div>
           )}
 
