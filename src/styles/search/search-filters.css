@@ -363,7 +363,7 @@
 .filter-header:focus-visible,
 .radio-label input[type="radio"]:focus-visible,
 .checkbox-label input[type="checkbox"]:focus-visible {
-    outline: 2px solid var(--color-brand-light);
+    outline: var(--focus-ring);
     outline-offset: -2px;
 }
 

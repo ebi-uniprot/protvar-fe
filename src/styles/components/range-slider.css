@@ -37,8 +37,8 @@
     border-color: var(--color-border-dark);
 }
 
-.range-slider__reset:focus {
-    outline: 2px solid var(--color-brand-light);
+.range-slider__reset:focus-visible {
+    outline: var(--focus-ring);
     outline-offset: 2px;
 }
 

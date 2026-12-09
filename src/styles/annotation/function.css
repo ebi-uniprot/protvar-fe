@@ -462,7 +462,7 @@
 
 /* Focus ring */
 .toggle-switch input:focus-visible + .toggle-track {
-    outline: 2px solid var(--color-primary);
+    outline: var(--focus-ring);
     outline-offset: 2px;
 }
 

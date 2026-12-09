@@ -43,6 +43,7 @@
     --color-brand-solid: #0A5394;
     --color-brand-solid-dark: #084073;
     --color-brand-light: #4a90b8;
+    --focus-ring: 2px solid var(--color-brand);   /* keyboard focus, everywhere (outline + 2px offset) */
     --color-brand-lighter: #8fc4dc;
     --color-brand-lightest: #e8f0f7;
     --color-brand-gradient: var(--color-brand-logo);   /* flat now; name kept for existing uses */

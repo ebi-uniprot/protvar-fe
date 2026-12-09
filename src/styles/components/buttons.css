@@ -34,7 +34,7 @@
 }
 
 .btn:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: var(--focus-ring);
     outline-offset: 2px;
 }
 
@@ -143,7 +143,7 @@
 }
 
 .segmented > button:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: var(--focus-ring);
     outline-offset: -2px;
 }
 
@@ -182,7 +182,7 @@
 }
 
 .chip:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: var(--focus-ring);
     outline-offset: 2px;
 }
 
@@ -231,7 +231,7 @@
 }
 
 .pubmed-btn:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: var(--focus-ring);
     outline-offset: 2px;
 }
 
@@ -259,8 +259,8 @@
     text-decoration: underline;
 }
 
-.expandable-text-toggle:focus {
-    outline: 2px solid var(--color-primary);
+.expandable-text-toggle:focus-visible {
+    outline: var(--focus-ring);
     outline-offset: 2px;
     border-radius: 2px;
 }

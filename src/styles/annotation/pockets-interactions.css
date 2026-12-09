@@ -222,8 +222,8 @@
     text-decoration: underline;
 }
 
-.view-structure-button:focus {
-    outline: 2px solid var(--color-primary);
+.view-structure-button:focus-visible {
+    outline: var(--focus-ring);
     outline-offset: 2px;
     border-radius: var(--radius-sm);
 }

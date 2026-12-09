@@ -39,7 +39,7 @@
 .card--interactive:hover { border-color: var(--color-brand-lighter); }
 
 .card--interactive:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: var(--focus-ring);
     outline-offset: 2px;
 }
 
