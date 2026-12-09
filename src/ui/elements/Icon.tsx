@@ -6,13 +6,15 @@ import {
   Clipboard, Clock, Code, Compass, Contrast, CornerDownLeft, Cpu, ArrowDownToLine, Ellipsis,
   FileText, FlaskConical, Funnel, Grid3x3, Hourglass, Info, Link, List, LucideIcon,
   Mail, MapPin, Maximize2, Minimize2, Minus, Moon, Network, Notebook, NotebookText,
-  Pause, Pencil, Play, Plus, Quote, Radar, Rocket, RotateCcw, RotateCw, Search, Share2,
+  PanelLeftClose, PanelLeftOpen, Pause, Pencil, Play, Plus, Quote, Radar, Rocket, RotateCcw, RotateCw, Search, Share2,
   SlidersHorizontal, Sparkles, Square, Sun, Table, Tag, Trash2, TriangleAlert, Users,
   X, ZoomIn,
 } from 'lucide-react';
 
 // Bootstrap Icons name (without the bi- prefix) -> Lucide icon
 const ICONS: Record<string, LucideIcon> = {
+  'panel-left-close': PanelLeftClose,
+  'panel-left-open': PanelLeftOpen,
   'activity': Activity,
   'arrow-clockwise': RotateCw,
   'arrow-counterclockwise': RotateCcw,

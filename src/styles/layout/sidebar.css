@@ -54,7 +54,13 @@
 }
 
 .sidebar-rail-toggle i {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-lg);
+}
+
+/* open: the close-panel icon sits at the sidebar's right edge, by the content it gives room to */
+.sidebar.expanded .sidebar-rail-toggle {
+    justify-content: flex-end;
+    padding-right: var(--spacing-md);
 }
 
 /* ============================================

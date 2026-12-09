@@ -99,7 +99,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           title={isExpanded ? 'Collapse sidebar' : 'Expand sidebar'}
           aria-label={isExpanded ? 'Collapse sidebar' : 'Expand sidebar'}
         >
-          <Icon name={isExpanded ? 'chevron-left' : 'chevron-right'} />
+          <Icon name={isExpanded ? 'panel-left-close' : 'panel-left-open'} />
         </button>
 
         <nav className="sidebar-nav">
