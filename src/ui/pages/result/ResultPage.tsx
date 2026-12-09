@@ -746,7 +746,7 @@ function ResultPageContent({ mode: modeProp, queryType, idType }: ResultPageProp
   };
   const resultsBody = noMatches ? (
     <div className="result-empty">
-      <Icon name="funnel" className="result-empty__icon" aria-hidden="true" />
+      <Icon name="list-filter" className="result-empty__icon" aria-hidden="true" />
       <p className="result-empty__title">No variants match these filters</p>
       <p className="result-empty__text">
         {subject && !isFilterOnly

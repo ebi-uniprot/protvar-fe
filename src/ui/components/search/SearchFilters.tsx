@@ -257,12 +257,12 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
         // the whole header hides the panel, like the sidebar's top bar
         <button type="button" className="filter-header filter-header--rail" onClick={onCollapse}
                 disabled={!onCollapse} title="Hide filters">
-          <span><Icon name="funnel" />Filters</span>
-          {onCollapse && <Icon name="panel-left-close" className="filter-rail-collapse" />}
+          <span><Icon name="list-filter" />Filters</span>
+          {onCollapse && <Icon name="chevron-left" className="filter-rail-collapse" />}
         </button>
       ) : (
         <button className="filter-header" onClick={toggleExpanded} aria-expanded={isExpanded}>
-          <span><Icon name="funnel" />Filters</span>
+          <span><Icon name="list-filter" />Filters</span>
           <Icon name={isExpanded ? 'chevron-down' : 'chevron-right'} className="filter-chevron" />
         </button>
       )}
