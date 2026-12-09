@@ -5,7 +5,7 @@
  * structures come from the bundled SDF assets via residueSdfUrl.
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { ResidueViewer } from './residueViewer';
+import { ResidueViewer, releaseCanvas } from './residueViewer';
 import { residueSdfUrl } from './residueSdf';
 import { Icon } from '../../../elements/Icon';
 
@@ -81,6 +81,12 @@ export default function AminoAcidCompare({
     // spin read via closure on mount; later changes handled by the effect below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [refCode, altCode]);
+
+  // Give the canvases' WebGL contexts back when they leave the page (not on a residue change: same canvases)
+  useEffect(() => {
+    const canvases = [refCanvas.current, altCanvas.current];
+    return () => canvases.forEach(c => { if (c && !c.isConnected) releaseCanvas(c); });
+  });
 
   useEffect(() => {
     const vs = viewersRef.current;

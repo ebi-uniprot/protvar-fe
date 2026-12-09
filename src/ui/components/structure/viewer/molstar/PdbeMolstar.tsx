@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "pdbe-molstar/build/pdbe-molstar-component";
 import "pdbe-molstar/build/pdbe-molstar-light.css";
 import Loader from "../../../../elements/Loader";
@@ -23,6 +23,13 @@ interface PdbeMolstarProps {
 const PdbeMolstar = ({ selected, pdbeRef, legend, controls, overlay }: PdbeMolstarProps) => {
   const bg = viewerBgColor();
   let pdbeComponent = <Loader />;
+
+  // The element doesn't dispose its viewer when removed, so its WebGL context would linger (browsers allow
+  // ~16 per page; later viewers then fail with "WebGL does not seem to be available"). Dispose once it's gone.
+  useEffect(() => {
+    const el = pdbeRef.current;
+    return () => { if (el && !el.isConnected) el.viewerInstance?.plugin?.dispose?.(); };
+  });
 
   if ("pdbId" in selected) {
     pdbeComponent = (

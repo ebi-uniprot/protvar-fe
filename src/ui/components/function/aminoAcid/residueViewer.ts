@@ -10,6 +10,16 @@
  */
 import type { GLViewer } from '3dmol';
 
+// Each viewer's WebGL context, so it can be given back when the canvas leaves the page: browsers allow ~16
+// live contexts per page, and an unreleased one lingers until GC, starving later viewers (Mol*: "WebGL does
+// not seem to be available").
+const contexts = new WeakMap<HTMLCanvasElement, WebGLRenderingContext | WebGL2RenderingContext>();
+
+export function releaseCanvas(canvas: HTMLCanvasElement): void {
+  contexts.get(canvas)?.getExtension('WEBGL_lose_context')?.loseContext();
+  contexts.delete(canvas);
+}
+
 export class ResidueViewer {
   private viewer: GLViewer | null = null;
   // Initial framing (the SDFs are pre-aligned to a canonical pose), for reset.
@@ -25,6 +35,9 @@ export class ResidueViewer {
       backgroundAlpha: 0,
     });
     if (!this.viewer) throw new Error('Could not initialise the 3D viewer.');
+    // the context 3Dmol made (getContext returns the existing one; the other type gives null)
+    const gl = canvas.getContext('webgl2') ?? canvas.getContext('webgl');
+    if (gl) contexts.set(canvas, gl);
   }
 
   async load(url: string): Promise<void> {
