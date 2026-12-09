@@ -9,8 +9,7 @@ import CoLocatedVariantDetails from "./coLocated/CoLocatedVariantDetails";
 import AssociatedDiseases from "./common/AssociatedDiseases";
 import XRefList, { isSingleBaseChange } from "./common/XRefList";
 import PopulationFrequencyDetails from "./common/PopulationFrequencyDetails";
-import { Icon } from '../../elements/Icon';
-import { Badge } from "../../elements/Badge";
+import { useReportRichness } from "../common/RichData";
 
 interface PopulationDataProps {
   annotation: string
@@ -34,6 +33,7 @@ function PopulationData(props: PopulationDataProps) {
   };
 
   const dataRichness = calculateDataRichness(poApiData);
+  useReportRichness(dataRichness);
 
   useEffect(() => {
     getPopulationData(populationObservationsUri).then(response => {
@@ -87,13 +87,6 @@ function PopulationData(props: PopulationDataProps) {
 
   return (
     <div className="annotation-data-container">
-      {/* Rich data: kept for now (the panel's heading is gone; the tab names the panel) */}
-      <div className="annotation-intro">
-        <span className="annotation-desc">Co-located variants and disease associations</span>
-        {dataRichness > 0.7 && (
-          <Badge tone="brand" className="data-richness-badge" title={`Data richness: ${(dataRichness * 100).toFixed(0)}%`}><Icon name="check-circle-fill" /> Rich data</Badge>
-        )}
-      </div>
 
           <div className="annotation-grid">
             {/* Left Column: Submitted Variant */}

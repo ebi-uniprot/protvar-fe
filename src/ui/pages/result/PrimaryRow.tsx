@@ -21,6 +21,7 @@ import { pangolinAttr, pangolinDetail } from "../../components/function/predicti
 import { amScoreAttr, formatAMScore } from "../../components/function/prediction/AlphaMissensePred";
 import { formatPopEveScore, getPopEveColor, getPopEveClass, POPEVE_SCORE_ATTR } from "../../components/function/prediction/PopEvePred";
 import LoaderRow from "./LoaderRow";
+import { RichDataBadge, RichnessReport } from "../../components/common/RichData";
 import ChevronDownIcon from "../../../images/chevron-down.svg?react";
 import ChevronUpIcon from "../../../images/chevron-up.svg?react";
 import { EmptyElement } from "../../../constants/ConstElement";
@@ -360,6 +361,10 @@ export function AnnotationPanels({
   const dismissHint = () => { sessionStorage.setItem(EXPLORE_HINT_KEY, '1'); setHintDismissed(true); };
   useEffect(() => { if (isOpen) localStorage.setItem(EXPLORE_HINT_KEY, '1'); }, [isOpen]);
 
+  // "Rich data": reported by the open panel, shown in its tab bar
+  const [richness, setRichness] = useState(0);
+  useEffect(() => setRichness(0), [annotationExpanded]);
+
   const enspMap = new Map<string, string[]>();
   isoform.transcripts?.forEach(({ ensp, enst }) => {
     if (!enspMap.has(ensp)) enspMap.set(ensp, []);
@@ -405,6 +410,7 @@ export function AnnotationPanels({
               })}
             </div>
             <div className="annotation-tabs-actions">
+              <RichDataBadge richness={richness} />
               {openType && (
                 <button type="button" className="annotation-help" title={`Help: ${ANNOTATIONS[openType].name}`}
                         onClick={() => appState.updateState('drawer', <HelpContent name={ANNOTATIONS[openType].help} />)}>
@@ -425,6 +431,7 @@ export function AnnotationPanels({
               </button>
             </div>
           </div>
+          <RichnessReport.Provider value={setRichness}>
           <Suspense fallback={<LoaderRow />}>
             {populationKey === annotationExpanded && (
               <PopulationData
@@ -459,6 +466,7 @@ export function AnnotationPanels({
               />
             )}
           </Suspense>
+          </RichnessReport.Provider>
         </div>
       )}
     </>

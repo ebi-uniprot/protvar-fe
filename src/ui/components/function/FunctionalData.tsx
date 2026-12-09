@@ -12,8 +12,7 @@ import { filterFeaturesByPosition } from './utils/featureUtils';
 import {useStructureNavigation} from "../../../hooks/useStructureNavigation";
 import {NoAnnotationData} from "../common/NoAnnotationData";
 import {Comment} from "../../../types/Comment";
-import { Icon } from '../../elements/Icon';
-import { Badge } from "../../elements/Badge";
+import { useReportRichness } from "../common/RichData";
 
 export interface FunctionalDataProps {
   annotation: string
@@ -60,6 +59,7 @@ function FunctionalData(props: FunctionalDataProps) {
   };
 
   const dataRichness = calculateDataRichness(apiData);
+  useReportRichness(dataRichness);
 
   useEffect(() => {
     getFunctionalData(referenceFunctionUri, referencePredictionUri).then(response => {
@@ -92,13 +92,6 @@ function FunctionalData(props: FunctionalDataProps) {
 
   return (
     <div className="annotation-data-container">
-      {/* Rich data: kept for now (the panel's heading is gone; the tab names the panel) */}
-      <div className="annotation-intro">
-        <span className="annotation-desc">Residue annotations and protein features</span>
-        {dataRichness > 0.7 && (
-          <Badge tone="brand" className="data-richness-badge" title={`Data richness: ${(dataRichness * 100).toFixed(0)}%`}><Icon name="check-circle-fill" /> Rich data</Badge>
-        )}
-      </div>
       <div className="annotation-content">
         <div className="functional-annotations-grid">
           <ResidueColumn
