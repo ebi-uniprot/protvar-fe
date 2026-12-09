@@ -1,9 +1,11 @@
 import DefaultPageLayout from "../layout/DefaultPageLayout";
 import React, {useEffect} from "react";
 import EMBLLogo from "../../images/EMBL_logo.svg.png";
+import EMBLLogoDark from "../../images/EMBL_logo-dark.png";
 import OTLogo from "../../images/open-targets-logo.png";
 import OTLogoDark from "../../images/open-targets-logo-dark.png";
 import UniprotLogo from "../../images/uniprot-logo.svg";
+import UniprotLogoDark from "../../images/uniprot-logo-dark.svg";
 import EnsemblLogo from "../../images/ensembl-wordmark.svg";
 import EnsemblLogoDark from "../../images/ensembl-wordmark-dark.svg";
 import VEPLogo from "../../images/ensembl-vep.svg";
@@ -12,22 +14,30 @@ import ThemedImg from "../elements/ThemedImg";
 import PDBeLogo from "../../images/pdbe-logo.png";
 import CADDLogo from "../../images/cadd-logo.png";
 import EVELogo from "../../images/eve-logo.svg";
+import EVELogoDark from "../../images/eve-logo-dark.svg";
 import GoogleDMLogo from "../../images/dm-logo.png";
 import FoldXLogo from "../../images/FoldX-logo.png";
+import FoldXLogoDark from "../../images/FoldX-logo-dark.png";
 import CrossMapLogo from "../../images/crossmap.png";
 import CosmicLogo from "../../images/cosmic.png";
+import CosmicLogoDark from "../../images/cosmic-dark.png";
 import MolstarLogo from "../../images/molstar.png";
+import MolstarLogoDark from "../../images/molstar-dark.png";
 import NCBILogo from "../../images/ncbi-logo.svg";
 import NCBILogoDark from "../../images/ncbi-logo-dark.svg";
 import VarSiteLogo from "../../images/VarSiteLogo.png";
+import VarSiteLogoDark from "../../images/VarSiteLogo-dark.png";
 import DecipherLogo from "../../images/decipher.png";
 import DecipherLogoDark from "../../images/decipher-dark.png";
 import Missense3DLogo from "../../images/missense3d-logo.png";
+import Missense3DLogoDark from "../../images/missense3d-logo-dark.png";
 import AlphaFillLogo from "../../images/alphafill-logo.svg";
 import GnomadLogo from "../../images/gnomad-logo.svg";
+import GnomadLogoDark from "../../images/gnomad-logo-dark.svg";
 import UKFGLogo from "../../images/ukfg-logo.svg";
 import UKFGLogoDark from "../../images/ukfg-logo-dark.svg";
 import PopEVELogo from "../../images/popeve-logo.png";
+import PopEVELogoDark from "../../images/popeve-logo-dark.png";
 import {ExtLink} from "../components/common/Link";
 import {StatsGrid} from "./release/Statistics";
 import {
@@ -69,7 +79,7 @@ interface AckTool { name: string; url: string; logo?: string; logoDark?: string;
 
 const ACK_GROUPS: { title: string; tools: AckTool[] }[] = [
   { title: "Genome & mapping", tools: [
-    { name: "UniProt", url: UNIPROT_HOME_URL, logo: UniprotLogo },
+    { name: "UniProt", url: UNIPROT_HOME_URL, logo: UniprotLogo, logoDark: UniprotLogoDark },
     { name: "Ensembl", url: ENSEMBL_HOME_URL, logo: EnsemblLogo, logoDark: EnsemblLogoDark },
     { name: "Ensembl VEP", url: ENSEMBL_VEP_URL, logo: VEPLogo, logoDark: VEPLogoDark },
     { name: "NCBI", url: NCBI_URL, logo: NCBILogo, logoDark: NCBILogoDark, links: [
@@ -78,8 +88,8 @@ const ACK_GROUPS: { title: string; tools: AckTool[] }[] = [
     { name: "CrossMap", url: CROSSMAP_URL, logo: CrossMapLogo },
   ]},
   { title: "Population & clinical", tools: [
-    { name: "gnomAD", url: GNOMAD_HOME_URL, logo: GnomadLogo },
-    { name: "COSMIC", url: COSMIC_HOME_URL, logo: CosmicLogo },
+    { name: "gnomAD", url: GNOMAD_HOME_URL, logo: GnomadLogo, logoDark: GnomadLogoDark },
+    { name: "COSMIC", url: COSMIC_HOME_URL, logo: CosmicLogo, logoDark: CosmicLogoDark },
     { name: "DECIPHER", url: DECIPHER_URL, logo: DecipherLogo, logoDark: DecipherLogoDark },
   ]},
   { title: "Variant effect predictions", tools: [
@@ -89,18 +99,18 @@ const ACK_GROUPS: { title: string; tools: AckTool[] }[] = [
       { label: "Fold", url: ALPHAFOLD_HOME_URL },
     ]},
     { name: "CADD", url: CADD_HOME_URL, logo: CADDLogo, caption: true },
-    { name: "EVE", url: EVE_URL, logo: EVELogo },
-    { name: "popEVE", url: POPEVE_HOME_URL, logo: PopEVELogo },
+    { name: "EVE", url: EVE_URL, logo: EVELogo, logoDark: EVELogoDark },
+    { name: "popEVE", url: POPEVE_HOME_URL, logo: PopEVELogo, logoDark: PopEVELogoDark },
     { name: "ESM1b", url: ESM1B_PAPER_URL },
     { name: "Pangolin", url: PANGOLIN_INFO_URL },
   ]},
   { title: "Structure", tools: [
     { name: "PDBe", url: PDBE_URL, logo: PDBeLogo, caption: true },
     { name: "AlphaFill", url: ALPHAFILL_HOME_URL, logo: AlphaFillLogo },
-    { name: "Missense3D", url: MISSENSE3D_HOME_URL, logo: Missense3DLogo },
-    { name: "FoldX", url: FOLDX_URL, logo: FoldXLogo },
-    { name: "VarSite", url: VARSITE_URL, logo: VarSiteLogo, caption: true },
-    { name: "Mol*", url: MOLSTAR_URL, logo: MolstarLogo },
+    { name: "Missense3D", url: MISSENSE3D_HOME_URL, logo: Missense3DLogo, logoDark: Missense3DLogoDark },
+    { name: "FoldX", url: FOLDX_URL, logo: FoldXLogo, logoDark: FoldXLogoDark },
+    { name: "VarSite", url: VARSITE_URL, logo: VarSiteLogo, logoDark: VarSiteLogoDark, caption: true },
+    { name: "Mol*", url: MOLSTAR_URL, logo: MolstarLogo, logoDark: MolstarLogoDark },
   ]},
 ];
 
@@ -207,7 +217,7 @@ function AboutPageContent() {
         <p>ProtVar is funded by</p>
         <div className="about-funder-logos">
           <ExtLink url={EMBL_DE_URL} title="EMBL">
-            <img src={EMBLLogo} loading="lazy" alt="EMBL" className="about-funder-logo" />
+            <ThemedImg light={EMBLLogo} dark={EMBLLogoDark} alt="EMBL" className="about-funder-logo" />
           </ExtLink>
           <ExtLink url={OPEN_TARGETS_URL} title="Open Targets">
             <ThemedImg light={OTLogo} dark={OTLogoDark} alt="Open Targets" className="about-funder-logo" />

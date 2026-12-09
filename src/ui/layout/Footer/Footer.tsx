@@ -8,6 +8,7 @@ import EMBLEBILogo from '../../../images/embl-ebi-logo.svg';
 import openTargetsLogo from '../../../images/open-targets-logo.png';
 import openTargetsLogoDark from '../../../images/open-targets-logo-dark.png';
 import uniprotLogo from '../../../images/uniprot-logo.svg';
+import uniprotLogoDark from '../../../images/uniprot-logo-dark.svg';
 import ensemblLogo from '../../../images/ensembl-wordmark.svg';
 import ensemblLogoDark from '../../../images/ensembl-wordmark-dark.svg';
 import vepLogo from '../../../images/ensembl-vep.svg';
@@ -44,7 +45,7 @@ const Footer: React.FC = () => {
           <p className="partners-heading">In collaboration with our partners</p>
           <div className="partner-logos">
             <ExtLink url={UNIPROT_HOME_URL} title="UniProt">
-              <img src={uniprotLogo} loading="lazy" alt="UniProt" className="collaborator-img" />
+              <ThemedImg light={uniprotLogo} dark={uniprotLogoDark} alt="UniProt" className="collaborator-img" />
             </ExtLink>
             <ExtLink url={OPEN_TARGETS_URL} title="Open Targets">
               <ThemedImg light={openTargetsLogo} dark={openTargetsLogoDark} alt="Open Targets" className="collaborator-img" />

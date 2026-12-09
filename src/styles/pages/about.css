@@ -162,6 +162,12 @@
     opacity: 1;
 }
 
+/* dark: no muting, which only sinks the logos into the page */
+:root[data-theme="dark"] .about-ack-logo img {
+    filter: none;
+    opacity: 1;
+}
+
 /* no logo: the name stands in for it */
 .about-ack-name {
     font-weight: 600;
