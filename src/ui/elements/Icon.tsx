@@ -6,7 +6,7 @@ import {
   Clipboard, Clock, Code, Compass, Contrast, CornerDownLeft, Cpu, ArrowDownToLine, Ellipsis,
   FileText, FlaskConical, Funnel, Grid3x3, Hourglass, Info, Link, List, LucideIcon,
   Mail, MapPin, Maximize2, Minimize2, Minus, Moon, Network, Notebook, NotebookText,
-  Pause, Pencil, Play, Plus, Quote, Radar, Rocket, RotateCcw, RotateCw, Search, Share2,
+  Pause, Pencil, Play, Plus, Quote, Rocket, RotateCcw, RotateCw, Search, Share2,
   SlidersHorizontal, Sparkles, Square, Sun, Table, Tag, Trash2, TriangleAlert, Users,
   X, ZoomIn,
 } from 'lucide-react';
@@ -83,7 +83,6 @@ const ICONS: Record<string, LucideIcon> = {
   'question-circle': CircleHelp,
   'question-circle-fill': CircleHelp,
   'quote': Quote,
-  'radar': Radar,
   'robot': Bot,
   'rocket-takeoff': Rocket,
   'rocket-takeoff-fill': Rocket,

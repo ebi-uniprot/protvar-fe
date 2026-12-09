@@ -16,7 +16,6 @@ import {AmScore, TranslatedSequence} from "../../../../types/MappingResponse";
 import {Missense3dPred} from "./Missense3dPred";
 import {usePredictionHighlight} from "../../../../hooks/usePredictionHighlight";
 import {PredictionWrapper} from "./PredictionWrapper";
-import {PredictionRadar} from "./PredictionRadar";
 import {PredictionStrips} from "./PredictionStrips";
 import { Icon } from '../../../elements/Icon';
 
@@ -44,7 +43,7 @@ export interface PredictionProps {
 export const Prediction = (props: PredictionProps) => {
   const state = useContext(AppContext);
   const { highlightedPrediction } = usePredictionHighlight();
-  const [view, setView] = useState<'chart' | 'radar' | 'table'>('table');
+  const [view, setView] = useState<'chart' | 'table'>('table');
 
   const hasScores = !!(
     props.functionalData.conservScore ||
@@ -63,8 +62,7 @@ export const Prediction = (props: PredictionProps) => {
       {hasScores && (
         <Segmented label="Predictions view" className="prediction-view-switch" value={view} onChange={setView}
                    options={[{ id: 'table', label: <><Icon name="table" /> Table</> },
-                             { id: 'chart', label: <><Icon name="bar-chart" /> Chart<sup><Icon name="flask" title="Experimental feature" /></sup></> },
-                             { id: 'radar', label: <><Icon name="radar" /> Radar</> }]} />
+                             { id: 'chart', label: <><Icon name="bar-chart" /> Chart</> }]} />
       )}
 
       {view === 'chart' && <PredictionStrips
@@ -80,16 +78,6 @@ export const Prediction = (props: PredictionProps) => {
         m3dPred={props.functionalData.m3dPred}
       />}
 
-      {view === 'radar' && <PredictionRadar
-        conservScore={props.functionalData.conservScore}
-        amScore={props.amScore}
-        caddScore={props.caddScore}
-        esmScore={props.functionalData.esmScore}
-        popEveScore={props.functionalData.popEveScore}
-        foldxs={props.functionalData.foldxs}
-        variantAA={props.variantAA}
-        m3dPred={props.functionalData.m3dPred}
-      />}
 
       {view === 'table' && <>
       {/* 1. CONSERVATION - Fundamental evolutionary context */}

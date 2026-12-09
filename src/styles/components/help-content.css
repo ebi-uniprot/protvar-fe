@@ -77,22 +77,17 @@
     margin: 0.25rem 0;
 }
 
-/* ── Radar row (PredictionsHelp pathogenic / benign comparison) ──────────── */
+/* ── Score chart examples (PredictionsHelp pathogenic / benign) ──────────── */
 
-.help-radar-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: center;
+.help-strips-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 1rem 2rem;
     margin: 1rem 0;
 }
 
-.help-radar-item {
-    text-align: center;
-}
-
-.help-radar-label {
-    margin-top: 0.25rem;
-    font-size: 0.8rem;
+.help-strips-label {
+    margin: 0 0 0.25rem;
+    font-weight: var(--font-weight-semibold);
     color: var(--color-text-secondary);
 }

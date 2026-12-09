@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 import { Link } from 'react-router';
 import { AppContext } from '../../../App';
 import { HELP } from '../../../../constants/BrowserPaths';
-import { PredictionRadar } from '../../function/prediction/PredictionRadar';
+import { PredictionStrips } from '../../function/prediction/PredictionStrips';
 import { CONSERV_SCORE_ATTR } from '../../function/prediction/ConservPred';
 import { AM_SCORE_ATTR } from '../../function/prediction/AlphaMissensePred';
 import { AVI_SCORE_ATTR } from "../../function/prediction/AviScorePred";
@@ -17,8 +17,6 @@ import { POCKET_CONFIDENCE_BANDS, INTERACTION_CONFIDENCE_BANDS } from '../../fun
 import { LegendCategories } from '../../common/LegendCategories';
 import { AFConfidenceLegend } from '../../structure/alphafoldConfidence';
 import {PUBMED_URL} from "../../../../constants/ExternalUrls";
-import { Icon } from '../../../elements/Icon';
-import { Badge } from "../../../elements/Badge";
 
 const PATHOGENIC_EXAMPLE = {
   conservScore:  { score: 0.93 },
@@ -80,7 +78,7 @@ export const PredictionsHelp: React.FC = () => {
 
       <h2>Contents</h2>
       <ol>
-        <li><Link to={`${HELP}#predictions:radar`}>Score Radar</Link></li>
+        <li><Link to={`${HELP}#predictions:chart`}>Score chart</Link></li>
         <li><Link to={`${HELP}#predictions:conservation`}>Conservation</Link></li>
         <li><Link to={`${HELP}#predictions:pathogenicity`}>Pathogenicity Predictions</Link>
           <ul>
@@ -105,38 +103,41 @@ export const PredictionsHelp: React.FC = () => {
 
       <hr />
 
-      <h2 id="predictions:radar">
-        ProtVar Score Radar{' '}
-        <Badge tone="violet" className="pv-badge--super">
-          <Icon name="flask" /> experimental
-        </Badge>
-      </h2>
+      <h2 id="predictions:chart">ProtVar score chart</h2>
       <p>
-        A radar chart summarises all available prediction scores for a variant in a single view.
-        Each axis represents one tool; the further a point extends from the centre, the more
-        evidence for pathogenicity that tool provides.
+        The <strong>Chart</strong> view of the Predictions panel puts every available score for a variant
+        on one page, so you can see at a glance whether the tools agree.
       </p>
 
-      <div className="help-radar-row">
-        <div className="help-radar-item">
-          <PredictionRadar {...PATHOGENIC_EXAMPLE} size={160} />
-          <p className="help-radar-label">Likely pathogenic</p>
+      <div className="help-strips-row">
+        <div className="help-strips-item">
+          <p className="help-strips-label">Likely pathogenic</p>
+          <PredictionStrips {...PATHOGENIC_EXAMPLE} />
         </div>
-        <div className="help-radar-item">
-          <PredictionRadar {...BENIGN_EXAMPLE} size={160} />
-          <p className="help-radar-label">Likely benign</p>
+        <div className="help-strips-item">
+          <p className="help-strips-label">Likely benign (popEVE not available)</p>
+          <PredictionStrips {...BENIGN_EXAMPLE} />
         </div>
       </div>
 
       <ul>
         <li>
-          <strong>Fill colour</strong> is the average of the standardised colours across all available
-          scores. Variants where most tools agree on pathogenicity pull the colour toward red; variants
-          scoring as benign across tools pull it toward blue. Mixed signals produce intermediate hues.
+          <strong>Pathogenicity predictors</strong> (AlphaMissense, CADD, ESM-1b, popEVE) each get a track on
+          the tool's own scale, shaded benign / uncertain / pathogenic. The tracks are stretched so every
+          tool's cut-offs fall on the same two lines: a dot left of the first line is that tool's benign
+          call, right of the second its pathogenic call. Hover a row to see the tool's cut-offs.
         </li>
         <li>
-          <strong>Grey axis labels</strong> indicate that a particular score is not available for this
-          variant.
+          <strong>The summary line</strong> counts the calls of the predictors that have a score
+          ("3 of 4 predictors call pathogenic"). A predictor without a score is listed as
+          <em> not available</em>, never as a low score.
+        </li>
+        <li>
+          <strong>Other evidence</strong> (AVI rank, Pangolin splicing, conservation, FoldX, Missense3D) is
+          shown on plain scales and is not counted: these are not pathogenicity calls on their own.
+        </li>
+        <li>
+          Dots use the same colours as the table, and follow the standardised / source colour toggle.
         </li>
       </ul>
 
