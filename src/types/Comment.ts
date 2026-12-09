@@ -29,7 +29,7 @@ export type Comment =
 
 export interface BaseComment {
   type: string; // not using CommentType here to allow any type we haven't explicitly defined in CommentType
-  //molecule: string;
+  molecule?: string; // the isoform the comment is about ("Isoform 2"), when it is not the whole protein
 
   // shared fields
   //text?: string | EvidencedString[]; // since 'text' can be a string or array of EvidencedString

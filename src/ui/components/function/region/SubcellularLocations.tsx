@@ -33,7 +33,7 @@ function getSubcellularLocation(comment: Comment) {
   const features = getActivityRegulation(comment);
 
   return (
-    <div key={locationList.join('-')} className="protein-info-detail">
+    <div className="protein-info-detail">
       {locationList.length > 0 && (
         <div className="info-row">
           <span className="info-label">Locations</span>

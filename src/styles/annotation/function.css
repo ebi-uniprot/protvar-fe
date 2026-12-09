@@ -749,6 +749,14 @@
     font-size: var(--font-size-base);
 }
 
+/* the isoform an entry is about, above it */
+.protein-info-molecule {
+    margin: 8px 0 0;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-secondary);
+}
+
 .protein-info-detail {
     padding: 8px 0;
     border-bottom: 1px solid var(--color-border-light);

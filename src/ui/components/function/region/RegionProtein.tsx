@@ -10,7 +10,17 @@ function RegionProtein(props: RegionProteinProps & {
   detailComponentGenerator: (comment: Comment) => React.JSX.Element;
 }) {
   const { expandedRegionKey, comments, toggleProteinRegion, detailComponentGenerator, title } = props;
-  const components = comments.map(detailComponentGenerator).filter(element => element !== EmptyElement);
+  // keyed by position (entries can match, e.g. one per isoform with the same locations); an isoform-specific
+  // entry is labelled with its isoform
+  const components = comments.flatMap((comment, i) => {
+    const detail = detailComponentGenerator(comment);
+    return detail === EmptyElement ? [] : [
+      <React.Fragment key={i}>
+        {comment.molecule && <p className="protein-info-molecule">{comment.molecule}</p>}
+        {detail}
+      </React.Fragment>
+    ];
+  });
 
   if (components.length <= 0) {
     return EmptyElement;

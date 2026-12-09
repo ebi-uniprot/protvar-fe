@@ -41,6 +41,7 @@ function ProteinInfoPanel(props: ProteinInfoPanelProps) {
             }
             return (
               <div key={index} className="function-entry">
+                {comment.molecule && <p className="protein-info-molecule">{comment.molecule}</p>}
                 <ExpandableText text={functionText} />
                 {evidences.length > 0 && (
                   <Evidences evidences={evidences} />
