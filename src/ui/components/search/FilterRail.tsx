@@ -30,7 +30,7 @@ const FilterRail: React.FC<FilterRailProps> = ({ activeCount, children }) => {
       </div>
       <button type="button" className="filter-rail-tab" onClick={toggle} aria-label="Show filters"
               tabIndex={collapsed ? 0 : -1}>
-        <span className="filter-rail-tab__top"><Icon name="chevron-double-right" /></span>
+        <span className="filter-rail-tab__top"><Icon name="panel-left-open" /></span>
         <span className="filter-rail-tab__label">
           <Icon name="funnel" /> Filters{activeCount ? ` (${activeCount})` : ''}
         </span>

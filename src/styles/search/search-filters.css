@@ -480,26 +480,17 @@
     background: var(--color-bg-primary);
 }
 
-.filter-header--rail {
+.filter-header--rail:disabled {
     cursor: default;
 }
 
-.filter-header--rail:hover {
-    background: none;
-}
-
+/* the panel-close icon at the header's right; the header is the button */
 .filter-rail-collapse {
-    width: 30px;
-    height: 28px;
-    border: 1px solid var(--color-border-medium);
-    border-radius: var(--radius-md);
-    background: var(--color-bg-primary);
-    color: var(--color-text-secondary);
-    cursor: pointer;
+    color: var(--color-text-tertiary);
 }
 
-.filter-rail-collapse:hover {
-    color: var(--color-text-primary);
+.filter-header--rail:hover:not(:disabled) .filter-rail-collapse {
+    color: var(--color-brand);
 }
 
 /* the scrolling body: only the sections scroll; contained (no page scroll chaining), a thin faint
@@ -612,6 +603,11 @@
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     color: var(--color-text-primary);
+}
+
+/* hover as the sidebar's top bar */
+.search-filters--rail .filter-header--rail:hover:not(:disabled) {
+    background: var(--color-brand-lightest);
 }
 
 .search-filters--rail .filter-header--rail span > .pv-icon {

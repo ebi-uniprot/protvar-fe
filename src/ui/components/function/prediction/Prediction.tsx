@@ -44,7 +44,7 @@ export interface PredictionProps {
 export const Prediction = (props: PredictionProps) => {
   const state = useContext(AppContext);
   const { highlightedPrediction } = usePredictionHighlight();
-  const [view, setView] = useState<'overview' | 'table' | 'radar'>('overview');
+  const [view, setView] = useState<'table' | 'agreement' | 'radar'>('table');
   // a prediction link (?pred=cadd) highlights a row of the table: show the table so the row is there
   useEffect(() => {
     if (highlightedPrediction) setView('table');
@@ -68,12 +68,12 @@ export const Prediction = (props: PredictionProps) => {
     <>
       {hasScores && (
         <Segmented label="Predictions view" className="prediction-view-switch" value={view} onChange={setView}
-                   options={[{ id: 'overview', label: <><Icon name="bar-chart" /> Overview</> },
-                             { id: 'table', label: <><Icon name="table" /> Table</> },
+                   options={[{ id: 'table', label: <><Icon name="table" /> Table</> },
+                             { id: 'agreement', label: <><Icon name="bar-chart" /> Agreement</> },
                              { id: 'radar', label: <><Icon name="radar" /> Radar<sup><Icon name="flask" title="Experimental feature" /></sup></> }]} />
       )}
 
-      {shown === 'overview' && <PredictionStrips
+      {shown === 'agreement' && <PredictionStrips
         conservScore={props.functionalData.conservScore}
         amScore={props.amScore}
         caddScore={props.caddScore}

@@ -222,6 +222,12 @@
 }
 
 .sidebar-menu-item .map-item-options button:hover {
+    color: var(--color-brand);
+    background: var(--color-brand-lightest);
+}
+
+/* only delete is red, as in the History page's Manage buttons */
+.sidebar-menu-item .map-item-options button.btn-danger:hover {
     color: var(--color-danger);
     background: rgba(220, 53, 69, 0.08);
 }
