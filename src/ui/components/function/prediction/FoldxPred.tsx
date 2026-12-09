@@ -6,6 +6,7 @@ import {aminoAcid3to1Letter} from "../../../../utills/Util";
 import { CopyLink } from '../../common/CopyLink';
 import React from "react";
 import { Icon } from '../../../elements/Icon';
+import { ScoreDot } from "../../../elements/Score";
 
 // Legend bands for FoldX ΔΔG — threshold at 2 kcal/mol, matching FoldxPredIcon.
 // No separate non-std colour: FoldX has always used the standardised palette.
@@ -48,7 +49,7 @@ function FoldxPredIcon(props: { foldx?: Foldx }) {
     const color = props.foldx.foldxDdg >= 2 ? STD_PATHOGENIC_COLOR : STD_BENIGN_COLOR
     const text = props.foldx.foldxDdg >= 2 ? 'likely to be destabilising' : 'unlikely to be destabilising'
     return <div>
-      <Icon name="circle-fill" style={{color: color}} />
+      <ScoreDot color={color} />
       <Spaces/>{text}
     </div>
   }

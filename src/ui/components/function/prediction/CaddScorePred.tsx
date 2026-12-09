@@ -4,6 +4,7 @@ import Spaces from "../../../elements/Spaces";
 import { CopyLink } from '../../common/CopyLink';
 import React from "react";
 import { Icon } from '../../../elements/Icon';
+import { ScoreDot } from "../../../elements/Score";
 
 const PRECISION: number = 1 // dp
 
@@ -37,7 +38,7 @@ function CADDIcon(props: { cadd?: string, stdColor: boolean }) {
   let caddAttr = caddScoreAttr(props.cadd)
   if (caddAttr) {
     return <div>
-      <Icon name="circle-fill" style={{color: (props.stdColor ? caddAttr.stdColor : caddAttr.color)}} />
+      <ScoreDot color={(props.stdColor ? caddAttr.stdColor : caddAttr.color)} />
       <Spaces/>{caddAttr.text}
     </div>
   }

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Icon } from '../../elements/Icon';
+import { ScoreDot } from "../../elements/Score";
 
 // Score-category legend used in both the legend drawer (LegendContent) and
 // the predictions help (PredictionsHelp). One row per item: marker · range
@@ -36,7 +37,7 @@ export const LegendCategories: React.FC<{
           {attr.icon ? (
             <Icon name={attr.icon} className={attr.iconClass} />
           ) : (
-            <Icon name="circle-fill" style={{ color: dotColor }} />
+            <ScoreDot color={dotColor} />
           )}
           {attr.range ? <em className="legend-category-range">{attr.range}</em> : <span />}
           <span>{attr.text}</span>

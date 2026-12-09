@@ -9,6 +9,7 @@ import {
 import { CopyLink } from '../../common/CopyLink';
 import React from "react";
 import { Icon } from '../../../elements/Icon';
+import { ScoreDot } from "../../../elements/Score";
 
 export const CONSERV_SCORE_ATTR: PredictionCategory[] = [
   {color: '#732faf', stdColor: STD_COLOR_GRADIENT.rgbAt(0).toHexString(),     text: 'very low',    range: '0–0.15',   tip: 'Very low conservation = 0-0.15' },
@@ -42,7 +43,7 @@ function ConservPredIcon(props: { conserv?: ConservScore, stdColor: boolean }) {
     const colorAtPos = colorGrad.rgbAt(props.conserv!.score).toHexString()
     const scoreAttr = conservScoreAttr(props.conserv!.score)
     return <div>
-      <Icon name="circle-fill" style={{color: colorAtPos }} />
+      <ScoreDot color={colorAtPos} />
       <Spaces/>{scoreAttr.text}
     </div>
 }

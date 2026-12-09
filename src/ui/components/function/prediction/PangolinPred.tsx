@@ -3,7 +3,7 @@ import { STD_COLOR_GRADIENT } from "./PredictionConstants";
 import { CopyLink } from '../../common/CopyLink';
 import Spaces from "../../../elements/Spaces";
 import { Pangolin } from "../../../../types/MappingResponse";
-import { Icon } from '../../../elements/Icon';
+import { ScoreDot } from "../../../elements/Score";
 
 const PRECISION: number = 2 // dp
 
@@ -41,7 +41,7 @@ export const PangolinPred = (props: { pangolin?: Pangolin, stdColor: boolean }) 
     <div>Pangolin</div>
     <div>{p.score.toFixed(PRECISION)}</div>
     <div title={`Pangolin splice prediction (max of gain and loss of splice-site usage within ±50 nt): ${detail ?? 'no change predicted'}. Significant: splice site within 2 nt and score over 0.2, or within 8 nt and over 0.8. Not a pathogenicity classification.`}>
-      <Icon name="circle-fill" style={{color: props.stdColor ? attr.stdColor : attr.color}} />
+      <ScoreDot color={props.stdColor ? attr.stdColor : attr.color} />
       <Spaces/>{attr.text}{detail && <small> ({detail})</small>}
     </div>
     <CopyLink predictionType="pangolin" />

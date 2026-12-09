@@ -50,3 +50,18 @@
 
 /* "Experimental" marker next to a heading */
 .pv-badge--super { vertical-align: super; margin-left: 0.4em; }
+
+/* ============================================
+   SCORE DOT (Score.tsx): a band-coloured dot beside a score; same box as a 1em icon
+   ============================================ */
+
+.score-dot {
+    display: inline-block;
+    width: 0.72em;
+    height: 0.72em;
+    margin: 0 0.14em;
+    border-radius: 50%;
+    background: var(--score-bg, currentColor);   /* no colour given: the text colour, like the old icon */
+    vertical-align: -0.05em;
+    flex-shrink: 0;
+}

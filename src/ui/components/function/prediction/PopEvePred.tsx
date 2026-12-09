@@ -6,6 +6,7 @@ import { CopyLink } from '../../common/CopyLink';
 import React from "react";
 import tinygradient from "tinygradient";
 import { Icon } from '../../../elements/Icon';
+import { ScoreDot } from "../../../elements/Score";
 
 /* -------------------------------------------------- */
 /* PopEve gradient colors (from original website)     */
@@ -91,7 +92,7 @@ function PopEvePredIcon(props: { popeve?: PopEveScore, stdColor: boolean }) {
     const isLowConfidence = props.popeve.gapFreq > 0.5;
     const color = props.stdColor ? POPEVE_SCORE_ATTR[cls].stdColor : getPopEveColor(props.popeve.popeve);
     return <div>
-      <Icon name="circle-fill" style={{color}} />
+      <ScoreDot color={color} />
       <Spaces/>{POPEVE_SCORE_ATTR[cls].text}{isLowConfidence && ' (low confidence)'}
     </div>
   }

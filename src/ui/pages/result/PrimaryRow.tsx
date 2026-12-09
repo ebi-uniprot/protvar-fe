@@ -16,8 +16,8 @@ import {
 import Tool from "../../elements/Tooltip";
 import { ExtLink } from "../../components/common/Link";
 import { caddScoreAttr, formatCaddScore } from "../../components/function/prediction/CaddScorePred";
-import { aviScoreAttr, AVI_SCORE_ATTR, genomeWideRank } from "../../components/function/prediction/AviScorePred";
-import { pangolinAttr, pangolinDetail, PANGOLIN_SCORE_ATTR } from "../../components/function/prediction/PangolinPred";
+import { aviScoreAttr, genomeWideRank } from "../../components/function/prediction/AviScorePred";
+import { pangolinAttr, pangolinDetail } from "../../components/function/prediction/PangolinPred";
 import { amScoreAttr, formatAMScore } from "../../components/function/prediction/AlphaMissensePred";
 import { formatPopEveScore, getPopEveColor, getPopEveClass, POPEVE_SCORE_ATTR } from "../../components/function/prediction/PopEvePred";
 import LoaderRow from "./LoaderRow";
@@ -27,6 +27,7 @@ import { EmptyElement } from "../../../constants/ConstElement";
 import { aaChangeTip, CanonicalIcon, ConsequenceBadge, getProteinName, getConsequenceFullName } from "./AlternateIsoFormRow";
 import { Gene, Isoform, VariantInput, GenomicVariant } from "../../../types/MappingResponse";
 import { ColumnGroup, ColumnId, inGroup, ResultColumn, visibleColumns } from "../../../constants/resultColumns";
+import { ScorePill } from "../../elements/Score";
 
 const StructureData   = lazy(() => import(/* webpackChunkName: "StructureData"   */ "../../components/structure/./StructureData"));
 const PopulationData  = lazy(() => import(/* webpackChunkName: "PopulationData"  */ "../../components/population/./PopulationData"));
@@ -181,15 +182,9 @@ export const getNewPrimaryRow = (
         // CADD v1.7 — empty span when no score lets the .na-badge:empty::after rule render the NA pill
         cadd: <span key="cadd" data-card-label="CADD" className="cell-cadd na-badge">
           {caddAttr && (
-            <Tool
-              className="score-box"
-              style={{ backgroundColor: stdColor ? caddAttr.stdColor : caddAttr.color }}
-              tip={`CADD ${formatCaddScore(gene.caddScore?.toString())} — ${caddAttr.text} (${caddAttr.range})`}
-            >
-              <a href={CADD_INFO_URL} target="_blank" rel="noopener noreferrer">
-                {formatCaddScore(gene.caddScore?.toString())}
-              </a>
-            </Tool>
+            <ScorePill value={formatCaddScore(gene.caddScore?.toString())} href={CADD_INFO_URL}
+                       color={stdColor ? caddAttr.stdColor : caddAttr.color}
+                       tip={`CADD ${formatCaddScore(gene.caddScore?.toString())} — ${caddAttr.text} (${caddAttr.range})`} />
           )}
         </span>,
 
@@ -197,12 +192,8 @@ export const getNewPrimaryRow = (
         avi: <span key="avi" data-card-label="AVI" className="cell-avi na-badge">
           {gene.aviScore != null && (() => {
             const attr = aviScoreAttr(gene.aviScore);
-            return <Tool className="score-box"
-                         style={{ backgroundColor: stdColor ? attr.stdColor : attr.color,
-                                  color: !stdColor && attr === AVI_SCORE_ATTR[0] ? '#2e2257' : undefined }}
-                         tip={`AVI ${gene.aviScore.toFixed(1)} — ${genomeWideRank(gene.aviScore)} (${attr.range})`}>
-              {gene.aviScore.toFixed(1)}
-            </Tool>;
+            return <ScorePill value={gene.aviScore.toFixed(1)} color={stdColor ? attr.stdColor : attr.color}
+                              tip={`AVI ${gene.aviScore.toFixed(1)} — ${genomeWideRank(gene.aviScore)} (${attr.range})`} />;
           })()}
         </span>,
 
@@ -211,12 +202,8 @@ export const getNewPrimaryRow = (
           {gene.pangolin && (() => {
             const p = gene.pangolin;
             const attr = pangolinAttr(p);
-            return <Tool className="score-box"
-                         style={{ backgroundColor: stdColor ? attr.stdColor : attr.color,
-                                  color: !stdColor && attr === PANGOLIN_SCORE_ATTR[0] ? '#0b3d39' : undefined }}
-                         tip={`Pangolin ${p.score.toFixed(2)} — ${attr.text}${pangolinDetail(p) ? ` (${pangolinDetail(p)})` : ''}`}>
-              {p.score.toFixed(2)}
-            </Tool>;
+            return <ScorePill value={p.score.toFixed(2)} color={stdColor ? attr.stdColor : attr.color}
+                              tip={`Pangolin ${p.score.toFixed(2)} — ${attr.text}${pangolinDetail(p) ? ` (${pangolinDetail(p)})` : ''}`} />;
           })()}
         </span>,
 
@@ -264,32 +251,20 @@ export const getNewPrimaryRow = (
         // popEVE
         popeve: <span key="popeve" className="cell-popeve na-badge" data-card-label="popEVE">
           {isoform.popEveScore && (
-            <Tool
-              className="score-box"
-              style={{
-                backgroundColor: stdColor
-                  ? POPEVE_SCORE_ATTR[getPopEveClass(isoform.popEveScore.popeve)].stdColor
-                  : getPopEveColor(isoform.popEveScore.popeve)
-              }}
-              tip={`popEVE ${formatPopEveScore(isoform.popEveScore)}`}
-            >
-              {formatPopEveScore(isoform.popEveScore)}
-            </Tool>
+            <ScorePill value={formatPopEveScore(isoform.popEveScore)}
+                       color={stdColor
+                         ? POPEVE_SCORE_ATTR[getPopEveClass(isoform.popEveScore.popeve)].stdColor
+                         : getPopEveColor(isoform.popEveScore.popeve)}
+                       tip={`popEVE ${formatPopEveScore(isoform.popEveScore)}`} />
           )}
         </span>,
 
         // AlphaMissense — same NA pattern as CADD
         am: <span key="am" data-card-label="AM" className="cell-am na-badge">
           {amAttr && (
-            <Tool
-              className="score-box"
-              style={{ backgroundColor: stdColor ? amAttr.stdColor : amAttr.color }}
-              tip={`AlphaMissense ${isoform.amScore?.amPathogenicity} — ${amAttr.text}`}
-            >
-              <a href={AM_INFO_URL} target="_blank" rel="noopener noreferrer">
-                {formatAMScore(isoform.amScore)}
-              </a>
-            </Tool>
+            <ScorePill value={formatAMScore(isoform.amScore)} href={AM_INFO_URL}
+                       color={stdColor ? amAttr.stdColor : amAttr.color}
+                       tip={`AlphaMissense ${isoform.amScore?.amPathogenicity} — ${amAttr.text}`} />
           )}
         </span>,
 
