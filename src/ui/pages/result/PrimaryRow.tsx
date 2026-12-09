@@ -1,5 +1,5 @@
-import React, { lazy, Suspense, useContext, useEffect, useState } from "react";
-import { Activity, BookOpen, Box, Users } from 'lucide-react';
+import React, { lazy, Suspense, useContext, useEffect, useRef, useState } from "react";
+import { Activity, BookOpen, Box, ChevronDown, Users } from 'lucide-react';
 import { AppContext } from '../../App';
 import { HelpContent } from '../../components/help/HelpContent';
 import { ShareAnnotationIcon } from '../../components/common/ShareLink';
@@ -83,6 +83,56 @@ function AnnotationButton(props: {
     >
       <AnnIcon size={18} strokeWidth={1.75} aria-hidden="true" />
     </Tool>
+  );
+}
+
+// Help for the open panel: a plain button, or "Help ▾" listing the panel's topics when it has more than one
+// (Function: Predictions, Feature ranking; Structure: Predictions), so those read as help, not navigation
+function AnnotationHelp({ type }: { type: AnnotationType }) {
+  const appState = useContext(AppContext);
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const { name, help, moreHelp } = ANNOTATIONS[type];
+  const topics: { name: string; section?: string; title: string }[] = [{ name: help, title: name }, ...moreHelp];
+  const show = (t: { name: string; section?: string }) => {
+    setOpen(false);
+    appState.updateState('drawer', <HelpContent name={t.name} section={t.section} />);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const onClick = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('mousedown', onClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onClick);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  if (topics.length === 1)
+    return (
+      <button type="button" className="annotation-help" title={`Help: ${name}`} onClick={() => show(topics[0])}>
+        <BookOpen size={15} strokeWidth={1.75} aria-hidden="true" /> Help
+      </button>
+    );
+
+  return (
+    <div className="annotation-help-menu" ref={ref}>
+      <button type="button" className="annotation-help" aria-haspopup="menu" aria-expanded={open}
+              onClick={() => setOpen(o => !o)}>
+        <BookOpen size={15} strokeWidth={1.75} aria-hidden="true" /> Help
+        <ChevronDown size={14} strokeWidth={1.75} aria-hidden="true" />
+      </button>
+      {open && (
+        <div className="annotation-help-list" role="menu" aria-label={`Help: ${name}`}>
+          {topics.map(t => (
+            <button key={t.title} type="button" role="menuitem" onClick={() => show(t)}>{t.title}</button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -411,19 +461,7 @@ export function AnnotationPanels({
             </div>
             <div className="annotation-tabs-actions">
               <RichDataBadge richness={richness} />
-              {openType && (
-                <button type="button" className="annotation-help" title={`Help: ${ANNOTATIONS[openType].name}`}
-                        onClick={() => appState.updateState('drawer', <HelpContent name={ANNOTATIONS[openType].help} />)}>
-                  <BookOpen size={15} strokeWidth={1.75} aria-hidden="true" /> Help
-                </button>
-              )}
-              {/* the tab's other help topics (Function: Predictions, Feature ranking; Structure: Predictions) */}
-              {openType && ANNOTATIONS[openType].moreHelp.map((t: { name: string; section?: string; title: string }) => (
-                <button key={t.title} type="button" className="annotation-help-link"
-                        onClick={() => appState.updateState('drawer', <HelpContent name={t.name} section={t.section} />)}>
-                  {t.title}
-                </button>
-              ))}
+              {openType && <AnnotationHelp type={openType} />}
               <ShareAnnotationIcon annotation={annotationExpanded} withText />
               <button type="button" className="annotation-tabs-close" onClick={() => toggleAnnotation(annotationExpanded)}
                       aria-label="Close annotations">

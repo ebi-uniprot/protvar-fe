@@ -20,6 +20,12 @@
     overflow-x: auto;
 }
 
+/* the panel's content starts right under the tab bar (its top margins were for the old title line) */
+.annotation-data-container > :first-child,
+.annotation-data-container > :first-child > :first-child {
+    margin-top: 0;
+}
+
 /* ============================================
    ANNOTATION CONTENT LAYOUTS
    ============================================ */
@@ -34,7 +40,6 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--spacing-xl);
-    margin: var(--spacing-xl) 0;
 }
 
 /* Structure-specific layout (tables left, viewer right) */
@@ -42,7 +47,6 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--spacing-xl);
-    margin: var(--spacing-xl) 0;
 }
 
 /* ============================================
