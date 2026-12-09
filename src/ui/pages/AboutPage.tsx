@@ -3,8 +3,11 @@ import React, {useEffect} from "react";
 import EMBLLogo from "../../images/EMBL_logo.svg.png";
 import OTLogo from "../../images/open-targets-logo.png";
 import UniprotLogo from "../../images/uniprot-logo.svg";
-import EnsemblLogo from "../../images/ensembl-logo.png";
-import VEPGif from "../../images/vep.jpeg";
+import EnsemblLogo from "../../images/ensembl-wordmark.svg";
+import EnsemblLogoDark from "../../images/ensembl-wordmark-dark.svg";
+import VEPLogo from "../../images/ensembl-vep.svg";
+import VEPLogoDark from "../../images/ensembl-vep-dark.svg";
+import ThemedImg from "../elements/ThemedImg";
 import PDBeLogo from "../../images/pdbe-logo.png";
 import CADDLogo from "../../images/cadd-logo.png";
 import EVELogo from "../../images/eve-logo.svg";
@@ -58,13 +61,13 @@ import { Card } from "../elements/Card";
 // Data & tools tiles. Caption only where the logo doesn't carry the name (`caption`),
 // or `links` when one logo stands for several resources.
 interface AckLink { label: string; url: string }
-interface AckTool { name: string; url: string; logo?: string; caption?: boolean; prefix?: string; links?: AckLink[] }
+interface AckTool { name: string; url: string; logo?: string; logoDark?: string; caption?: boolean; prefix?: string; links?: AckLink[] }
 
 const ACK_GROUPS: { title: string; tools: AckTool[] }[] = [
   { title: "Genome & mapping", tools: [
     { name: "UniProt", url: UNIPROT_HOME_URL, logo: UniprotLogo },
-    { name: "Ensembl", url: ENSEMBL_HOME_URL, logo: EnsemblLogo },
-    { name: "Ensembl VEP", url: ENSEMBL_VEP_URL, logo: VEPGif },
+    { name: "Ensembl", url: ENSEMBL_HOME_URL, logo: EnsemblLogo, logoDark: EnsemblLogoDark },
+    { name: "Ensembl VEP", url: ENSEMBL_VEP_URL, logo: VEPLogo, logoDark: VEPLogoDark },
     { name: "NCBI", url: NCBI_URL, logo: NCBILogo, links: [
       { label: "RefSeq", url: REFSEQ_HOME_URL }, { label: "dbSNP", url: DBSNP_URL }, { label: "ClinVar", url: CLINVAR_RCV_URL },
     ]},
@@ -101,7 +104,9 @@ const AckTile = ({ tool }: { tool: AckTool }) => (
   <div className="about-ack-item">
     <ExtLink url={tool.url} title={tool.name} className="about-ack-logo">
       {tool.logo
-        ? <img src={tool.logo} loading="lazy" alt={tool.name} />
+        ? tool.logoDark
+          ? <ThemedImg light={tool.logo} dark={tool.logoDark} alt={tool.name} />
+          : <img src={tool.logo} loading="lazy" alt={tool.name} />
         : <span className="about-ack-name">{tool.name}</span>}
     </ExtLink>
     {tool.logo && (tool.caption || tool.links) && (

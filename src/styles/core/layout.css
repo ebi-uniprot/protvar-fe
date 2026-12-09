@@ -18,6 +18,11 @@ body {
     background: var(--color-bg-primary);
 }
 
+/* ThemedImg: one image per theme */
+.theme-dark-only { display: none; }
+:root[data-theme="dark"] .theme-dark-only { display: inline; }
+:root[data-theme="dark"] .theme-light-only { display: none; }
+
 /* Font family */
 html, body,
 h1, h2, h3, h4, h5, h6 {

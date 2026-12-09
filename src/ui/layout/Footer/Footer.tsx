@@ -7,8 +7,11 @@ import { GA_ID } from '../../../constants/const';
 import EMBLEBILogo from '../../../images/embl-ebi-logo.svg';
 import openTargetsLogo from '../../../images/open-targets-logo.png';
 import uniprotLogo from '../../../images/uniprot-logo.svg';
-import ensemblLogo from '../../../images/ensembl-logo.png';
-import vepGif from '../../../images/vep.jpeg';
+import ensemblLogo from '../../../images/ensembl-wordmark.svg';
+import ensemblLogoDark from '../../../images/ensembl-wordmark-dark.svg';
+import vepLogo from '../../../images/ensembl-vep.svg';
+import vepLogoDark from '../../../images/ensembl-vep-dark.svg';
+import ThemedImg from '../../elements/ThemedImg';
 import pdbeLogo from '../../../images/pdbe-logo.png';
 import decipherLogo from '../../../images/decipher.png';
 import ukfgLogo from '../../../images/ukfg-logo.svg';
@@ -50,10 +53,10 @@ const Footer: React.FC = () => {
               <img src={decipherLogo} loading="lazy" alt="DECIPHER" className="collaborator-img" />
             </ExtLink>
             <ExtLink url={ENSEMBL_HOME_URL} title="Ensembl">
-              <img src={ensemblLogo} loading="lazy" alt="Ensembl" className="collaborator-img" />
+              <ThemedImg light={ensemblLogo} dark={ensemblLogoDark} alt="Ensembl" className="collaborator-img collaborator-wordmark" />
             </ExtLink>
             <ExtLink url={ENSEMBL_VEP_URL} title="Ensembl VEP">
-              <img src={vepGif} loading="lazy" alt="Ensembl VEP" className="collaborator-img" />
+              <ThemedImg light={vepLogo} dark={vepLogoDark} alt="Ensembl VEP" className="collaborator-img collaborator-wordmark" />
             </ExtLink>
             <ExtLink url={PDBE_URL} title="PDBe">
               <img src={pdbeLogo} loading="lazy" alt="PDBe" className="collaborator-img" />

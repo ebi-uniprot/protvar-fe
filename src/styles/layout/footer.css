@@ -97,6 +97,11 @@
     mix-blend-mode: multiply;
 }
 
+/* the Ensembl wordmarks are lettering only: at the logos' 32px they'd dwarf the rest */
+.collaborator-img.collaborator-wordmark {
+    height: 16px;
+}
+
 .partner-logos a:hover .collaborator-img {
     opacity: 0.75;
 }
