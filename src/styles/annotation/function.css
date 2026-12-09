@@ -170,13 +170,10 @@
    AMINO ACID MODEL SECTION
    ============================================ */
 
-.aa-model-wrapper {
+.aa-model-wrapper {   /* no card of its own: the molecules sit on the column, as the 3D canvas is transparent */
     position: relative;
     margin: 16px 0;
-    background: var(--color-bg-elevated);
-    border-radius: var(--radius-lg);
     padding: 12px 16px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 /* 3D spin/reset: small icon buttons over the viewer's top-right corner */
