@@ -595,6 +595,49 @@
     background: var(--color-brand-lightest);
 }
 
+/* the open one: its name under the icon, and a caret at the row's foot pointing into the panel */
+.annotation-btn-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.annotation-btn-wrap.active {
+    padding-bottom: 22px;       /* room for the name and the caret */
+}
+
+/* out of flow, so a longer name ("Population") doesn't widen the column and shift the table */
+.annotation-btn-name {
+    position: absolute;
+    top: 34px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* the last icon sits at the table's edge: its name runs leftwards so it isn't cut off */
+.annotation-btn-wrap:last-child .annotation-btn-name {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+.annotation-btn-wrap.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    margin-left: -6px;
+    border: 6px solid transparent;
+    border-bottom: 0;
+    border-top-color: var(--color-brand);
+}
+
 /* First row: "Explore variant: Function · Population · Structure ×" (dismissed for the page only) */
 .explore-hint {
     grid-column: 1 / -1;
@@ -669,55 +712,9 @@
     color: var(--color-text-primary);
 }
 
-/* The open panel's tab bar: the same three, as tabs, and Close */
-.annotation-tabs {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 0 16px;
-    border-bottom: 1px solid var(--color-border-light);
-}
-
-/* underline tabs, as the home page mode bar: the open one gets a 2px brand line */
-.annotation-tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    height: 40px;
-    padding: 0 12px;
-    border: 0;
-    background: none;
-    color: var(--color-text-secondary);
-    font: inherit;
-    font-size: var(--font-size-md);
-    cursor: pointer;
-}
-
-.annotation-tab:hover:not(.active) {
-    color: var(--color-text-primary);
-    box-shadow: inset 0 -2px 0 var(--color-border-medium);
-}
-
-.annotation-tab.active {
-    box-shadow: inset 0 -2px 0 var(--color-brand);
-    color: var(--color-text-primary);
-    font-weight: var(--font-weight-semibold);
-}
-
-.annotation-tab.active svg {
-    color: var(--color-brand);
-}
-
-.annotation-tablist {
-    display: flex;
-    align-items: flex-end;
-    gap: 4px;
-}
-
-/* right of the tabs: Help, Share, Close */
-.annotation-tabs-actions {
-    align-self: center;
+/* the open panel's actions, at the right of its title line (see AnnotationIntro) */
+.annotation-intro-actions {
+    margin-left: auto;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -763,8 +760,8 @@
 .annotation-intro {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 6px 12px;
     min-height: 24px;
     margin-bottom: 10px;
 }
@@ -777,7 +774,7 @@
     font-weight: var(--font-weight-semibold);
 }
 
-.annotation-tabs-close {
+.annotation-close {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -791,7 +788,7 @@
     cursor: pointer;
 }
 
-.annotation-tabs-close:hover {
+.annotation-close:hover {
     background: var(--color-bg-tertiary);
     color: var(--color-text-primary);
 }
