@@ -145,7 +145,7 @@
     border: none;
     cursor: pointer;
     padding: 1px 2px;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     color: var(--color-text-muted);
     line-height: 1;
     border-radius: var(--radius-sm);

@@ -53,7 +53,7 @@
 }
 
 .data-richness-badge i {
-    font-size: 10px;
+    font-size: var(--font-size-3xs);
 }
 
 /* ============================================
@@ -97,7 +97,7 @@
     font-weight: 600;
     color: #9b59b6;
     background: rgba(155, 89, 182, 0.1);
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     padding: 2px 6px;
     vertical-align: super;
     margin-left: 0.4em;
@@ -157,12 +157,12 @@
     .structure-badge,
     .conf-badge,
     .status-badge {
-        font-size: 10px;
+        font-size: var(--font-size-3xs);
         padding: 2px 5px;
     }
 
     .data-richness-badge {
-        font-size: 10px;
+        font-size: var(--font-size-3xs);
         padding: 2px 6px;
     }
 }

@@ -38,7 +38,7 @@
 
 .pv-toast__icon {
   flex-shrink: 0;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   margin-top: 1px;
 }
 

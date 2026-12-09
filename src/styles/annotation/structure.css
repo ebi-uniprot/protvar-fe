@@ -43,7 +43,7 @@
     border: none;
     cursor: pointer;
     color: #6b4c00;
-    font-size: 15px;
+    font-size: var(--font-size-md);
     padding: 0;
     margin-left: auto;
     flex-shrink: 0;
@@ -226,7 +226,7 @@ pdbe-molstar .msp-layout-expanded {
     gap: 4px 16px;
     padding: 2px 12px 12px;
     background: var(--color-bg-elevated);
-    font-size: 11px;
+    font-size: var(--font-size-2xs);
     color: var(--color-text-secondary);
 }
 
@@ -282,7 +282,7 @@ pdbe-molstar .msp-plugin .msp-layout-standard {
     gap: 10px;
     padding: 4px 10px;
     white-space: nowrap;
-    font-size: 11px;
+    font-size: var(--font-size-2xs);
     color: var(--color-text-secondary);
     background: var(--color-bg-elevated);
     border: 1px solid var(--color-border-light);
@@ -308,7 +308,7 @@ pdbe-molstar .msp-plugin .msp-layout-standard {
     align-items: center;
     gap: 4px;
     margin-bottom: 6px;
-    font-size: 11px;
+    font-size: var(--font-size-2xs);
     font-weight: 600;
     color: var(--color-text-tertiary);
     text-transform: uppercase;
@@ -320,9 +320,9 @@ pdbe-molstar .msp-plugin .msp-layout-standard {
     padding: 0 4px;
     background: none;
     border: none;
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     cursor: pointer;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
     line-height: 1;
     color: var(--color-text-tertiary);
 }
@@ -342,7 +342,7 @@ pdbe-molstar .msp-plugin .msp-layout-standard {
 .pae-y-axis {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
-    font-size: 10px;
+    font-size: var(--font-size-3xs);
     color: var(--color-text-tertiary);
     white-space: nowrap;
     align-self: center;
@@ -363,7 +363,7 @@ pdbe-molstar .msp-plugin .msp-layout-standard {
 }
 
 .pae-x-axis {
-    font-size: 10px;
+    font-size: var(--font-size-3xs);
     color: var(--color-text-tertiary);
     white-space: nowrap;
     letter-spacing: 0.2px;
@@ -375,7 +375,7 @@ pdbe-molstar .msp-plugin .msp-layout-standard {
 
 .structure-table-card {
     background: var(--color-bg-secondary);
-    border-radius: 8px;
+    border-radius: var(--radius-lg);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     overflow: hidden;
 }
@@ -387,7 +387,7 @@ pdbe-molstar .msp-plugin .msp-layout-standard {
     padding: 14px 20px;
     background: var(--color-primary);
     color: white;
-    font-size: 15px;
+    font-size: var(--font-size-md);
     font-weight: 600;
 }
 
@@ -422,7 +422,7 @@ pdbe-molstar .msp-plugin .msp-layout-standard {
 .structure-table th {
     padding: 10px 12px;
     text-align: left;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     font-weight: 600;
     color: var(--color-text-secondary);
     border-bottom: 2px solid var(--color-border-medium);
@@ -445,12 +445,12 @@ pdbe-molstar .msp-plugin .msp-layout-standard {
 
 .structure-table td {
     padding: 10px 12px;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--color-text-primary);
 }
 
 .structure-table td.small {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 /* Scroll to selected row */
@@ -474,9 +474,9 @@ pdbe-molstar .msp-plugin .msp-layout-standard {
 .table-action-btn {
     background: var(--color-bg-elevated);
     border: 1px solid var(--color-border-dark);
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     padding: 6px 12px;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     font-weight: 500;
     color: var(--color-text-secondary);
     cursor: pointer;
@@ -524,7 +524,7 @@ pdbe-molstar .msp-plugin .msp-layout-standard {
     padding: 40px 20px;
     text-align: center;
     color: var(--color-text-tertiary);
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 /* ============================================
@@ -546,7 +546,7 @@ pdbe-molstar .msp-plugin .msp-layout-standard {
 
     .table-action-btn {
         padding: 5px 10px;
-        font-size: 11px;
+        font-size: var(--font-size-2xs);
     }
 }
 

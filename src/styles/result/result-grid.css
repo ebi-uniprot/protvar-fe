@@ -214,10 +214,10 @@
     width: 14px;
     height: 14px;
     margin-left: 5px;
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     background: var(--color-gray-200, #e5e7eb);
     color: var(--color-text-primary);
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     font-weight: var(--font-weight-bold);
     line-height: 1;
 }
@@ -501,7 +501,7 @@
     align-items: center;
     line-height: 1;
     padding: 2px 4px;
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     flex-shrink: 0;
 }
 
@@ -791,7 +791,7 @@
     font-variant: small-caps;
     font-weight: var(--font-weight-bold);
     padding: 1px 5px;
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     letter-spacing: 0.04em;
 }
 
@@ -816,7 +816,7 @@
     line-height: 1;
     padding: 1px 3px;
     border: 1px solid var(--color-primary-light);
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     background: var(--color-primary-lightest);   /* slight tint, so it reads as a tag */
     color: var(--color-primary-light);
     white-space: nowrap;
@@ -1099,7 +1099,7 @@
 .result-card .result-row-note {
     margin: 0 12px 8px;
     border-bottom: none;
-    border-radius: 6px;
+    border-radius: var(--radius-md);
 }
 
 /* Corner triangle follows the card's rounded corner */

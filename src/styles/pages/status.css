@@ -1,6 +1,6 @@
 .status-meta {
     color: var(--color-text-secondary);
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     margin-bottom: 16px;
 }
 
@@ -10,7 +10,7 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    font-size: 11px;
+    font-size: var(--font-size-2xs);
     color: var(--color-text-tertiary);
 }
 
@@ -22,7 +22,7 @@
 
 .status-card {
     border: 1px solid var(--color-border-medium);
-    border-radius: 6px;
+    border-radius: var(--radius-md);
     padding: 12px 14px;
     background: var(--color-bg-elevated);
     display: flex;
@@ -33,11 +33,11 @@
 .status-card-name {
     font-weight: 500;
     color: var(--color-text-primary);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .status-card-hint {
-    font-size: 11px;
+    font-size: var(--font-size-2xs);
     color: var(--color-text-tertiary);
 }
 
@@ -45,7 +45,7 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     font-weight: 500;
 }
 
@@ -67,8 +67,8 @@
     border-left: 3px solid var(--color-danger);
     color: var(--color-text-secondary);
     padding: 10px 12px;
-    border-radius: 4px;
-    font-size: 13px;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
     margin: 12px 0;
 }
 

@@ -165,7 +165,7 @@
     padding: 6px 10px;
     cursor: pointer;
     color: var(--color-text-secondary);
-    font-size: 16px;
+    font-size: var(--font-size-lg);
     transition: all var(--transition-base);
     display: inline-flex;
     align-items: center;
@@ -354,7 +354,7 @@
     }
 
     .icon-btn {
-        font-size: 14px;
+        font-size: var(--font-size-base);
     }
 
     .show-btn {

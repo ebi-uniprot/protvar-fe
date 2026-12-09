@@ -26,7 +26,7 @@
 
 .search-box-icon {
     flex-shrink: 0;
-    font-size: 15px;
+    font-size: var(--font-size-md);
     line-height: 1;
     color: #52606d;
 }
@@ -167,10 +167,10 @@
 
 .search-box-panel-go kbd {
     font-family: inherit;
-    font-size: 11px;
+    font-size: var(--font-size-2xs);
     color: var(--color-text-tertiary);
     border: 1px solid var(--color-border-medium);
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     padding: 0 5px;
 }
 
@@ -183,7 +183,7 @@
 }
 
 .search-box-panel-label {
-    font-size: 11px;
+    font-size: var(--font-size-2xs);
     font-weight: var(--font-weight-semibold);
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -198,7 +198,7 @@
     background: transparent;
     color: var(--color-brand);
     font-family: var(--font-family-mono, monospace);
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     cursor: pointer;
 }
 

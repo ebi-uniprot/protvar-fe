@@ -115,6 +115,7 @@
        BORDER RADIUS
        ============================================ */
 
+    --radius-xs: 3px;
     --radius-sm: 4px;
     --radius-md: 6px;
     --radius-lg: 8px;
@@ -146,6 +147,8 @@
     /* Font Sizes — bumped +1px from the v2 overhaul scale (was 11/12/13/14/15/16/18/20).
        Multiplied by --font-scale so the AAA control resizes everything that
        uses these tokens. (Hardcoded `font-size: NNpx` rules don't scale.) */
+    --font-size-3xs: calc(10px * var(--font-scale));   /* badges and tags only */
+    --font-size-2xs: calc(11px * var(--font-scale));
     --font-size-xs: calc(12px * var(--font-scale));
     --font-size-sm: calc(13px * var(--font-scale));
     --font-size-base: calc(14px * var(--font-scale));

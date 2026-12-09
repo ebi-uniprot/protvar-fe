@@ -4,10 +4,10 @@
     transform: translate(-50%, calc(-100% - 8px));
     max-width: 260px;
     padding: 5px 8px;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     background: rgba(17, 17, 17, 0.92);
     color: #fff;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     line-height: 1.35;
     text-align: center;
     white-space: normal;

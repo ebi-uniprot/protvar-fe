@@ -108,7 +108,7 @@
    ============================================ */
 
 .content {
-    font-size: 15px;
+    font-size: var(--font-size-md);
 }
 
 /* ============================================
@@ -154,7 +154,7 @@
 
 .grid-container > div {
     text-align: center;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 /* Deployment notice (config.json "notice"): a plain strip above everything, always shown */

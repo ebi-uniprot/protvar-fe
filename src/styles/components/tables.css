@@ -48,8 +48,8 @@
     padding: 0 4px;
     background: var(--color-primary);
     color: white;
-    border-radius: 8px;
-    font-size: 10px;
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-3xs);
     font-weight: var(--font-weight-bold);
     line-height: 1;
     margin-left: 2px;
@@ -68,7 +68,7 @@
     padding: 3px 11px;
     border: 1px solid transparent;
     border-bottom-color: var(--color-border-light);
-    font-size: 10px;
+    font-size: var(--font-size-3xs);
     font-weight: var(--font-weight-semibold);
     color: var(--color-text-muted);
     text-transform: uppercase;
@@ -135,7 +135,7 @@
 }
 .structure-rows-scroll::-webkit-scrollbar-thumb {
     background: var(--color-gray-400);
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
 }
 .structure-rows-scroll::-webkit-scrollbar-thumb:hover {
     background: var(--color-gray-600);

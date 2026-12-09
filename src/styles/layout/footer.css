@@ -122,7 +122,7 @@
 .ebi-footer {
     background: var(--color-footer-bg);   /* deep navy from the brand blue (was a neutral #333) */
     color: #ccc;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 .ebi-footer-inner {

@@ -602,7 +602,7 @@
 
 .search-filters--rail .filter-rail-body::-webkit-scrollbar-thumb {
     background: var(--color-border-light);
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
 }
 
 .search-filters--rail .filter-rail-body:hover::-webkit-scrollbar-thumb {

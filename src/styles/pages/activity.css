@@ -12,7 +12,7 @@
     border-bottom: 2px solid transparent;
     margin-bottom: -2px;
     padding: 8px 16px;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     font-weight: 500;
     color: var(--color-text-secondary);
     cursor: pointer;
@@ -45,7 +45,7 @@
     border: none;
     border-right: 1px solid var(--color-border-medium);
     padding: 4px 10px;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     font-weight: 500;
     cursor: pointer;
     color: var(--color-text-secondary);
@@ -78,7 +78,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 4px 0 8px;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--color-text-secondary);
 }
 
@@ -92,7 +92,7 @@
 }
 
 .activity-table {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     width: 100%;
     border-collapse: collapse;
 }
@@ -104,7 +104,7 @@
 
 .activity-table th {
     padding: 8px 12px;
-    font-size: 11px;
+    font-size: var(--font-size-2xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.4px;
@@ -135,14 +135,14 @@
     border: 1px solid var(--color-border-medium);
     border-radius: var(--radius-sm);
     padding: 2px 6px;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     width: 100%;
     max-width: 220px;
 }
 
 .activity-type-badge {
     display: inline-block;
-    font-size: 10px;
+    font-size: var(--font-size-3xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.4px;
@@ -178,19 +178,19 @@
 }
 
 .activity-ftp-note {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--color-text-secondary);
     margin-bottom: 0.5rem;
 }
 
 .activity-error {
     color: var(--color-danger);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .activity-error-msg {
     color: var(--color-danger);
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     margin-top: 2px;
     max-width: 24rem;
     overflow: hidden;
@@ -224,7 +224,7 @@
     gap: 8px;
     padding: 10px 14px;
     background: var(--color-bg-tertiary);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .grouped-item-title {
@@ -233,7 +233,7 @@
 }
 
 .grouped-item-date {
-    font-size: 11px;
+    font-size: var(--font-size-2xs);
     color: var(--color-text-tertiary);
     white-space: nowrap;
 }
@@ -249,7 +249,7 @@
     align-items: center;
     gap: 8px;
     padding: 7px 14px 7px 24px;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     border-top: 1px solid var(--color-border-light);
 }
 
@@ -264,7 +264,7 @@
 
 .grouped-download-meta,
 .grouped-download-date {
-    font-size: 11px;
+    font-size: var(--font-size-2xs);
     color: var(--color-text-tertiary);
     white-space: nowrap;
 }
@@ -274,7 +274,7 @@
 }
 
 .grouped-orphans h6 {
-    font-size: 11px;
+    font-size: var(--font-size-2xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -291,8 +291,8 @@
     margin: 8px 0 12px;
     background: var(--color-bg-tertiary);
     border-left: 3px solid var(--color-text-tertiary);
-    border-radius: 4px;
-    font-size: 12px;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
     color: var(--color-text-secondary);
 }
 
@@ -314,7 +314,7 @@
     display: inline-block;
     width: 64px;
     height: 6px;
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     background: var(--color-border-light);
     overflow: hidden;
 }
