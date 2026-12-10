@@ -1,5 +1,18 @@
 /* PageHelp: help for the page or panel, opening topics in the help drawer */
 
+/* In a page's header row: on the right, level with the title (in a panel's tab bar it sits with Share/Close) */
+.help-menu,
+.help-menu-btn {
+    margin-left: auto;
+    align-self: flex-start;
+}
+
+.annotation-tabs-actions .help-menu,
+.annotation-tabs-actions .help-menu-btn {
+    margin-left: 0;
+    align-self: auto;
+}
+
 /* Help (one topic) or "Help ▾" (several): a quiet text button */
 .help-menu-btn {
     display: inline-flex;

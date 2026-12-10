@@ -72,13 +72,6 @@
     font-weight: var(--font-weight-semibold);
 }
 
-/* Help for this page: on the right of the form's title */
-.form-title > .help-menu,
-.form-title > .help-menu-btn {
-    margin-left: auto;
-    align-self: flex-start;
-}
-
 /* ============================================
    FORMS — one per mode: a title, a "composer" box with its controls inside, then examples.
    Explanations live in Help (the ? buttons), not on the page.
