@@ -68,12 +68,10 @@
     width: 100%;
 }
 
-/* Two short lines beside the logo, behind a thin divider (starts after the ~130px-wide logo) */
+/* Two short lines beside the logo (starts after the ~130px-wide logo); smaller and fainter, so no divider */
 .brand-tagline {
     justify-self: start;
-    margin-left: 146px;
-    padding-left: 14px;
-    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    margin-left: 150px;
     font-size: var(--font-size-xs);
     line-height: 1.35;
     color: rgba(255, 255, 255, 0.75);
