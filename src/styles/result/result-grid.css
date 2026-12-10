@@ -755,13 +755,14 @@
    ============================================ */
 
 /* GRCh37→38 lift-over badge: the isoform pills' shape (can/iso), outlined so it reads as a note on the coordinate,
-   not a category. Inline after the coordinate (in a corner, the table's edge clipped it). The tooltip gives
+   not a category. Sits in the cell's top-left corner so the coordinate keeps its full width. The tooltip gives
    the GRCh37 input as typed. */
+.cell-genomic { position: relative; overflow: visible; }
 .lift-badge {
-    display: inline-block;
-    margin-left: 6px;
-    vertical-align: 1px;
-    font-size: 0.62rem;
+    position: absolute;
+    top: -7px;
+    left: -2px;
+    font-size: 0.56rem;
     font-weight: var(--font-weight-bold);
     line-height: 1;
     padding: 1px 3px;
