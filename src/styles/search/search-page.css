@@ -435,6 +435,7 @@
     align-items: center;
     gap: 10px;
     padding: 10px 14px;
+    text-decoration: none;
     border: 0;
     border-top: 1px solid color-mix(in srgb, var(--color-border-light) 55%, transparent);
     background: var(--color-bg-primary);
@@ -451,17 +452,53 @@
 
 .question:hover {
     background: var(--color-bg-secondary);
+    text-decoration: none;
 }
 
-.question:hover .question-text {
+/* keyboard focus inside the row: the list's rounded clip would cut an outside ring */
+.question:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: -2px;
+}
+
+.question:hover .question-text > :first-child,
+.question:hover .question-text:not(:has(> span)) {
     color: var(--color-brand);
 }
 
+/* the name, then its detail; on a narrow screen the detail drops whole to the next line */
 .question-text {
     flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 10px;
+    row-gap: 2px;
+}
+
+/* a whole dataset / an across-all-proteins view: the row's kind, in the brand colour */
+.question-icon {
+    flex-shrink: 0;
+    color: var(--color-brand);
+}
+
+/* faint until the row is hovered or focused, then nudged towards where it goes */
+.question-arrow {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    opacity: 0.6;
+    transition: transform var(--transition-fast), opacity var(--transition-fast), color var(--transition-fast);
+}
+
+.question:hover .question-arrow,
+.question:focus-visible .question-arrow {
+    color: var(--color-brand);
+    opacity: 1;
+    transform: translateX(3px);
 }
 
 .question-tag {
+    flex-shrink: 0;
     color: var(--color-text-tertiary);
     font-size: var(--font-size-xs);
 }
@@ -510,7 +547,6 @@
 
 /* what the example is, after its name: smaller, secondary, the query in mono */
 .question-detail {
-    margin-left: 10px;
     color: var(--color-text-tertiary);
     font-size: var(--font-size-sm);
 }
@@ -548,40 +584,6 @@
 /* a muted rule between the sections: there to group them, not to be seen first */
 .search-form .search-filters .filter-section {
     border-bottom-color: color-mix(in srgb, var(--color-border-light) 55%, transparent);
-}
-
-/* a ready-made dataset: one quiet line under the cards */
-.dataset-link {
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 4px 0;
-    color: var(--color-text-primary);
-    text-decoration: none;
-}
-
-.dataset-link:hover {
-    text-decoration: none;
-}
-
-.dataset-link:hover strong {
-    color: var(--color-brand);
-    text-decoration: underline;
-}
-
-.dataset-link svg {
-    color: var(--color-brand);
-}
-
-.dataset-link-label {
-    color: var(--color-text-tertiary);
-    font-size: var(--font-size-sm);
-}
-
-.dataset-link-meta {
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-sm);
 }
 
 /* ============================================

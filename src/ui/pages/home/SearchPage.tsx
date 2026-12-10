@@ -65,7 +65,7 @@ const ExampleList: React.FC<{ label: string; items: ExampleCard[]; render: (c: E
           <button key={card.name} type="button" className="question" title={card.note} onClick={() => navigate(card.to)}>
             <span className="question-text">{render(card)}</span>
             <span className="question-tag">{card.tag}</span>
-            <ArrowRight size={14} aria-hidden="true" />
+            <ArrowRight size={14} className="question-arrow" aria-hidden="true" />
           </button>
         ))}
       </div>
@@ -496,20 +496,26 @@ const SearchPage: React.FC = () => {
 
             {/* Well-known variants: example rows, each opening its result */}
             <ExampleList label="Try a well-known variant" items={ANNOTATE_CARDS}
-                         render={c => <>{c.name}<span className="question-detail">{c.detail} · <code>{c.code}</code></span></>} />
+                         render={c => <><span>{c.name}</span><span className="question-detail">{c.detail} · <code>{c.code}</code></span></>} />
 
             {/* Ready-made datasets: a whole upload, not one variant, so a line of its own */}
-            {datasets.map(d => (
-              <Link key={d.name} className="dataset-link" to={`${DATASET}/${d.name}`} title={d.description}>
-                <Database size={16} strokeWidth={1.75} aria-hidden="true" />
-                <span className="dataset-link-label">Dataset</span>
-                <strong>{d.title}</strong>
-                <span className="dataset-link-meta">
-                  {d.lineCount.toLocaleString()} variants{d.sourceVersion ? ` · ${d.sourceVersion}` : ''}
-                </span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </Link>
-            ))}
+            {datasets.length > 0 && (
+              <div className="question-list">
+                {datasets.map(d => (
+                  <Link key={d.name} className="question" to={`${DATASET}/${d.name}`} title={d.description}>
+                    <Database size={16} strokeWidth={1.75} className="question-icon" aria-hidden="true" />
+                    <span className="question-text">
+                      <span>{d.title}</span>
+                      <span className="question-detail">
+                        {d.lineCount.toLocaleString()} variants{d.sourceVersion ? ` · ${d.sourceVersion}` : ''}
+                      </span>
+                    </span>
+                    <span className="question-tag">Dataset</span>
+                    <ArrowRight size={14} className="question-arrow" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            )}
           </>
         )}
 
@@ -564,19 +570,23 @@ const SearchPage: React.FC = () => {
 
             {/* Ready-made views: example rows, as Annotate's well-known variants; each opens its result */}
             <ExampleList label="Try a ready-made view" items={BROWSE_CARDS.filter(card => card.code !== 'all genes')}
-                         render={c => <>{c.name}<span className="question-detail">{c.detail}
+                         render={c => <><span>{c.name}</span><span className="question-detail">{c.detail}
                            {c.code.toLowerCase() !== c.tag.toLowerCase() && <> · <code>{c.code}</code></>}</span></>} />
 
             {/* Filters with no ID (across all proteins): a line of its own, as Annotate's dataset */}
-            {BROWSE_CARDS.filter(card => card.code === 'all genes').map(card => (
-              <Link key={card.name} className="dataset-link" to={card.to} title={card.note}>
-                <Globe size={16} strokeWidth={1.75} aria-hidden="true" />
-                <span className="dataset-link-label">Across all proteins</span>
-                <strong>{card.name}</strong>
-                <span className="dataset-link-meta">{card.detail}</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </Link>
-            ))}
+            <div className="question-list">
+              {BROWSE_CARDS.filter(card => card.code === 'all genes').map(card => (
+                <Link key={card.name} className="question" to={card.to} title={card.note}>
+                  <Globe size={16} strokeWidth={1.75} className="question-icon" aria-hidden="true" />
+                  <span className="question-text">
+                    <span>{card.name}</span>
+                    <span className="question-detail">{card.detail}</span>
+                  </span>
+                  <span className="question-tag">All proteins</span>
+                  <ArrowRight size={14} className="question-arrow" aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
           </>
         )}
 
