@@ -1,7 +1,7 @@
 // SearchPage.tsx
 import React, { useState, useRef, useEffect, ChangeEvent } from 'react';
 import {Link, useNavigate, useSearchParams} from "react-router";
-import { ArrowRight, ChevronDown, ChevronUp, Clipboard, Database, FileText, FileUp, FlaskConical, Globe, List, LucideIcon, Search, Sparkles, TextAlignStart, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronUp, Clipboard, Database, FileText, FileUp, FlaskConical, Globe, List, LucideIcon, Search, Sparkles, X } from 'lucide-react';
 import PageHelp, {HelpTopic} from "../../components/help/PageHelp";
 import {useStorage} from "../../../context/StorageContext";
 import {ResultRecord, submissionExpiresAt} from "../../../types/ResultRecord";
@@ -16,9 +16,8 @@ import SearchFilters, {
 import {buildFilterParams} from "../../components/search/filterUtils";
 import {parseIdParam, singleIdPath} from "../../../utills/InputTypeResolver";
 import {hasPrimaryFilter, PRIMARY_FILTER_PROMPT} from "../../../utills/PrimaryFilter";
-import {ANNOTATE_CARDS, BROWSE_CARDS, FORMAT_EXAMPLES, ID_EXAMPLES, PASTE_BOX, SEMANTIC_CARDS} from "../../../constants/Example";
+import {ANNOTATE_CARDS, BROWSE_CARDS, ExampleCard, FORMAT_EXAMPLES, ID_EXAMPLES, PASTE_BOX, SEMANTIC_CARDS} from "../../../constants/Example";
 import { Badge } from "../../elements/Badge";
-import { Card } from "../../elements/Card";
 
 type SearchMode = 'annotate' | 'browse' | 'semantic'; // annotate=variant annotation; browse=by identifier and/or filters; semantic=free-text search
 export type GenomeAssembly = 'auto' | 'grch38' | 'grch37';
@@ -45,8 +44,45 @@ const MODE_HELP: Record<SearchMode, HelpTopic[]> = {
   ],
 };
 
-// Semantic Search: example questions shown before "more"
-const QUESTIONS_SHOWN = 4;
+// Example rows shown before "N more", on every tab
+const EXAMPLES_SHOWN = 4;
+
+// Ctrl+Enter / ⌘+Enter submits from the multi-line boxes (Enter alone is a new line)
+const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
+const SUBMIT_KEYS = IS_MAC ? '⌘ ↵' : 'Ctrl ↵';
+const isSubmitKey = (e: React.KeyboardEvent) => e.key === 'Enter' && (e.ctrlKey || e.metaKey);
+
+/** One list of example rows for every tab: the example in words, its query (mono), its kind; "N more" below. */
+const ExampleList: React.FC<{ label: string; items: ExampleCard[]; render: (c: ExampleCard) => React.ReactNode }> =
+  ({ label, items, render }) => {
+  const navigate = useNavigate();
+  const [all, setAll] = useState(false);
+  return (
+    <div className="example-list">
+      <span className="example-list-label">{label}</span>
+      <div className="question-list">
+        {(all ? items : items.slice(0, EXAMPLES_SHOWN)).map(card => (
+          <button key={card.name} type="button" className="question" title={card.note} onClick={() => navigate(card.to)}>
+            <span className="question-text">{render(card)}</span>
+            <span className="question-tag">{card.tag}</span>
+            <ArrowRight size={14} aria-hidden="true" />
+          </button>
+        ))}
+      </div>
+      {items.length > EXAMPLES_SHOWN && (
+        <button type="button" className="form-more" onClick={() => setAll(v => !v)}>
+          {all ? 'Fewer' : `${items.length - EXAMPLES_SHOWN} more`}
+          {all ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
+        </button>
+      )}
+    </div>
+  );
+};
+
+// Put the cursor in the tab's box on arrival, only with a mouse/trackpad (on touch it would pop the keyboard up)
+const focusOnArrival = (el: HTMLElement | null) => {
+  if (el && window.matchMedia?.('(pointer: fine)').matches) el.focus({ preventScroll: true });
+};
 
 // Annotate's worksheet: rows of line numbers shown at least, before the box grows
 const MIN_LINES = 9;
@@ -149,7 +185,9 @@ const SearchPage: React.FC = () => {
   };
 
 
-  const [showAllQuestions, setShowAllQuestions] = useState(false);
+  // the tab's main box, focused on arrival and on switching tabs
+  const mainInputRef = useRef<HTMLTextAreaElement & HTMLInputElement>(null);
+  useEffect(() => { focusOnArrival(mainInputRef.current); }, [activeMode]);
 
   // Annotate's worksheet: line numbers on the left, kept in step with the textarea's scroll
   const gutterRef = useRef<HTMLDivElement>(null);
@@ -344,11 +382,15 @@ const SearchPage: React.FC = () => {
 
   const submitLabel = activeMode === 'annotate' ? 'Annotate' : activeMode === 'browse' ? 'Browse' : 'Search';
   const submitButton = (
-    <button type="button" className="form-submit" onClick={handleSearch} disabled={isSubmitDisabled() || loading}>
+    <button type="button" className="form-submit" onClick={handleSearch} disabled={isSubmitDisabled() || loading}
+            title={activeMode === 'annotate' ? `${submitLabel} (${SUBMIT_KEYS})` : undefined}>
       {loading ? 'Working…' : submitLabel}
       <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
     </button>
   );
+  // the shortcut, shown beside the button once there's something to submit
+  const submitHint = activeMode === 'annotate' && !isSubmitDisabled() && !loading &&
+    <kbd className="form-submit-keys" aria-hidden="true">{SUBMIT_KEYS}</kbd>;
 
   return (
     <>
@@ -365,7 +407,7 @@ const SearchPage: React.FC = () => {
         </button>
         <button className={`mode-tab ${activeMode === 'semantic' ? 'active' : ''}`}
                 onClick={() => handleModeChange('semantic')}>
-          <TextAlignStart size={16} strokeWidth={1.75} aria-hidden="true" /> Semantic Search
+          <Sparkles size={16} strokeWidth={1.75} aria-hidden="true" /> Semantic Search
         </button>
       </div>
     </nav>
@@ -382,6 +424,11 @@ const SearchPage: React.FC = () => {
                  onDragOver={e => { e.preventDefault(); setDragOver(true); }}
                  onDragLeave={() => setDragOver(false)}
                  onDrop={handleDrop}>
+              {dragOver && (
+                <div className="composer-drop-hint" aria-hidden="true">
+                  <FileUp size={22} strokeWidth={1.75} /> Drop the file to annotate it
+                </div>
+              )}
               {uploadedFile ? (
                 <div className="composer-file">
                   <FileText size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -392,16 +439,21 @@ const SearchPage: React.FC = () => {
                 </div>
               ) : (
                 <div className="worksheet">
-                  <div className="worksheet-gutter" ref={gutterRef} aria-hidden="true">
-                    {Array.from({ length: gutterLines }, (_, i) => <span key={i}>{i + 1}</span>)}
-                  </div>
+                  {/* line numbers once there's input: on the example hint they made it look pre-filled */}
+                  {variantInput && (
+                    <div className="worksheet-gutter" ref={gutterRef} aria-hidden="true">
+                      {Array.from({ length: gutterLines }, (_, i) => <span key={i}>{i + 1}</span>)}
+                    </div>
+                  )}
                   <textarea
+                    ref={mainInputRef}
                     className="worksheet-input"
                     aria-label="Variants, one per line"
                     placeholder={PASTE_BOX}
                     value={variantInput}
                     spellCheck={false}
                     onChange={(e) => setVariantInput(e.target.value)}
+                    onKeyDown={(e) => { if (isSubmitKey(e)) { e.preventDefault(); handleSearch(); } }}
                     onScroll={(e) => { if (gutterRef.current) gutterRef.current.scrollTop = e.currentTarget.scrollTop; }}
                   />
                 </div>
@@ -423,13 +475,14 @@ const SearchPage: React.FC = () => {
                 {(variantInput || uploadedFile) && (
                   <button type="button" className="composer-clear" onClick={handleClear}>Clear</button>
                 )}
+                {submitHint}
                 {submitButton}
               </div>
             </div>
 
             {/* Under the box: a button per format, filling the box with examples of it */}
             <div className="format-examples" role="group" aria-label="Fill the box with examples">
-              <span className="format-examples-label">Show examples by format:</span>
+              <span className="format-examples-label">Fill with examples:</span>
               {FORMAT_EXAMPLES.map(f => (
                 <button key={f.label} type="button" className="format-example" title={f.tip}
                         onClick={() => { setVariantInput(f.value); setUploadedFile(null); setError(''); }}>
@@ -441,22 +494,9 @@ const SearchPage: React.FC = () => {
             <input type="file" ref={fileInputRef} style={{display: 'none'}} accept=".txt,.tsv,.csv,.vcf"
                    onChange={handleFileUpload} />
 
-            {/* Well-known variants: compact cards, each opening its result */}
-            <div className="variant-cards">
-              <span className="variant-cards-label">Try a well-known variant</span>
-              <div className="variant-cards-grid">
-                {ANNOTATE_CARDS.map(card => (
-                  <Card as="button" muted interactive key={card.name} type="button" className="variant-card" onClick={() => navigate(card.to)}
-                          title={card.note}>
-                    <span className="variant-card-head">
-                      <strong>{card.name}</strong>
-                      <span className="variant-card-tag">{card.tag}</span>
-                    </span>
-                    <span className="variant-card-detail">{card.detail} · <code>{card.code}</code></span>
-                  </Card>
-                ))}
-              </div>
-            </div>
+            {/* Well-known variants: example rows, each opening its result */}
+            <ExampleList label="Try a well-known variant" items={ANNOTATE_CARDS}
+                         render={c => <>{c.name}<span className="question-detail">{c.detail} · <code>{c.code}</code></span></>} />
 
             {/* Ready-made datasets: a whole upload, not one variant, so a line of its own */}
             {datasets.map(d => (
@@ -490,6 +530,7 @@ const SearchPage: React.FC = () => {
                 </span>
               ))}
               <input
+                ref={mainInputRef}
                 type="text"
                 aria-label="Gene, protein or other identifier"
                 placeholder={browseIds.length ? 'Add another' : 'Gene, protein, Ensembl, RefSeq or PDB ID'}
@@ -503,7 +544,7 @@ const SearchPage: React.FC = () => {
 
             {/* Under the box: an example of each identifier type, added as a token */}
             <div className="format-examples" role="group" aria-label="Add an example identifier">
-              <span className="format-examples-label">Add an example:</span>
+              <span className="format-examples-label">Add an example ID:</span>
               {ID_EXAMPLES.map(ex => (
                 <button key={ex.label} type="button" className="format-example" title={ex.tip}
                         onClick={() => { if (!browseIds.includes(ex.value)) setBrowseIds(prev => [...prev, ex.value]); setError(''); }}>
@@ -512,34 +553,19 @@ const SearchPage: React.FC = () => {
               ))}
             </div>
 
-            {/* Filters under the box, open, first section only: no side rail, so switching tabs moves nothing */}
+            {/* Filters under the box, closed until wanted (chips show what's set): no side rail, so switching
+                tabs moves nothing */}
             <SearchFilters
               filters={searchFilters}
               onFiltersChange={setSearchFilters}
               showSorting={false}
-              defaultExpanded
               openSections={['variant']}
             />
 
-            {/* Ready-made views: compact cards, as Annotate's well-known variants; each opens its result */}
-            <div className="variant-cards">
-              <span className="variant-cards-label">Try a ready-made view</span>
-              <div className="variant-cards-grid">
-                {BROWSE_CARDS.filter(card => card.code !== 'all genes').map(card => (
-                  <Card as="button" muted interactive key={card.name} type="button" className="variant-card" onClick={() => navigate(card.to)}
-                          title={card.note}>
-                    <span className="variant-card-head">
-                      <strong>{card.name}</strong>
-                      <span className="variant-card-tag">{card.tag}</span>
-                    </span>
-                    <span className="variant-card-detail">
-                      {card.detail}
-                      {card.code.toLowerCase() !== card.tag.toLowerCase() && <> · <code>{card.code}</code></>}
-                    </span>
-                  </Card>
-                ))}
-              </div>
-            </div>
+            {/* Ready-made views: example rows, as Annotate's well-known variants; each opens its result */}
+            <ExampleList label="Try a ready-made view" items={BROWSE_CARDS.filter(card => card.code !== 'all genes')}
+                         render={c => <>{c.name}<span className="question-detail">{c.detail}
+                           {c.code.toLowerCase() !== c.tag.toLowerCase() && <> · <code>{c.code}</code></>}</span></>} />
 
             {/* Filters with no ID (across all proteins): a line of its own, as Annotate's dataset */}
             {BROWSE_CARDS.filter(card => card.code === 'all genes').map(card => (
@@ -557,7 +583,7 @@ const SearchPage: React.FC = () => {
         {/* ── Semantic Search: ask in words — a roomy question box, example questions as sentences ── */}
         {activeMode === 'semantic' && (
           <>
-            {formTitle(TextAlignStart, 'Search by description', 'Describe a disease, drug response or mechanism.',
+            {formTitle(Sparkles, 'Search by description', 'Describe a disease, drug response or mechanism.',
               <Badge tone="violet" className="form-tag" tabIndex={0}
                     title="Experimental AI search — results are ranked by meaning, not exact matches, and accuracy varies by query.">
                 <FlaskConical size={12} aria-hidden="true" /> Experimental
@@ -565,6 +591,7 @@ const SearchPage: React.FC = () => {
 
             <div className="composer">
               <textarea
+                ref={mainInputRef}
                 className="composer-question"
                 aria-label="Describe what you are looking for"
                 placeholder="e.g. loss of DNA mismatch repair in Lynch syndrome"
@@ -578,24 +605,8 @@ const SearchPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Example questions: one list of full sentences, as the other modes' examples (a label, quiet rows) */}
-            <span className="variant-cards-label">Try a question</span>
-            <div className="question-list">
-              {(showAllQuestions ? SEMANTIC_CARDS : SEMANTIC_CARDS.slice(0, QUESTIONS_SHOWN)).map(card => (
-                <button key={card.name} type="button" className="question" onClick={() => navigate(card.to)}>
-                  <Sparkles size={15} strokeWidth={1.75} className="question-icon" aria-hidden="true" />
-                  <span className="question-text">{card.code}</span>
-                  <span className="question-tag">{card.tag}</span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </button>
-              ))}
-            </div>
-            {SEMANTIC_CARDS.length > QUESTIONS_SHOWN && (
-              <button type="button" className="form-more" onClick={() => setShowAllQuestions(v => !v)}>
-                {showAllQuestions ? 'Fewer' : `${SEMANTIC_CARDS.length - QUESTIONS_SHOWN} more`}
-                {showAllQuestions ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
-              </button>
-            )}
+            {/* Example questions: full sentences, in the same rows as the other tabs' examples */}
+            <ExampleList label="Try a question" items={SEMANTIC_CARDS} render={c => c.code} />
           </>
         )}
 

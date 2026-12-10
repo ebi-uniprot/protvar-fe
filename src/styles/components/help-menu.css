@@ -1,0 +1,57 @@
+/* PageHelp: help for the page or panel, opening topics in the help drawer */
+
+/* Help (one topic) or "Help ▾" (several): a quiet text button */
+.help-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+}
+
+.help-menu-btn:hover {
+    background: var(--color-bg-tertiary);
+    color: var(--color-brand);
+}
+
+/* "Help ▾": the page's or panel's help topics (PageHelp) */
+.help-menu {
+    position: relative;
+}
+
+.help-menu-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: var(--z-dropdown);
+    display: flex;
+    flex-direction: column;
+    min-width: 160px;
+    padding: 4px;
+    border: 1px solid var(--color-border-medium);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-primary);
+    box-shadow: var(--shadow-lg);
+}
+
+.help-menu-list button {
+    padding: 6px 10px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    text-align: left;
+    cursor: pointer;
+}
+
+.help-menu-list button:hover {
+    background: var(--color-bg-tertiary);
+}

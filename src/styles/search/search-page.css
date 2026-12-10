@@ -73,38 +73,10 @@
 }
 
 /* Help for this page: on the right of the form's title */
-.page-help {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 2px;
+.form-title > .help-menu,
+.form-title > .help-menu-btn {
     margin-left: auto;
     align-self: flex-start;
-    padding-top: 4px;
-    color: var(--color-text-tertiary);
-    font-size: var(--font-size-sm);
-    white-space: nowrap;
-}
-
-.page-help-label {
-    margin: 0 4px 0 5px;
-}
-
-.page-help-link {
-    padding: 4px 7px;
-    border: 0;
-    border-radius: var(--radius-md);
-    background: transparent;
-    color: var(--color-brand);
-    font: inherit;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.page-help-link:hover {
-    background: var(--color-brand-lightest);
-    text-decoration: none;
 }
 
 /* ============================================
@@ -150,6 +122,7 @@
 
 /* The composer: one rounded box holding the input and its toolbar */
 .composer {
+    position: relative;         /* for the drop hint */
     border: 1px solid var(--color-border-medium);
     border-radius: 14px;
     background: var(--color-bg-primary);
@@ -166,6 +139,22 @@
     border-style: dashed;
     border-color: var(--color-brand);
     background: var(--color-brand-lightest);
+}
+
+/* over the box while a file is dragged onto it */
+.composer-drop-hint {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--color-brand-lightest) 92%, transparent);
+    color: var(--color-brand);
+    font-weight: var(--font-weight-semibold);
+    pointer-events: none;
 }
 
 .composer textarea,
@@ -219,10 +208,10 @@
     overflow: auto;
 }
 
-/* the example lines are a hint, not input: placeholder colour */
+/* the example lines are a hint, not input: lighter than any text on the page */
 .worksheet-input::placeholder {
     color: var(--color-text-muted);
-    opacity: 1;
+    opacity: 0.7;
 }
 
 /* Annotate: the format examples, one line under the box */
@@ -370,6 +359,14 @@
     white-space: nowrap;
 }
 
+/* the submit shortcut, quiet, beside the button */
+.form-submit-keys {
+    margin-right: 8px;
+    color: var(--color-text-muted);
+    font-family: inherit;
+    font-size: var(--font-size-xs);
+}
+
 .form-submit:hover:not(:disabled) {
     background: var(--color-brand-solid-dark);
 }
@@ -434,7 +431,6 @@
 .question-list {
     display: flex;
     flex-direction: column;
-    margin-top: -8px;           /* close under its label */
     border: 1px solid var(--color-border-light);
     border-radius: var(--radius-xl);
     overflow: hidden;
@@ -466,11 +462,6 @@
 
 .question:hover .question-text {
     color: var(--color-brand);
-}
-
-.question-icon {
-    flex-shrink: 0;
-    color: var(--color-warning-accent);
 }
 
 .question-text {
@@ -512,70 +503,26 @@
     border-top: 0;
 }
 
-/* Annotate: well-known variants as compact cards, 3 across */
-.variant-cards {
+/* Examples on every tab: a label, a list of quiet rows (.question), "N more" */
+.example-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-.variant-cards-label {
+.example-list-label {
     color: var(--color-text-tertiary);
     font-size: var(--font-size-sm);
 }
 
-.variant-cards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    grid-auto-rows: 1fr;     /* every card the same height, whichever wraps */
-    gap: 8px;
-}
-
-.variant-card {
-    border-color: transparent;   /* soft fill, no outline; the outline comes on hover */
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding: 10px 12px;
-    color: var(--color-text-primary);
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-
-.variant-card:hover {
-    background: var(--color-bg-primary);
-}
-
-.variant-card:hover .variant-card-head strong {
-    color: var(--color-brand);
-}
-
-.variant-card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-}
-
-.variant-card-head strong {
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-semibold);
-}
-
-/* the source (dbSNP, COSMIC…): small plain text, not a pill */
-.variant-card-tag {
+/* what the example is, after its name: smaller, secondary, the query in mono */
+.question-detail {
+    margin-left: 10px;
     color: var(--color-text-tertiary);
-    font-size: var(--font-size-2xs);
-    white-space: nowrap;
-}
-
-.variant-card-detail {
-    color: var(--color-text-secondary);
     font-size: var(--font-size-sm);
 }
 
-.variant-card-detail code {
+.question-detail code {
     font-family: var(--font-family-mono);
     font-size: 0.95em;
 }
