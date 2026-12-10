@@ -161,12 +161,12 @@ export const getNewPrimaryRow = (
 
         // Genomic position (chr-pos-ref-alt)
         position: <span key="position" className={`cell-genomic${isGenomicInput ? ' cell-genomic-input' : ''}`}>
-          {isGenomicInput && 'isLiftedFrom37' in input && input.isLiftedFrom37 && (
-            <Tool el="span" tip={`Converted from GRCh37: you entered "${input.inputStr}"`} className="lift-badge">37&rarr;38</Tool>
-          )}
           <Tool tip={`Genomic coordinate (chr-pos-ref-alt) for input "${input.inputStr}" — click to view the region in Ensembl`}>
             <ExtLink plain url={getEnsemblViewUrl(genomicVariant.chromosome, genomicVariant.position)} text={genomicPos} />
           </Tool>
+          {isGenomicInput && 'isLiftedFrom37' in input && input.isLiftedFrom37 && (
+            <Tool el="span" tip={`Converted from GRCh37: you entered "${input.inputStr}"`} className="lift-badge">37&rarr;38</Tool>
+          )}
         </span>,
 
         // Gene (linked to Ensembl when ensg available)
