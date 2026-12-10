@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { Code2, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { HOME } from '../../../constants/BrowserPaths';
 import SearchBox from "../../components/search/SearchBox";
 import AppearanceControls from './AppearanceControls';
@@ -8,6 +8,7 @@ import DisplayMenu from './DisplayMenu';
 import SiteLinks from './SiteLinks';
 import { appConfig } from '../../../config';
 import { API_URL } from '../../../constants/const';
+import { Icon } from '../../elements/Icon';
 
 interface NavbarProps {
   onShowBanner?: () => void;
@@ -50,7 +51,8 @@ const Navbar: React.FC<NavbarProps> = ({ onShowBanner }) => {
         {/* Wide screens: the API docs (a main way to use ProtVar, so on every page) and display settings */}
         <a href={API_URL} target="_blank" rel="noopener noreferrer" className="navbar-api-link"
            title="ProtVar REST API documentation (opens in a new tab)">
-          <Code2 size={17} strokeWidth={1.75} aria-hidden="true" /> API
+          {/* as the sidebar's API Docs link: its icon, and ↗ for a new tab */}
+          <Icon name="file-earmark-code" /> API<span className="ext-arrow" aria-hidden="true">↗</span>
         </a>
         <DisplayMenu />
         {/* Narrow screens only: the sidebar's site links and display controls, in a menu */}

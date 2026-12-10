@@ -116,6 +116,12 @@
     text-decoration: none;
 }
 
+.navbar-api-link .ext-arrow {
+    margin-left: -3px;    /* close to the label (the gap is for the icon) */
+    font-size: 0.85em;
+    opacity: 0.8;
+}
+
 .navbar-api-link:hover,
 .navbar-api-link:focus-visible {
     background: rgba(255, 255, 255, 0.15);
