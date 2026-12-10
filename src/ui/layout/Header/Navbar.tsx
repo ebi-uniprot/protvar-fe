@@ -1,18 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { Menu, X } from 'lucide-react';
+import { Code2, Menu, X } from 'lucide-react';
 import { HOME } from '../../../constants/BrowserPaths';
 import SearchBox from "../../components/search/SearchBox";
 import AppearanceControls from './AppearanceControls';
 import DisplayMenu from './DisplayMenu';
 import SiteLinks from './SiteLinks';
 import { appConfig } from '../../../config';
+import { API_URL } from '../../../constants/const';
 
 interface NavbarProps {
   onShowBanner?: () => void;
 }
 
-// One slim row: logo + tagline, search in the middle, display settings on the right. The site links live in the
+// One slim row: logo + tagline, search in the middle, the API and display settings on the right. The site links live in the
 // sidebar (on narrow screens, behind the menu button); status and versions in the footer.
 const Navbar: React.FC<NavbarProps> = ({ onShowBanner }) => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -46,7 +47,11 @@ const Navbar: React.FC<NavbarProps> = ({ onShowBanner }) => {
       <SearchBox className="navbar-search" />
 
       <div className="navbar-end" ref={menuRef}>
-        {/* Wide screens: display settings (theme, text size) */}
+        {/* Wide screens: the API docs (a main way to use ProtVar, so on every page) and display settings */}
+        <a href={API_URL} target="_blank" rel="noopener noreferrer" className="navbar-api-link"
+           title="ProtVar REST API documentation (opens in a new tab)">
+          <Code2 size={17} strokeWidth={1.75} aria-hidden="true" /> API
+        </a>
         <DisplayMenu />
         {/* Narrow screens only: the sidebar's site links and display controls, in a menu */}
         <button type="button" className="navbar-menu-btn" onClick={() => setMenuOpen(o => !o)}
