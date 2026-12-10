@@ -8,7 +8,7 @@
  * position for AlphaFold models, chains "A"/"B" for interaction models.
  */
 /** How a pocket's surface is coloured: residue hydrophobicity or residue charge. */
-export type PocketColouring = 'hydrophobicity' | 'charge';
+export type PocketColouring = 'hydrophobicity' | 'charge';   // also the interface surface
 
 /** A chain and the variant's residue number in it. */
 export interface ChainPosition {
@@ -40,7 +40,7 @@ export interface PvStructureViewer {
   /** Highlights the pocket residues and the variant residue (spacefill). */
   highlightPocket(aaPos: number, pocketResids: number[], colouring?: PocketColouring): Promise<void>;
   /** Highlights both sides of the interface and the variant residue (spacefill). */
-  highlightInterface(aresids: number[], bresids: number[], pos: number, protChain: string): Promise<void>;
+  highlightInterface(aresids: number[], bresids: number[], pos: number, protChain: string, colouring?: PocketColouring): Promise<void>;
   /** Focuses the camera on the variant residue and highlights it. */
   zoomToVariant(pos: number, chain?: string): Promise<void>;
   /**

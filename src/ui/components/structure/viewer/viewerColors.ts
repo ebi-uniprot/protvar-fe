@@ -8,13 +8,8 @@ export type RGB = {r: number, g: number, b: number};
 export const VARIANT_COLOR: RGB = {r: 214, g: 36, b: 159};
 /** Mol*'s hover highlight: green, used by no other colouring, so it isn't mistaken for the variant. */
 export const HOVER_COLOR: RGB = {r: 34, g: 197, b: 94};
-/** Interaction interface residues: a darker shade of each chain's own colour (protein blue, partner grey). */
-export const INTERFACE_PROTEIN_COLOR: RGB = {r: 44, g: 82, b: 145};
-export const INTERFACE_PARTNER_COLOR: RGB = {r: 138, g: 144, b: 155};
-/** Interface residues are drawn as spheres at this fraction of full size (the fold shows between them). */
-export const INTERFACE_SPHERE_SIZE = 0.75;
-/** Pocket surface opacity (the cartoon and variant show through). */
-export const POCKET_SURFACE_ALPHA = 0.75;
+/** Pocket and interface surface opacity (the cartoon shows through; the variant is a solid sphere, outside it). */
+export const POCKET_SURFACE_ALPHA = 0.8;
 /** Pocket surface by hydrophobicity: hydrophilic -> neutral -> hydrophobic. */
 export const HYDROPHILIC_COLOR: RGB = {r: 30, g: 144, b: 255};
 export const HYDROPHOBIC_COLOR: RGB = {r: 208, g: 140, b: 0};
@@ -31,6 +26,8 @@ export const PDB_CHAIN_LIGHT: RGB = {r: 143, g: 176, b: 224};
 export const PDB_CHAIN_PALE: RGB = {r: 196, g: 213, b: 238};
 /** PDB entries: chains not in the table row (other proteins) are faded to this opacity; ligands stay solid. */
 export const OTHER_CHAIN_OPACITY = 0.3;
+/** Mol* only reports what's under the mouse at or above this opacity (its default, 0.5, hid the faded chains). */
+export const PICKING_ALPHA_THRESHOLD = 0.2;
 /** Everything else (other chains, the interacting partner): dimmed. */
 export const DIM_CHAIN_COLOR: RGB = {r: 200, g: 204, b: 212};
 

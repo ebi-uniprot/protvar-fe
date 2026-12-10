@@ -831,9 +831,11 @@ function ResultPageContent({ mode: modeProp, queryType, idType }: ResultPageProp
       )}
       {/* Help for this page, on the right as on the home page */}
       <PageHelp topics={isQueryMode
-        ? [{ name: 'results', title: 'Results' }, { name: 'protvar-links', title: 'Links' }]
-        : [{ name: 'results', title: 'Results' }, { name: 'browse', title: 'Filters', section: 'browse:filters' },
-           { name: 'download-format', title: 'Download format' }]} />
+        ? [{ name: 'results', title: 'How do I read the results?' },
+           { name: 'protvar-links', title: 'How do I link to a result?' }]
+        : [{ name: 'results', title: 'How do I read the results?' },
+           { name: 'browse', title: 'How do the filters work?', section: 'browse:filters' },
+           { name: 'download-format', title: "What's in a download?" }]} />
     </div>
 
     {/* ── Upload summary: what happened to the lines ── */}

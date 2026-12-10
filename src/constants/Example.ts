@@ -88,6 +88,7 @@ export interface FormatExample {
   label: string;
   value: string;
   tip: string;
+  assembly?: 'grch37' | 'grch38';   // sets the Assembly selector too (back to auto-detect for the others)
 }
 
 export const FORMAT_EXAMPLES: FormatExample[] = [
@@ -106,7 +107,7 @@ export const FORMAT_EXAMPLES: FormatExample[] = [
     value: 'rs334\nVCV000000642.133\nRCV000007540\nCOSV56056643\nCOSM521\nCOSN190667\nVAR_004109' },
   { label: 'Position only', tip: 'Without the alternative (or both alleles / amino acids): every possible change at the position',
     value: '17 7675088\n7 140753336 A\n11:5227002:na:na\nP01116 12\nP15056 600 Val\nP04637 M1?' },
-  { label: 'GRCh37', tip: 'GRCh37 positions: detected and converted to GRCh38',
+  { label: 'GRCh37', tip: 'GRCh37 positions, converted to GRCh38', assembly: 'grch37',
     value: '7 140453136 A T\n11 5248232 T A\n12 25398284 C T\n17 7578406 C T' },
 ];
 

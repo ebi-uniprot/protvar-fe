@@ -31,16 +31,16 @@ const tabToMode = (tab: string | null): SearchMode =>
 // Help for each mode, on the right of its title (each opens in the help drawer). Results has its own, on the result page.
 const MODE_HELP: Record<SearchMode, HelpTopic[]> = {
   annotate: [
-    { name: 'annotate', title: 'Annotate' },
-    { name: 'input-formats', title: 'Supported formats' },
-    { name: 'assembly-detection', title: 'Assembly detection' },
+    { name: 'annotate', title: 'What does Annotate do?' },
+    { name: 'input-formats', title: 'Which formats are supported?' },
+    { name: 'assembly-detection', title: 'How does assembly detection work?' },
   ],
   browse: [
-    { name: 'browse', title: 'Browse' },
-    { name: 'browse', title: 'Filters', section: 'browse:filters' },
+    { name: 'browse', title: 'What can I browse?' },
+    { name: 'browse', title: 'How do the filters work?', section: 'browse:filters' },
   ],
   semantic: [
-    { name: 'semantic-search', title: 'Semantic search' },
+    { name: 'semantic-search', title: 'How does semantic search work?' },
   ],
 };
 
@@ -485,7 +485,7 @@ const SearchPage: React.FC = () => {
               <span className="format-examples-label">Fill with examples:</span>
               {FORMAT_EXAMPLES.map(f => (
                 <button key={f.label} type="button" className="format-example" title={f.tip}
-                        onClick={() => { setVariantInput(f.value); setUploadedFile(null); setError(''); }}>
+                        onClick={() => { setVariantInput(f.value); setGenomeAssembly(f.assembly ?? 'auto'); setUploadedFile(null); setError(''); }}>
                   {f.label}
                 </button>
               ))}

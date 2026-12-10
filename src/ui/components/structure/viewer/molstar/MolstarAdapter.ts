@@ -2,20 +2,26 @@ import { MutableRefObject } from "react";
 import { pdbSettings, afSettings, interactionSettings } from "./molstarSettings";
 import {ChainPosition, PocketColouring, PvStructureViewer} from "../PvStructureViewer";
 import {
-  chainShades, DIM_CHAIN_COLOR, HYDROPHILIC_COLOR, HYDROPHOBIC_COLOR, INTERFACE_PARTNER_COLOR,
-  INTERFACE_PROTEIN_COLOR, INTERFACE_SPHERE_SIZE, OTHER_CHAIN_OPACITY, PDB_CHAIN_PALE, POCKET_SURFACE_ALPHA, PROTEIN_CHAIN_COLOR,
-  toHex, VARIANT_COLOR,
+  chainShades, DIM_CHAIN_COLOR, HYDROPHILIC_COLOR, HYDROPHOBIC_COLOR, OTHER_CHAIN_OPACITY, PDB_CHAIN_PALE,
+  PICKING_ALPHA_THRESHOLD, POCKET_SURFACE_ALPHA, PROTEIN_CHAIN_COLOR, toHex, VARIANT_COLOR,
 } from "../viewerColors";
 
 type StructureKind = 'pdb' | 'alphafold' | 'interaction';
 
+// The variant: its cartoon magenta, and the whole residue (side chain too) as solid magenta spheres, in every view
 const variantResidue = (pos: number, chain?: string) => ({
   start_residue_number: pos,
   end_residue_number: pos,
   color: VARIANT_COLOR,
-  sideChain: true,
+  representation: 'spacefill',
+  representationColor: VARIANT_COLOR,
   ...(chain && { struct_asym_id: chain }),
 });
+
+// Surface colour theme: residue hydrophobicity (hydrophilic -> white -> hydrophobic) or charge
+const surfaceTheme = (colouring: PocketColouring) => colouring === 'charge'
+  ? { name: 'residue-charge' }
+  : { name: 'hydrophobicity', params: { list: { kind: 'interpolate', colors: [toHex(HYDROPHILIC_COLOR), 0xffffff, toHex(HYDROPHOBIC_COLOR)] } } };
 
 /** PvStructureViewer backed by the <pdbe-molstar> web component held in `ref`. */
 export class MolstarAdapter implements PvStructureViewer {
@@ -90,6 +96,8 @@ export class MolstarAdapter implements PvStructureViewer {
   private async applyBaseColouring() {
     const v = this.viewer;
     const kind = this.kind();
+    // faded chains (other proteins) still show what they are on hover
+    v?.plugin.canvas3d?.setProps({ renderer: { pickingAlphaThreshold: PICKING_ALPHA_THRESHOLD } });
     if (!v || !kind || kind === 'alphafold') return;
     const theme = kind === 'interaction' && this.confidenceColouring
       ? { color: 'plddt-confidence' }
@@ -196,8 +204,8 @@ export class MolstarAdapter implements PvStructureViewer {
 
   /**
    * The pocket as a translucent molecular surface coloured by residue
-   * hydrophobicity or charge (the variant's own patch magenta, its side chain
-   * inside), over the model's pLDDT-coloured cartoon.
+   * hydrophobicity or charge, over the model's pLDDT-coloured cartoon. The
+   * variant is left out of the surface: a solid sphere, never behind it.
    */
   async highlightPocket(aaPos: number, pocketResids: number[], colouring: PocketColouring = 'hydrophobicity') {
     await this.safeClearSelection();
@@ -207,16 +215,10 @@ export class MolstarAdapter implements PvStructureViewer {
         ...pocketResids.filter((p) => p !== aaPos).map((p) => ({
           start_residue_number: p, end_residue_number: p, color: null, representation: 'molecular-surface',
         })),
-        ...(pocketResids.includes(aaPos) ? [{
-          start_residue_number: aaPos, end_residue_number: aaPos, color: null,
-          representation: 'molecular-surface', representationColor: VARIANT_COLOR,
-        }] : []),
         variantResidue(aaPos),
       ],
     });
-    await this.updateAddedRepresentations('molecular-surface', { alpha: POCKET_SURFACE_ALPHA }, colouring === 'charge'
-      ? { name: 'residue-charge' }
-      : { name: 'hydrophobicity', params: { list: { kind: 'interpolate', colors: [toHex(HYDROPHILIC_COLOR), 0xffffff, toHex(HYDROPHOBIC_COLOR)] } } });
+    await this.updateAddedRepresentations('molecular-surface', { alpha: POCKET_SURFACE_ALPHA }, surfaceTheme(colouring));
   }
 
   /**
@@ -249,33 +251,31 @@ export class MolstarAdapter implements PvStructureViewer {
   }
 
   /**
-   * Protein chain blue, partner grey, and the interface residues on each as
-   * spheres (75% size) in a darker shade of that chain's colour, the variant
-   * in magenta; the protein can be chain A or B.
+   * Protein chain blue, partner grey, and the interface residues on both sides
+   * as a translucent molecular surface coloured by hydrophobicity or charge (as
+   * the pocket); the variant a solid sphere, left out of the surface. The
+   * protein can be chain A or B.
    */
-  async highlightInterface(aresids: number[], bresids: number[], pos: number, protChain: string) {
+  async highlightInterface(aresids: number[], bresids: number[], pos: number, protChain: string,
+                           colouring: PocketColouring = 'hydrophobicity') {
     await this.safeClearSelection();
     const partnerChain = protChain === 'A' ? 'B' : 'A';
-    const side = (chain: string, resids: number[]) => {
-      const isProtein = chain === protChain;
-      const color = isProtein ? INTERFACE_PROTEIN_COLOR : INTERFACE_PARTNER_COLOR;
-      return resids
-        .filter((p) => !(isProtein && p === pos))   // the variant residue is drawn separately
-        .map((p) => ({
-          struct_asym_id: chain, start_residue_number: p, end_residue_number: p, color,
-          representation: 'spacefill', representationColor: color,
-        }));
-    };
+    const side = (chain: string, resids: number[]) => resids
+      .filter((p) => !(chain === protChain && p === pos))   // the variant residue is drawn separately
+      .map((p) => ({
+        struct_asym_id: chain, start_residue_number: p, end_residue_number: p, color: null,
+        representation: 'molecular-surface',
+      }));
     await this.viewer?.visual.select({
       data: [
         { struct_asym_id: protChain, color: PROTEIN_CHAIN_COLOR },
         { struct_asym_id: partnerChain, color: DIM_CHAIN_COLOR },
         ...side('A', aresids),
         ...side('B', bresids),
-        { ...variantResidue(pos, protChain), representation: 'spacefill', representationColor: VARIANT_COLOR },
+        variantResidue(pos, protChain),
       ],
     })
-    await this.updateAddedRepresentations('spacefill', { sizeFactor: INTERFACE_SPHERE_SIZE });
+    await this.updateAddedRepresentations('molecular-surface', { alpha: POCKET_SURFACE_ALPHA }, surfaceTheme(colouring));
   }
 
   // Zooms to variant and highlights it (variant highlight is included)

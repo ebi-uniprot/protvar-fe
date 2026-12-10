@@ -56,9 +56,9 @@ export const ViewerControls: React.FC<ViewerControlsProps> = ({ segments, toggle
           <Icon name={t.icon} /> {t.label}
         </button>
       ))}
-      <button type="button" className="pv-viewer-action icon-only" onClick={onZoom}
-              title="Zoom to what is shown: the variant, chain, pocket or interface" aria-label="Zoom">
-        <Icon name="zoom-in" aria-hidden="true" />
+      <button type="button" className="pv-viewer-action" onClick={onZoom}
+              title="Zoom to what is shown: the variant, chain, pocket or interface">
+        <Icon name="zoom-in" aria-hidden="true" /> Zoom to selection
       </button>
       <button type="button" className="pv-viewer-action icon-only" onClick={onReset}
               title="Reset the view and highlight" aria-label="Reset">

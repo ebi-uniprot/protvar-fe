@@ -56,10 +56,11 @@ export const aaChangeStr = (ref: string, alt?: string) => `${ref}/${alt ?? '?'}`
 // hint and the open panel's tabs, so Population and Structure are discoverable)
 const ANNOTATIONS = {
   FUN: { name: 'Function', tip: 'Functional annotations', Icon: Activity, help: 'function',
-         moreHelp: [{ name: 'predictions', title: 'Predictions' }, { name: 'feature-ranking', title: 'Feature ranking' }] },
+         moreHelp: [{ name: 'predictions', title: 'What do the predictions mean?' },
+                    { name: 'feature-ranking', title: 'How are features ranked?' }] },
   POP: { name: 'Population', tip: 'Population observations', Icon: Users, help: 'population', moreHelp: [] },
   STR: { name: 'Structure', tip: '3D structure', Icon: Box, help: 'structure',
-         moreHelp: [{ name: 'predictions', section: 'predictions:structure', title: 'Predictions' }] },
+         moreHelp: [{ name: 'predictions', section: 'predictions:structure', title: 'What do the structure predictions mean?' }] },
 } as const;
 type AnnotationType = keyof typeof ANNOTATIONS;
 
@@ -90,7 +91,7 @@ function AnnotationButton(props: {
 // (Function: Predictions, Feature ranking; Structure: Predictions), so those read as help, not navigation
 function AnnotationHelp({ type }: { type: AnnotationType }) {
   const { name, help, moreHelp } = ANNOTATIONS[type];
-  return <PageHelp topics={[{ name: help, title: name }, ...moreHelp]} label={name} />;
+  return <PageHelp topics={[{ name: help, title: `What's in ${name}?` }, ...moreHelp]} label={name} />;
 }
 
 /**
@@ -386,7 +387,7 @@ export function AnnotationPanels({
       {showHint && !isOpen && !hintDismissed && isoform.canonical && (
         <div className="explore-hint" role="note">
           <div className="explore-hint-card">
-          <span>Explore variant:</span>
+          <span>Open this variant's annotations:</span>
           {tabKeys.map(([type, key]) => {
             const { name, Icon: AnnIcon } = ANNOTATIONS[type];
             return (

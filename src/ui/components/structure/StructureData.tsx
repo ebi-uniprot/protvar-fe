@@ -18,7 +18,7 @@ import {PaeOverlay} from "./viewer/PaeOverlay";
 import {ConfidenceKey, LegendItem, ViewerLegend} from "./viewer/ViewerLegend";
 import {ViewerControls, ViewerOption, ViewerSegment, ViewerToggle} from "./viewer/ViewerControls";
 import {
-  css, DIM_CHAIN_COLOR, PDB_CHAIN_PALE, INTERFACE_PARTNER_COLOR, INTERFACE_PROTEIN_COLOR, PDB_CHAIN_DARK, PDB_CHAIN_LIGHT,
+  css, DIM_CHAIN_COLOR, PDB_CHAIN_PALE, PDB_CHAIN_DARK, PDB_CHAIN_LIGHT,
   HYDROPHILIC_COLOR, HYDROPHOBIC_COLOR, NEGATIVE_COLOR, NEUTRAL_COLOR, POSITIVE_COLOR, PROTEIN_CHAIN_COLOR, VARIANT_COLOR,
 } from "./viewer/viewerColors";
 import {ALPHAFILL_URL} from "../../../constants/ExternalUrls";
@@ -59,7 +59,7 @@ function StructureData(props: StructureDataProps) {
   const [confidenceColouring, setConfidenceColouring] = useState(false);
   // What the viewer currently shows: "variant", "chain:B", "pocket:3" or "interface".
   const [viewerMode, setViewerMode] = useState("variant");
-  // Pocket surface colouring (kept across pockets and structures).
+  // Pocket and interface surface colouring (kept across pockets, interfaces and structures).
   const [pocketColouring, setPocketColouring] = useState<PocketColouring>("hydrophobicity");
   const [urlStructureWarning, setUrlStructureWarning] = useState<string | null>(null);
   const hasLoadedFromUrl = useRef(false);
@@ -178,7 +178,7 @@ function StructureData(props: StructureDataProps) {
           if (params.zoom) {
             await viewer.zoomToVariant(aaPosition, protChain);
           } else if (params.interface) {
-            await viewer.highlightInterface(selected.aresidues, selected.bresidues, aaPosition, protChain);
+            await viewer.highlightInterface(selected.aresidues, selected.bresidues, aaPosition, protChain, pocketColouring);
             setViewerMode("interface");
           } else {
             await viewer.highlightVariant(aaPosition, protChain);
@@ -376,9 +376,20 @@ function StructureData(props: StructureDataProps) {
         show("variant", "Variant", () => { urlParams.updateActions({ interface: null, zoom: null }); viewer.highlightVariant(aaPosition, protChain); }),
         show("interface", "Interface", () => {
           urlParams.updateActions({ interface: true, zoom: null });
-          viewer.highlightInterface(selected.aresidues, selected.bresidues, aaPosition, protChain);
+          viewer.highlightInterface(selected.aresidues, selected.bresidues, aaPosition, protChain, pocketColouring);
         }),
       ]});
+      // While the interface is shown: colour its surface by hydrophobicity or charge (as a pocket)
+      if (viewerMode === "interface") {
+        const colourBy = (c: PocketColouring) => () => {
+          setPocketColouring(c);
+          viewer.highlightInterface(selected.aresidues, selected.bresidues, aaPosition, protChain, c);
+        };
+        segments.push({ label: "Surface", active: pocketColouring, options: [
+          { id: "hydrophobicity", label: "Hydro", title: "Interface surface by hydrophobicity", onSelect: colourBy("hydrophobicity") },
+          { id: "charge", label: "Charge", title: "Interface surface by residue charge", onSelect: colourBy("charge") },
+        ]});
+      }
       // Protein/partner colouring or the model's AlphaFold pLDDT confidence
       const colour = (on: boolean) => async () => {
         if (on === confidenceColouring) return;
@@ -436,15 +447,15 @@ function StructureData(props: StructureDataProps) {
         faded,
       ];
     }
+    // The pocket / interface surface colours
+    const surface = pocketColouring === "charge"
+      ? [{ label: "Positive", swatch: css(POSITIVE_COLOR) },
+         { label: "Negative", swatch: css(NEGATIVE_COLOR) },
+         { label: "Neutral", swatch: css(NEUTRAL_COLOR) }]
+      : [{ label: "Hydrophilic → hydrophobic", swatch: `linear-gradient(90deg, ${css(HYDROPHILIC_COLOR)}, #ffffff, ${css(HYDROPHOBIC_COLOR)})` }];
     if ("cifUrl" in selected) {
       if (!viewerMode.startsWith("pocket:")) return [variant];
-      return pocketColouring === "charge"
-        ? [variant,
-           { label: "Positive", swatch: css(POSITIVE_COLOR) },
-           { label: "Negative", swatch: css(NEGATIVE_COLOR) },
-           { label: "Neutral", swatch: css(NEUTRAL_COLOR) }]
-        : [variant,
-           { label: "Hydrophilic → hydrophobic", swatch: `linear-gradient(90deg, ${css(HYDROPHILIC_COLOR)}, #ffffff, ${css(HYDROPHOBIC_COLOR)})` }];
+      return [variant, ...surface];
     }
     if ("a" in selected && "b" in selected) {
       const partner = selected.a === isoFormAccession ? selected.b : selected.a;
@@ -454,8 +465,7 @@ function StructureData(props: StructureDataProps) {
           variant,
           { label: `${isoFormAccession} (protein)`, swatch: css(PROTEIN_CHAIN_COLOR) },
           dim(`${partner} (partner)`),
-          { label: "Interface (protein)", swatch: css(INTERFACE_PROTEIN_COLOR) },
-          { label: "Interface (partner)", swatch: css(INTERFACE_PARTNER_COLOR) },
+          ...surface,
         ];
       }
       return confidenceColouring ? [variant] : [
