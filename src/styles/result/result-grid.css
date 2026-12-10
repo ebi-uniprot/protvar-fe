@@ -761,7 +761,7 @@
 .lift-badge {
     position: absolute;
     top: -7px;
-    left: -2px;
+    left: 8px;          /* over the coordinate's first character (the cell's padding): inside the table edge, which clips */
     font-size: 0.56rem;
     font-weight: var(--font-weight-bold);
     line-height: 1;
