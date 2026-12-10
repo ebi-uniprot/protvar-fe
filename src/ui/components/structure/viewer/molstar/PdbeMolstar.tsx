@@ -8,6 +8,7 @@ import {PredictedStructure} from "../../StructureData";
 import {Interaction} from "../../../../../types/Prediction";
 import {viewerBgColor} from "../../../../../types/Colors";
 import {HOVER_COLOR} from "../viewerColors";
+import {webglAvailable, WEBGL_OFF_HINT} from "../../../../../utills/webgl";
 
 interface PdbeMolstarProps {
   selected: PdbeStructure | PredictedStructure | Interaction;
@@ -84,6 +85,15 @@ const PdbeMolstar = ({ selected, pdbeRef, legend, controls, overlay }: PdbeMolst
         alphafold-view="true"
         hide-water="true"
       />
+    );
+  }
+
+  // No WebGL: say why and what to do, in place of the viewer's own "WebGL does not seem to be available"
+  if (!webglAvailable()) {
+    return (
+      <div className="structure-viewer-wrapper">
+        <div className="pv-viewer-stage pv-viewer-unavailable" role="status">{WEBGL_OFF_HINT}</div>
+      </div>
     );
   }
 

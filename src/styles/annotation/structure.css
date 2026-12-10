@@ -216,6 +216,20 @@ pdbe-molstar .msp-layout-expanded {
     position: relative;
 }
 
+/* No WebGL in this browser: the reason and the fix, centred where the viewer would be */
+.pv-viewer-unavailable {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+    padding: 24px;
+    border: 1px dashed var(--color-border-medium);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    text-align: center;
+}
+
 /* Mol*'s own beige border around the canvas (its rule is .msp-plugin .msp-layout-standard) */
 pdbe-molstar .msp-plugin .msp-layout-standard {
     border: none;

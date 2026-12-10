@@ -35,6 +35,11 @@ export class ResidueViewer {
       backgroundAlpha: 0,
     });
     if (!this.viewer) throw new Error('Could not initialise the 3D viewer.');
+    // 3Dmol redraws on every container resize, also down to 0×0 (a panel closing, a hidden tab), which the
+    // browser rejects as GL errors: skip resizes while there is nothing to draw into.
+    const viewer = this.viewer;
+    const resize = viewer.resize.bind(viewer);
+    viewer.resize = () => (container.offsetWidth > 0 && container.offsetHeight > 0 ? resize() : viewer);
     // the context 3Dmol made (getContext returns the existing one; the other type gives null)
     const gl = canvas.getContext('webgl2') ?? canvas.getContext('webgl');
     if (gl) contexts.set(canvas, gl);
@@ -64,9 +69,10 @@ export class ResidueViewer {
     if (this.viewer && this.home) this.viewer.setView(this.home);
   }
 
+  // destroy, not just clear: unhooks 3Dmol's resize/visibility observers and window listener, so a closed
+  // viewer never redraws again. The canvas (ours) and its context stay, for reuse or releaseCanvas.
   dispose(): void {
-    this.viewer?.spin(false);
-    this.viewer?.clear();
+    this.viewer?.destroy();
     this.viewer = null;
   }
 }

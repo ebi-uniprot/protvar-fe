@@ -23,6 +23,7 @@ import React, { Suspense, useState } from 'react';
 import { fullAminoAcidName, getKeyValue } from '../../../utills/Util';
 import { hasResidueSdf } from './aminoAcid/residueSdf';
 import { Icon } from '../../elements/Icon';
+import { webglAvailable } from '../../../utills/webgl';
 
 // Lazy so 3Dmol is only loaded when the user opens the 3D view.
 const AminoAcidCompare = React.lazy(() => import('./aminoAcid/AminoAcidCompare'));
@@ -62,9 +63,9 @@ const AminoAcidModel = (props: AminoAcidModelProps) => {
   const { refAA, variantAA } = props;
   const [spin, setSpin] = useState(false);   // still until the user asks: a spinning model draws the eye
   const [resetNonce, setResetNonce] = useState(0);
-  // 3D whenever both residues are standard; Ter/stop has no structure, so
-  // that case falls back to the 2D images.
-  const can3d = hasResidueSdf(refAA) && hasResidueSdf(variantAA);
+  // 3D whenever both residues are standard; Ter/stop has no structure, and a browser with WebGL off can't
+  // draw it, so those fall back to the 2D images.
+  const can3d = hasResidueSdf(refAA) && hasResidueSdf(variantAA) && webglAvailable();
 
   return (
     <div className="aa-model-wrapper">
