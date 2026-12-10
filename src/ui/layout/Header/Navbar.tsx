@@ -51,7 +51,7 @@ const Navbar: React.FC<NavbarProps> = ({ onShowBanner }) => {
         {/* Wide screens: the API docs (a main way to use ProtVar, so on every page) and display settings */}
         <a href={API_URL} target="_blank" rel="noopener noreferrer" className="navbar-api-link"
            title="ProtVar REST API documentation (opens in a new tab)">
-          {/* as the sidebar's API Docs link: its icon, and ↗ for a new tab */}
+          {/* as the sidebar's API link: its icon, and ↗ for a new tab */}
           <Icon name="file-earmark-code" /> API<span className="ext-arrow" aria-hidden="true">↗</span>
         </a>
         <DisplayMenu />

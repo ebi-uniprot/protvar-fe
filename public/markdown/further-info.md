@@ -8,7 +8,7 @@ Questions, bug reports, or feature requests? Use the [contact form](/ProtVar/con
 
 ## <a id="further-info:rest-api"></a>REST API
 
-A REST API is available for programmatic access — useful for pipeline integration or scripted lookups. Click **API Docs** in the top navigation for the full Swagger UI. Every annotation available in the UI download is also available via the API.
+A REST API is available for programmatic access — useful for pipeline integration or scripted lookups. Click **API** in the top bar or the sidebar for the full Swagger UI. Every annotation available in the UI download is also available via the API.
 
 ## <a id="further-info:mapping"></a>How ProtVar maps variants
 

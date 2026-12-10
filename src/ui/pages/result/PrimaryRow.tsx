@@ -387,7 +387,7 @@ export function AnnotationPanels({
       {showHint && !isOpen && !hintDismissed && isoform.canonical && (
         <div className="explore-hint" role="note">
           <div className="explore-hint-card">
-          <span>Open this variant's annotations:</span>
+          <span>Explore this variant:</span>
           {tabKeys.map(([type, key]) => {
             const { name, Icon: AnnIcon } = ANNOTATIONS[type];
             return (

@@ -335,7 +335,7 @@
         display: inline-flex;
     }
 
-    /* the menu button holds the display controls and site links (API Docs too) there */
+    /* the menu button holds the display controls and site links (API too) there */
     .display-menu,
     .navbar-api-link {
         display: none;
