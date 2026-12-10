@@ -49,7 +49,7 @@
     --color-brand-gradient: var(--color-brand-logo);   /* flat now; name kept for existing uses */
 
     /* The page's bookends: the header in the brand blue, the institutional footer in a deep navy from it */
-    --color-header-bg: var(--color-brand-logo);
+    --color-header-bg: var(--config-header-bg, var(--color-brand-logo));   /* config.json headerColor, light only */
     --color-footer-bg: #0b2b47;
 
     /* Grays */

@@ -5,7 +5,7 @@
  * - title: browser tab title (pages prefix it, e.g. "Help | ...")
  * - edition: short label shown next to the logo; empty = none
  * - notice: text of a strip above the header on every page; empty = none
- * - headerColor: header background (CSS colour); empty = the theme's
+ * - headerColor: header background in the light theme (CSS colour); empty = the theme's. Dark keeps its own
  * - announcement: show the release announcement above the header (dismissible)
  * - linksOff: links switched off: still shown as links, muted and not clickable. Each entry is a host (covers its
  *   subdomains), optionally with a path prefix, e.g. "ensembl.org" or "www.ebi.ac.uk/pdbe"; empty = all links on
@@ -49,7 +49,7 @@ export async function loadConfig(): Promise<void> {
     // keep the defaults
   }
   document.title = appConfig.title
-  if (appConfig.headerColor) document.documentElement.style.setProperty('--color-header-bg', appConfig.headerColor)
+  if (appConfig.headerColor) document.documentElement.style.setProperty('--config-header-bg', appConfig.headerColor)
 }
 
 /** Tooltip on a switched-off link. */
