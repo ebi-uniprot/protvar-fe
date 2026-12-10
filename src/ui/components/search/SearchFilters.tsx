@@ -115,14 +115,16 @@ const SearchFilters: React.FC<SearchFiltersProps> = ({
 
   // Collapsed → sticky bar; expanded → normal flow (so the growing panel
   // pushes the results table down rather than overlapping it). On expand,
-  // scroll the panel into view so it doesn't vanish upward if the user was
-  // scrolled down while it was stuck.
+  // scroll back to the panel only if it ended up above the window (the user
+  // was scrolled down while it was stuck); when it's on screen, nothing moves.
   const toggleExpanded = () => {
     const next = !isExpanded;
     setIsExpanded(next);
     if (next) {
-      requestAnimationFrame(() =>
-        rootRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      requestAnimationFrame(() => {
+        const el = rootRef.current;
+        if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     }
   };
 
