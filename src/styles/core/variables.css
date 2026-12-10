@@ -322,8 +322,8 @@
         --color-bg-primary: #1f2a36;
         --color-bg-secondary: #273443;
 
-        /* bookends: a deeper brand blue header (the light one glares on a dark page); the footer below the page */
-        --color-header-bg: #1a4670;
+        /* bookends: header and footer one step darker than the page (a blue header fought the blue-grey) */
+        --color-header-bg: #18212b;
         --color-footer-bg: #18212b;
         --color-bg-tertiary: #2c3a4a;
         --color-bg-elevated: #2f3e4f;
