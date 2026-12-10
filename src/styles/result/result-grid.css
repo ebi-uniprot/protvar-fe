@@ -588,6 +588,12 @@
     z-index: 2;
 }
 
+/* No row below to float over (a single result): take the card's room, else the table scrolls to show it */
+.result-body > .explore-hint:last-child,
+.result-body > .result-gene-group:last-child > .explore-hint:last-child {
+    height: 46px;
+}
+
 .explore-hint-card {
     position: absolute;
     top: 6px;
